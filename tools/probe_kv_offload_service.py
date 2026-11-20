@@ -185,13 +185,15 @@ def require_swap_evidence(text: str, before: str, after: str, world_size=4) -> d
 
 def require_prefix_evidence(text: str, world_size=4) -> dict:
     rows = event_records(text)
+    # Archive #183: lookup messages are optional diagnostics, not transfer
+    # evidence. Production now reports actual restores and request summaries.
     hits = [r for r in rows if r["event"] == "PREFIX_HIT"]
     restores = [r for r in rows if r["event"] == "RESTORE" and r.get("kind") == "prefix"]
     by_request = {}
     for row in restores:
         by_request.setdefault((row.get("request"), row.get("tokens")), set()).add(int(row["rank"]))
     joint = [key for key, ranks in by_request.items() if ranks == set(range(world_size))]
-    if not hits or not joint:
+    if not joint:
         raise ServiceProbeError("local reset was not followed by an external joint-prefix restore")
     return {"external_hits": hits, "joint_restores": [list(key) for key in joint]}
 

@@ -1,4 +1,4 @@
-"""Archive #27/#37-49/#127/#128/#157/#163/#171: do not fake service evidence.
+"""Archive #27/#37-49/#127/#128/#157/#163/#171/#183: do not fake service evidence.
 
 Host-only evidence validators and capacity planning. No server/NPU is started.
 """
@@ -142,11 +142,15 @@ def test_preemption_requires_native_counter_and_same_generation_joint_restore():
 
 
 def test_http200_and_local_cache_hit_are_not_external_restore_evidence():
-    with pytest.raises(ServiceProbeError, match="external joint-prefix"):
-        require_prefix_evidence("HTTP200 reset_prefix_cache success")
-    logs = "KV_OFFLOAD_PREFIX_HIT request=req tokens=2304\n" + "\n".join(
+    for logs in ("HTTP200 reset_prefix_cache success",
+                 "KV_OFFLOAD_PREFIX_HIT request=req tokens=2304"):
+        with pytest.raises(ServiceProbeError, match="external joint-prefix"):
+            require_prefix_evidence(logs)
+    logs = "\n".join(
         f"KV_OFFLOAD_RESTORE request=req tokens=2304 kind=prefix rank={rank}" for rank in range(4))
     assert require_prefix_evidence(logs)["joint_restores"] == [["req", "2304"]]
+    with pytest.raises(ServiceProbeError, match="external joint-prefix"):
+        require_prefix_evidence("\n".join(logs.splitlines()[:-1]))
 
 
 def test_probe_mode_does_not_change_production_config_or_native_mtp_graph(monkeypatch):
@@ -218,7 +222,6 @@ def test_service_workflow_sizes_pressure_after_observing_baseline_and_preserves_
         elif label == "prefix-first":
             events.append("KV_OFFLOAD_PREFIX_PUBLISHED request=prefix tokens=2304")
         elif label == "prefix-external":
-            events.append("KV_OFFLOAD_PREFIX_HIT request=prefix tokens=2304")
             events.extend(f"KV_OFFLOAD_RESTORE request=prefix tokens=2304 kind=prefix rank={rank}"
                           for rank in range(4))
         with server.log.open("a") as stream:

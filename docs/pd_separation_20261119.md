@@ -67,3 +67,15 @@ python3 -m tools.install_serve --variant candidate --pd-role decode --rear-cards
 最终命令、结果和文件指纹见 `reports/pd_separation_20261119/host_validation.json`。既有卸载、prefix、插件、真实 prefill 状态和固定入口回归一并执行，没有放宽断言或冻结 hash 门。
 
 未连接真机、未运行性能实验；真实 SDK/NPU 跨实例传输、模型 PD 生成、图回放、质量和吞吐仍待设备验收。本机 HTTP stub 与 CPU tensor 证据不升级这些状态。
+
+## 2026-11-19 用户现场反馈与日志消噪
+
+用户随后提供 P 的同一请求、同一 29952-token `KV_OFFLOAD_PREFIX_HIT` 重复行和 D 的运行片段。D 原始附件按字节保存在 `reports/pd_feedback_20261119/decode_user.log`，哈希与逐请求/采样统计见同目录 `analysis.json`。此处是用户现场证据，不是 agent 连接设备或运行评测。
+
+- D 共出现 15 个唯一 `kind=pd` 恢复请求，其中前 14 个都有 TP0–3；最后一个在片段末尾只有 TP0/2/3，不能据此判定 TP1 失败。日志有首次调度、持续生成及 aclgraph replay，证明片段中的交接后解码链路已实际运行；流式 HTTP 200 不等于完整响应结束，不据此宣称整轮、质量或性能验收通过。
+- 11:07:13–11:08:53 的 11 次采样都是 Running 1–2、Waiting 1、Deferred 1，KV 使用率 3.4%–7.3%，D 总生成吞吐 44.0–74.1 tokens/s。原生 `v1/metrics/loggers.py` 的 Waiting 已包含 Deferred，所以普通 waiting 在这些采样点为 0。末次 2100 个有效主模型步中 2086 个为纯 decode（99.33%），这是步数比例，不能解释为耗时或利用率。
+- AISBench 最大 BS=26 是客户端整个 P→交接→D 请求生命周期的在途上限。代理使用 `ThreadingHTTPServer`，不同请求可跨阶段并行；当前仓库默认 `max_num_seqs=128`，无 D=2 的固定门，但片段缺少完整现场 argv。低 Running、低 KV 占用且普通 waiting 为 0，更符合 D 的到达/就绪供给不足。P 同步保存、D 每 rank 单线程恢复队列及 transport 读锁是明确的串行成本；没有阶段耗时，不能将其中任意一项定为现场唯一瓶颈。客户端实际发压、P 排队/prefill/恢复/保存和 D 等待 manifest/恢复各自的贡献尚不能分离。
+
+参照档案 #183 的“控制路径重复日志不等于实际传输”边界，本轮移除 connector 两处查询阶段的 `KV_OFFLOAD_PREFIX_HIT` 打印。原生 scheduler 在成功分配前可以重试匹配，因此同请求重复 HIT 不是重复 DMA 的证据。保留每请求一次的 `PREFIX_CACHE_REQUEST`、真实保存/恢复及所有错误；查询与传输行为不变。服务 probe 改为以完整四 rank `kind=prefix` 恢复为必要证据，旧 HIT 仅保留为可选报告字段，单 HIT 或缺任意 rank 均不能通过。
+
+本地主机回归 47 项通过（prefix lookup、服务 probe、请求级命中统计），命令和结果见 `analysis.json`。未改调度、并发、启动配置、CANN/PT/数值或 timer；移除打印不等于已经解决 D 的低并发，也没有本轮修改后的现场速度证据。

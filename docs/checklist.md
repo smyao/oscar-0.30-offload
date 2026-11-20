@@ -1,5 +1,7 @@
 # 完成状态与证据
 
+2026-11-19 PD现场反馈：用户D片段已有14条四rank完整PD恢复、持续生成及图回放日志；采样Running为1–2，Waiting 1已含Deferred 1，不能认定D内有26条可执行请求积压。移除P/D共享connector在匹配重试时的重复HIT打印，保留实际恢复和请求级统计；服务probe仍要求四rank联合恢复，47项主机回归通过。详见[现场证据与并发分析](pd_separation_20261119.md#2026-11-19-用户现场反馈与日志消噪)。仅确认片段中的链路运行，整轮完成、模型质量、性能和修改后效果不据此升级；agent未连接设备或测速。
+
 2026-11-19 PD分离：在卸载分支新增显式P/D角色、N−1原生GDN边界、全TP完整状态交接、原生源页延迟释放和D异步准入，以及文本OpenAI HTTP/SSE代理。固定candidate直启与probe入口共用角色配置。新增双实例/异址/TP1与TP4/none与align/错误和取消/本机HTTP回归；最终结果见[PD设计及部署](pd_separation_20261119.md)和对应host_validation.json。原生树、CANN/PT/数值/MTP/图模式/16384预算/timer不改；未连接真机或测速，不将主机通过写成SDK/NPU/模型/图/质量/性能验收。
 
 2026-11-10 请求级PC与PD step日志：外部插件在首次成功调度后读取原生PrefillStats，为每条实际获调度请求打印一次 `PREFIX_CACHE_REQUEST`，列出本地/外部/合计命中token数和以完整prompt为分母的百分比。排队重试、后续chunk、decode及私有swap恢复不重复计数。另在调度推进前保存prefill/decode阶段，主模型输出和卸载状态处理成功后累计纯decode/纯prefill/混合step，每100步及请求表清空时打印 `PD_STEP_STATS`；MTP宽度不用于阶段判断，空步/异常不进有效分母，无法确认的非空步显式excluded。新增38项及相关插件/原生生命周期79项联合117项主机回归通过。只读主机计数，不增加SDK查询或设备同步，不改原生统计、调度/缓存策略、timer与启动参数。详见[日志口径](kv_offload_20261109.md)。尚未部署到真机，不将调度匹配日志当作DMA完成、step比例当作耗时比例。

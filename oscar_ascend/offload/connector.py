@@ -8,6 +8,8 @@ Saves retain synchronous ownership barriers. Optional background reads use
 native WAITING_FOR_REMOTE_KVS and all-TP receive completion before admission.
 Archive #182/#183: batch cold prefix-index probes while retaining descending
 complete-checkpoint selection, explicit errors and native salted identities.
+Repeated scheduler lookups stay silent; actual restores and the once-per-request
+PREFIX_CACHE_REQUEST summary provide the external-prefix evidence.
 """
 from __future__ import annotations
 
@@ -399,7 +401,6 @@ class OscarAscendStoreConnector(KVConnectorBase_V1, SupportsHMA):
         plan = self._read_complete_prefix(self._prefix_index_key(plan.base_key), plan)
         if plan is not None:
             self._prefix_matches[request.request_id] = plan
-            print(f"[oscar] KV_OFFLOAD_PREFIX_HIT request={request.request_id} tokens={plan.committed_tokens}", flush=True)
             return plan.committed_tokens - num_computed_tokens, self.load_async
         counts = counts[1:]
         for start in range(0, len(counts), 256):
@@ -416,7 +417,6 @@ class OscarAscendStoreConnector(KVConnectorBase_V1, SupportsHMA):
                 plan = self._read_complete_prefix(index_key, plan)
                 if plan is not None:
                     self._prefix_matches[request.request_id] = plan
-                    print(f"[oscar] KV_OFFLOAD_PREFIX_HIT request={request.request_id} tokens={count}", flush=True)
                     return count - num_computed_tokens, self.load_async
         return 0, False
 
