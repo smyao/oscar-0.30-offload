@@ -1,5 +1,7 @@
 # Agent 启动指令（v2）：将 OSCAR KV Cache INT2 量化适配到 vLLM Ascend 0.23.0
 
+> 2026-11-20 PD新授权：用户提供已恢复推进且D Running26的日志，要求prefill适当调大。仅PD的P默认单步预算从16384调至24576；D/融合保持16384。统一由serving_variants处理角色字段和显式P覆盖，实际argv与workspace同源。此授权优先于旧P预算冻结，不修改内核/数值/MTP/PC/timer，不连接真机或测速；原容量预留缺口仍未修。见[PD预算调整](docs/pd_separation_20261119.md#2026-11-20-p-单步预算调整为-24576)。
+
 > 2026-10-28最新：PC align的短prefill续块也会触发#163错误fold。当前外部插件按真实prefill阶段统一保护none/align MTP及图选择；正常decode和所有OSCAR CANN/PT/16K/PC hash/lookup/MTP/timer保持。207项主机回归通过，不冒称四指标已达标。此前native_exact已撤下，见[当前状态修复](docs/gdn_prefill_state_20261028.md)。
 
 > 2026-10-21数值修复：candidate默认v4，所有FULL来源统一旋转域、FP32 partial合并后仅一次最终逆旋转；新reader/prepare与current-only/MTP/APC探针一起切换，旧v3与timer不改。窗口采用明确native fixed-per-forward映射，不冒称SGLang 8-token分配器/未知V2 PT等价。原生GDN BF16、graph、预算与设备不变，禁止连接真机/测速，模型质量仍待用户验收。见docs/official_math_v4_20261021.md。

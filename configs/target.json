@@ -85,5 +85,6 @@
   "v_clip_ratio": 0.92,
   "phase_timeout_seconds": 1800,
   "shutdown_timeout_seconds": 30,
-  "max_num_batched_tokens": 16384
+  "max_num_batched_tokens": 16384,
+  "pd_prefill_max_num_batched_tokens": 24576
 }

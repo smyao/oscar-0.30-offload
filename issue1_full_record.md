@@ -28917,3 +28917,5 @@ FAILED tests/test_cv_contracts.py::test_npu_cv_matches_independent_dense_pr_orac
 **修复**：外部插件在Ascend模块导入完成后，仅为该WAITING对齐条件补主线已有的`not load_kv_async`。零计算恢复仍传0给分配器，保留异步等待与全TP完成；RUNNING/普通prefill的对齐、P禁抢占、角色、PC、16K预算、MTP和所有数值/CANN/timer保持。使用严格识别的内存AST转换，保持原函数globals、签名及零参数super的类闭包；已正确的上游版本原样保留，未知接缝明确失败，卸载恢复原描述符，不编辑或部署原生源码。固定candidate与node93直启均自动安装，启动输出一次ASYNC_PREFIX_ADMISSION_FIX。
 
 **验证边界**：214项主机回归通过，覆盖原始卡住反例、修复后异步分配与完成后续算、cold/sync路径、主线委托、插件幂等/卸载和已有PD生命周期；已有不兼容schedule hook明确报冲突。具体命令与最终结果见同目录主机验证记录及PD说明。独立真实allocator反例还确认了该Ascend副本缺完整输入容量/在途预留保护：合成651页池（非现场配置）中26条恢复耗尽650可用页后，续算连续5轮均分配失败；此容量缺口本轮未修，不能解释现场KV0，也不据此认定现场26请求容量不足。未连接真机、未测速；零计算guard缺陷精确解释现场症状，修复后的现场恢复、整轮质量和性能尚未取得证据，不声称所有挂起或吞吐成本已消除。
+
+**后续用户回传（同日，非新错误）**：03:34–03:39片段中P有3个外部prefix请求×四rank完成29952-token恢复，并继续完成PD交接；D在03:37:40达到Running26/Waiting0/KV88.8%/生成328.1 tokens/s，已越过本条暖前缀卡住。P冷阶段Running2–4、Waiting19–22；暖命中后Running最高9并排空waiting。用户据此授权prefill适当调大；本轮仅P默认单步预算16384→24576，D/融合与128并发上限不动，有效配置/argv/workspace统一。原日志及分析见`reports/pd_prefill_budget_20261120/`。用户日志属于调整前证据；24K实际性能/内存及原独立容量风险均不据此验收，agent未连接真机或测速。

@@ -1,0 +1,27 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_pd_launch.py",
+    "tests/test_serving_variants.py",
+    "tests/test_install_serve.py",
+    "tests/test_deploy_bf16.py",
+    "tests/test_offload_deployment.py",
+    "tests/test_offload_identity.py",
+    "tests/test_pd_handoff.py",
+    "tests/test_pd_prefill_admission.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 6.644,
+  "summary": "163 passed in 6.12s",
+  "base_head": "05369721a89a8c3199633a56e3c4429caa9e8b33",
+  "source_sha256": {
+    "configs/target.json": "be73a9c8375327d9053bbd3ebe06edd7ffa277e148df07843c57e1b11300860c",
+    "tools/serving_variants.py": "ff31ae7106ac76f4d7fcfb069f280fc7bdcfd187e2ee04667d85f396745f1e42",
+    "tests/test_pd_launch.py": "4b52a6da9292eca2d5292132241d889b9bd1a0f8d2250301c08376e171079b3d"
+  },
+  "scope": "Local host configuration and PD regressions only. No target connection, NPU/SDK integration, 24K memory profiling, model quality or performance measurements.",
+  "passed": 163
+}

@@ -3,6 +3,8 @@
 Every delivered optimization flag belongs here so installation and observation
 cannot silently select different numerical paths. Physical placement is separate.
 #34/#36: aisbench-stable defaults to explicit 16384 (user 2026-10-13).
+#184 / user 2026-11-20: explicit PD-prefill preset may use a larger budget;
+#128: the effective config must size both native scheduling and OSCAR workspace.
 Historical generated whole32K/64K files are normalized without retaining an
 OSCAR scheduling override. No native default is guessed here.
 """
@@ -11,6 +13,8 @@ def add_pd_arguments(parser):
     """#148/#163: direct/probe launch share the same explicit PD policy."""
     parser.add_argument("--pd-role", choices=("prefill", "decode"),
                         help="enable OSCAR PD over the configured shared MemCache")
+    parser.add_argument("--prefill-token-budget", type=int,
+                        help="override the PD prefill token budget; requires the prefill role")
     parser.add_argument("--port", type=int, help="explicit HTTP port for this instance")
 
 
@@ -21,6 +25,15 @@ def apply_pd_arguments(config, args):
             raise ValueError("--pd-role conflicts with --no-kv-offload")
         result["kv_offload"] = dict(result.get("kv_offload", {}), enabled=True,
                                     load_async=True, pd_role=args.pd_role)
+    prefill_budget = getattr(args, "prefill_token_budget", None)
+    if prefill_budget is not None:
+        if (result.get("kv_offload") or {}).get("pd_role") != "prefill":
+            raise ValueError("--prefill-token-budget requires --pd-role prefill")
+        if type(prefill_budget) is not int or prefill_budget <= 0:
+            raise ValueError("--prefill-token-budget must be a positive integer")
+        if result.get("use_native_token_budget", True):
+            raise ValueError("--prefill-token-budget conflicts with native token budget")
+        result["pd_prefill_max_num_batched_tokens"] = prefill_budget
     if args.port is not None:
         if not 1 <= args.port <= 65535:
             raise ValueError("HTTP port must be in [1, 65535]")
@@ -104,14 +117,14 @@ def variant_config(config: dict, variant: str | None) -> dict:
     if variant not in {None, "baseline", "candidate", "native"}:
         raise ValueError(f"unknown serving variant: {variant}")
     selected = dict(config)
-    # #127/#128: explicit transport selection never forces none -> align,
-    # changes the token budget, or substitutes the native scheduler.
+    # #127/#128: transport selection alone never forces none -> align or
+    # substitutes the native scheduler. The explicit P budget is applied below.
     from oscar_ascend.offload.config import offload_options
     if variant in {"baseline", "native"}:
         if (selected.get("kv_offload") or {}).get("pd_role") is not None:
             raise ValueError("OSCAR PD requires the candidate variant")
         selected.pop("kv_offload", None)
-    offload_options(selected)
+    offload = offload_options(selected)
     # User withdrew the unsuccessful exact-current delivery. A reused
     # generated config must not carry its retired policy into any variant.
     selected.pop('oscar_current_only_policy', None)
@@ -170,6 +183,15 @@ def variant_config(config: dict, variant: str | None) -> dict:
             type(selected["max_num_batched_tokens"]) is not int or
             selected["max_num_batched_tokens"] <= 0):
         raise ValueError("configured max_num_batched_tokens must be a positive integer")
+    prefill_budget = selected.get("pd_prefill_max_num_batched_tokens")
+    if "pd_prefill_max_num_batched_tokens" in selected and (
+            type(prefill_budget) is not int or prefill_budget <= 0):
+        raise ValueError("pd_prefill_max_num_batched_tokens must be a positive integer")
+    # User 2026-11-20 explicitly increases only P. Configs without this role
+    # preset retain their own budget; explicit native-budget requests still win.
+    if (not native_budget and offload is not None
+            and offload.get("pd_role") == "prefill" and prefill_budget is not None):
+        selected["max_num_batched_tokens"] = prefill_budget
     # User 2026-10-13: aisbench-stable explicitly retains its 16384 budget.
     # Native-budget launches still omit the flag; scheduler remains native.
     selected["use_native_token_budget"] = native_budget

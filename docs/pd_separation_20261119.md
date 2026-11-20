@@ -101,3 +101,21 @@ python3 -m tools.install_serve --variant candidate --pd-role decode --rear-cards
 同一Ascend副本还缺少主线WAITING分配的 `full_sequence_must_fit`、`reserved_blocks` 和 `_inflight_prefills` 登记。用真实KVCacheManager、AscendMambaManager和2304/768四组布局，在**合成651页池（650可用，非现场配置）**上复现：26条33945-token请求各恢复29952-token prefix、各占25页，池耗尽后连续5轮全部无法分配3072-token续块；P禁抢占使该状态不能靠抢占解除。复现代码与结果见同目录 `capacity_reproduction.py` / `capacity_reproduction.json`。
 
 本轮仅补零计算异步接收guard，未改变既有容量策略；这一缺口在高占用时仍可能形成第二种停滞，不能宣称本轮消除了所有PD挂起。现场末尾KV为0且缺少实际池页数，不符合该容量反例，不能据此认定现场BS26容量不足。容量保护应单独覆盖恢复中、运行中、完成/取消和混合冷暖请求的预留生命周期，不能通过固定降低并发或仅增加单个kwargs冒充完整修复。
+
+## 2026-11-20 P 单步预算调整为 24576
+
+用户新日志已出现3个外部prefix请求的四rank完整恢复，随后P继续调度并发布交接；D在03:37:40达到Running26、Waiting0、KV88.8%、生成328.1 tokens/s，已越过#184的零占用停滞。P冷请求阶段仍为Running2–4、Waiting19–22、KV10.5%–16.1%；暖命中后Running最高9、Waiting归零。P与D的片段范围不同，不能用两侧记录数量差判丢请求，也不能将后段低Running直接判为挂起。原始附件、哈希与逐条采样见 `reports/pd_prefill_budget_20261120/analysis.json`。
+
+按用户本轮“prefill可以适当调大”的授权，仅为PD的P增加默认单步token预算：`16384 → 24576`（+50%）。这项明确授权覆盖此前仅P的16K冻结值；D和融合入口仍为16384，max_num_seqs仍为128。对日志中33703–34263-token冷prompt，忽略混排/对齐时最少切块数由3变2，24576与32768在此都至少需要2块，因此先选较小增幅。实际步数由原生调度、Mamba对齐和共享预算决定，不能据此宣称吞吐提高50%。这不是输入长度阈值策略，所有P请求使用同一个固定预算。
+
+默认启动命令不变：
+
+```bash
+bash scripts/start_node93_oscar.sh --pd-role prefill --port 7878
+```
+
+`configs/target.json` 新增 `pd_prefill_max_num_batched_tokens=24576`，由 `tools/serving_variants.py` 仅在prefill角色选择；实际服务argv、effective-target、OSCAR workspace使用同一个有效预算。固定candidate、node93与probe入口共用该策略，`PERF_RUNTIME_CONFIG.max_num_batched_tokens` 应显示24576。自定义配置没有该角色字段时保留其原预算；D/融合忽略该角色字段；显式native-token-budget仍省略预算参数。
+
+如需显式保留此前16K设置，可在P命令追加 `--prefill-token-budget 16384`；该选项覆盖角色配置，仅允许P，不能与native-token-budget混用。非法值直接报错。
+
+此次不改内核/PT/精度策略、图模式、MTP、PC、设备/端口、客户端BS或timer。OSCAR工作区随预算增大并在原生KV profiling前分配，原生激活也可能增加；KV占用不代表总HBM余量。此前独立容量预留缺口仍未修复，增大预算不构成修复。163项本地启动配置和相关主机回归通过，记录见 `reports/pd_prefill_budget_20261120/host_validation.json`；未连接设备或启动测速，24K的实际内存及性能效果尚未验证。

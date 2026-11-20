@@ -1,0 +1,328 @@
+2026-11-20 03:25:44.2026-11-20 03:25:44.4605814605902026-11-20 03:25:44.  460604TRACETRACE  [ [TRACE2507225073 [2026-11-20 03:25:44.--250744606502792327913- ]]27922TRACE[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 2 receive_rk: 4, rank size is: 5[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 0 receive_rk: 4, rank size is: 5] [
+
+[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 3 receive_rk: 4, rank size is: 525075
+-27919][SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 1 receive_rk: 4, rank size is: 5
+2026-11-20 03:25:44.461568 INFO [25075-27919][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x282840000000, size: 0xa00000000, localRankId: 1, importRankId: 4, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+2026-11-20 03:25:44.461619 INFO [25074-27922][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x282840000000, size: 0xa00000000, localRankId: 3, importRankId: 4, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+2026-11-20 03:25:44.461649 INFO [25072-27913][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x282840000000, size: 0xa00000000, localRankId: 0, importRankId: 4, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+2026-11-20 03:25:44.461719 INFO [25073-27923][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x282840000000, size: 0xa00000000, localRankId: 2, importRankId: 4, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+2026-11-20 03:25:44.765757 TRACE2026-11-20 03:25:44. [76576825075 -TRACE279192026-11-20 03:25:44. []2026-11-20 03:25:44.76581825074[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 1 receive_rk: 7, rank size is: 6765826 -
+ TRACE27922TRACE [] [25072[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 3 receive_rk: 7, rank size is: 625073-
+-2791327923]][SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 0 receive_rk: 7, rank size is: 6[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 2 receive_rk: 7, rank size is: 6
+
+2026-11-20 03:25:44.767142 INFO [25075-27919][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x284640000000, size: 0xa00000000, localRankId: 1, importRankId: 7, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+2026-11-20 03:25:44.2026-11-20 03:25:44.767192767195  INFOINFO2026-11-20 03:25:44. [ [7672282507425072 --INFO2792227913 []]25073[HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x284640000000, size: 0xa00000000, localRankId: 3, importRankId: 7, memType: HOST, deviceVa: 0x0, hostVa: 0x0}[HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x284640000000, size: 0xa00000000, localRankId: 0, importRankId: 7, memType: HOST, deviceVa: 0x0, hostVa: 0x0}-
+
+27923][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x284640000000, size: 0xa00000000, localRankId: 2, importRankId: 7, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+2026-11-20 03:25:44.887603 TRACE [2026-11-20 03:25:44.250732026-11-20 03:25:44.2026-11-20 03:25:44.887613-887617887620 27923  ]TRACETRACETRACE[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 2 receive_rk: 6, rank size is: 7 [ [ [
+250742507525072---279222791927913]]][SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 3 receive_rk: 6, rank size is: 7[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 1 receive_rk: 6, rank size is: 7[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 0 receive_rk: 6, rank size is: 7
+
+
+2026-11-20 03:25:44.888673 INFO [25075-27919][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x283c40000000, size: 0xa00000000, localRankId: 1, importRankId: 6, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+2026-11-20 03:25:44.888734 INFO [25074-27922][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x283c40000000, size: 0xa00000000, localRankId: 3, importRankId: 6, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+2026-11-20 03:25:44.888785 INFO [25073-27923][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x283c40000000, size: 0xa00000000, localRankId: 2, importRankId: 6, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+2026-11-20 03:25:44.888946 INFO [25072-27913][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x283c40000000, size: 0xa00000000, localRankId: 0, importRankId: 6, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+2026-11-20 03:25:45.2026-11-20 03:25:45.325285325292  TRACETRACE [ [25074250752026-11-20 03:25:45.--3253642792227919 ]]TRACE[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 3 receive_rk: 5, rank size is: 8[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 1 receive_rk: 5, rank size is: 8 [
+
+250732026-11-20 03:25:45.-32541627923 ]TRACE[SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 2 receive_rk: 5, rank size is: 8 [
+25072-27913][SMEM smem_bm_entry.cpp:263 JoinHandle] do join func, local_rk: 0 receive_rk: 5, rank size is: 8
+2026-11-20 03:25:45.2026-11-20 03:25:45.326592326596  INFOINFO [ [2026-11-20 03:25:45.2507425075326640-- 2792227919INFO]]2026-11-20 03:25:45. [[HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x283240000000, size: 0xa00000000, localRankId: 3, importRankId: 5, memType: HOST, deviceVa: 0x0, hostVa: 0x0}[HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x283240000000, size: 0xa00000000, localRankId: 1, importRankId: 5, memType: HOST, deviceVa: 0x0, hostVa: 0x0}32668925072
+
+ -INFO27913 []25073[HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x283240000000, size: 0xa00000000, localRankId: 0, importRankId: 5, memType: HOST, deviceVa: 0x0, hostVa: 0x0}-
+27923][HYBM hybm_va_manager.cpp:105 AddVaInfoFromExternal] AddVaInfoFromExternal success: AllocatedGvaInfo{gva: 0x283240000000, size: 0xa00000000, localRankId: 2, importRankId: 5, memType: HOST, deviceVa: 0x0, hostVa: 0x0}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-0790dca836b44a56bb43946770b7db01-ae7c46d7","phase":"initial_schedule","prompt_tokens":33945,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(Worker_TP0 pid=25072) [oscar] MTP_DISCARD_BRIDGE proposer=AscendEagleProposer method=mtp requests=1 mask_capacity=128 draft_index=1 source=native.discard_request_mask binding=queued cache_position=logical_rejection_boundary
+(Worker_TP1 pid=25073) [oscar] MTP_DISCARD_BRIDGE proposer=AscendEagleProposer method=mtp requests=1 mask_capacity=128 draft_index=1 source=native.discard_request_mask binding=queued cache_position=logical_rejection_boundary
+(Worker_TP3 pid=25075) (Worker_TP2 pid=25074) [oscar] MTP_DISCARD_BRIDGE proposer=AscendEagleProposer method=mtp requests=1 mask_capacity=128 draft_index=1 source=native.discard_request_mask binding=queued cache_position=logical_rejection_boundary[oscar] MTP_DISCARD_BRIDGE proposer=AscendEagleProposer method=mtp requests=1 mask_capacity=128 draft_index=1 source=native.discard_request_mask binding=queued cache_position=logical_rejection_boundary
+
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-bad5762997aa46abaf3e57ecc9c20bf2-abc75ef1","phase":"initial_schedule","prompt_tokens":34177,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-ef654753237a448f9c1d89b2ef4a7d25-a91034c7","phase":"initial_schedule","prompt_tokens":34135,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-b95e5984aa5f460491ea29f2085b8aa8-9627af03","phase":"initial_schedule","prompt_tokens":33755,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(APIServer pid=24803) INFO:     127.0.0.1:54514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:34:30 [loggers.py:271] Engine 000: Avg prompt throughput: 3394.5 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 3 reqs, Waiting: 22 reqs, GPU KV cache usage: 11.8%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-1b047ad0ae6245d887913a362fd22d7a-9565815f","phase":"initial_schedule","prompt_tokens":34234,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-0790dca836b44a56bb43946770b7db01-ae7c46d7 tokens=33945
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-7c6df2c89a3248d6ac7e29d1bdd91329-b8aeae62","phase":"initial_schedule","prompt_tokens":33936,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO:     127.0.0.1:54526 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:34:40 [loggers.py:271] Engine 000: Avg prompt throughput: 3417.5 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 3 reqs, Waiting: 21 reqs, GPU KV cache usage: 13.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-bad5762997aa46abaf3e57ecc9c20bf2-abc75ef1 tokens=34177
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-8861bedb5af14c77b2d5d0ee0fa64a66-a69da514","phase":"initial_schedule","prompt_tokens":34095,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO:     127.0.0.1:54528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:34:50 [loggers.py:271] Engine 000: Avg prompt throughput: 3413.1 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 3 reqs, Waiting: 20 reqs, GPU KV cache usage: 12.5%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-f6e4ddfa4ba24a84b17952fbb02851bf-b3c05e98","phase":"initial_schedule","prompt_tokens":34263,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-ef654753237a448f9c1d89b2ef4a7d25-a91034c7 tokens=34135
+(APIServer pid=24803) INFO:     127.0.0.1:54536 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-79e2ccf8e7664b86b687022c9c06c1df-9501c62b","phase":"initial_schedule","prompt_tokens":33920,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO 11-20 03:35:00 [loggers.py:271] Engine 000: Avg prompt throughput: 3375.5 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 4 reqs, Waiting: 19 reqs, GPU KV cache usage: 15.9%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-b95e5984aa5f460491ea29f2085b8aa8-9627af03 tokens=33755
+(APIServer pid=24803) INFO:     127.0.0.1:54544 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-1b047ad0ae6245d887913a362fd22d7a-9565815f tokens=34234
+(APIServer pid=24803) INFO:     127.0.0.1:54546 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:35:10 [loggers.py:271] Engine 000: Avg prompt throughput: 6816.9 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 3 reqs, Waiting: 19 reqs, GPU KV cache usage: 12.5%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-f2a4f3283cb04c02b694f26133816093-8b891b9e","phase":"initial_schedule","prompt_tokens":33831,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-7c6df2c89a3248d6ac7e29d1bdd91329-b8aeae62 tokens=33936
+(APIServer pid=24803) INFO:     127.0.0.1:54556 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:35:20 [loggers.py:271] Engine 000: Avg prompt throughput: 3409.3 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 3 reqs, Waiting: 19 reqs, GPU KV cache usage: 12.0%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-8861bedb5af14c77b2d5d0ee0fa64a66-a69da514 tokens=34095
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-297fac0314c043e7b059667f715933d8-9e3323c0","phase":"initial_schedule","prompt_tokens":34250,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO:     127.0.0.1:54572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-897f3ca1aec343829c3a866ed98e052b-b5c49192","phase":"initial_schedule","prompt_tokens":33929,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO 11-20 03:35:30 [loggers.py:271] Engine 000: Avg prompt throughput: 3425.9 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 3 reqs, Waiting: 20 reqs, GPU KV cache usage: 12.7%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-f6e4ddfa4ba24a84b17952fbb02851bf-b3c05e98 tokens=34263
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-0a0a49ad95624ae7a3af4d46af59555d-922245e3","phase":"initial_schedule","prompt_tokens":33961,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO:     127.0.0.1:54574 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-c1110ae0e415483791ae8b4d685e77f4-ae41fb5c","phase":"initial_schedule","prompt_tokens":33838,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO 11-20 03:35:40 [loggers.py:271] Engine 000: Avg prompt throughput: 3391.8 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 4 reqs, Waiting: 19 reqs, GPU KV cache usage: 15.9%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-79e2ccf8e7664b86b687022c9c06c1df-9501c62b tokens=33920
+(APIServer pid=24803) INFO:     127.0.0.1:54580 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-5ecf1e06d9844b3ea6be02b5ded5e8dc-8e8e9ece","phase":"initial_schedule","prompt_tokens":33990,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO 11-20 03:35:50 [loggers.py:271] Engine 000: Avg prompt throughput: 3382.8 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 4 reqs, Waiting: 20 reqs, GPU KV cache usage: 16.1%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-f2a4f3283cb04c02b694f26133816093-8b891b9e tokens=33831
+(APIServer pid=24803) INFO:     127.0.0.1:54586 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-297fac0314c043e7b059667f715933d8-9e3323c0 tokens=34250
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-c0694279ff2a4162bf5e04220a4ef4a2-b1b6da90","phase":"initial_schedule","prompt_tokens":33703,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO:     127.0.0.1:54592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:36:00 [loggers.py:271] Engine 000: Avg prompt throughput: 6817.2 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 3 reqs, Waiting: 19 reqs, GPU KV cache usage: 12.7%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-897f3ca1aec343829c3a866ed98e052b-b5c49192 tokens=33929
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-ba73691e00f849deab0c190e23325ff7-a7956505","phase":"initial_schedule","prompt_tokens":34254,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO:     127.0.0.1:54606 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-0e30bab4e5234a98b11cf72c3d06469e-86bd58c3","phase":"initial_schedule","prompt_tokens":33980,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO 11-20 03:36:10 [loggers.py:271] Engine 000: Avg prompt throughput: 3395.8 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 4 reqs, Waiting: 19 reqs, GPU KV cache usage: 15.5%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-0a0a49ad95624ae7a3af4d46af59555d-922245e3 tokens=33961
+(APIServer pid=24803) INFO:     127.0.0.1:54622 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(APIServer pid=24803) INFO 11-20 03:36:20 [loggers.py:271] Engine 000: Avg prompt throughput: 3383.7 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 4 reqs, Waiting: 19 reqs, GPU KV cache usage: 15.4%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-c1110ae0e415483791ae8b4d685e77f4-ae41fb5c tokens=33838
+(APIServer pid=24803) INFO:     127.0.0.1:54630 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-5ecf1e06d9844b3ea6be02b5ded5e8dc-8e8e9ece tokens=33990
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-bdf44c4ae138470fbcd9516c6db6c1ed-b8396741","phase":"initial_schedule","prompt_tokens":33852,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO:     127.0.0.1:54634 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:36:30 [loggers.py:271] Engine 000: Avg prompt throughput: 6768.6 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 2 reqs, Waiting: 20 reqs, GPU KV cache usage: 10.5%, Prefix cache hit rate: 0.0%, External prefix cache hit rate: 0.0%
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-c0694279ff2a4162bf5e04220a4ef4a2-b1b6da90 tokens=33703
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-d270ef47b3e3408da9e540fd64ff4333-82ae66b4","phase":"initial_schedule","prompt_tokens":33940,"local_hit_tokens":0,"external_hit_tokens":0,"total_hit_tokens":0,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":0.0,"total_hit_rate_pct":0.0}
+(APIServer pid=24803) INFO:     127.0.0.1:54650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-937a757835cb459eb53af129d90398a2-a1c21a90","phase":"initial_schedule","prompt_tokens":34135,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.75,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.75}
+(APIServer pid=24803) INFO 11-20 03:36:40 [loggers.py:271] Engine 000: Avg prompt throughput: 3425.1 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 3 reqs, Waiting: 20 reqs, Deferred: 1 reqs, GPU KV cache usage: 16.2%, Prefix cache hit rate: 1.5%, External prefix cache hit rate: 4.2%
+(Worker_TP1 pid=25073) [oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-fee09b31b9d74aa5a67303f13c20cb0d-98f4c594 tokens=29952 rank=1 kind=prefix generation=21 version=0 load_async=true
+(Worker_TP0 pid=25072) [oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-fee09b31b9d74aa5a67303f13c20cb0d-98f4c594 tokens=29952 rank=0 kind=prefix generation=21 version=0 load_async=true
+(Worker_TP3 pid=25075) [oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-fee09b31b9d74aa5a67303f13c20cb0d-98f4c594 tokens=29952 rank=3 kind=prefix generation=21 version=0 load_async=true
+(Worker_TP2 pid=25074) [oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-fee09b31b9d74aa5a67303f13c20cb0d-98f4c594 tokens=29952 rank=2 kind=prefix generation=21 version=0 load_async=true
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-ba73691e00f849deab0c190e23325ff7-a7956505 tokens=34254
+(APIServer pid=24803) INFO:     127.0.0.1:54662 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(Worker_TP2 pid=25074) [oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-148f67a330b94a3485048e5b14dd4be9-96dd96b5 tokens=29952 rank=2 kind=prefix generation=22 version=0 load_async=true(Worker_TP1 pid=25073) (Worker_TP0 pid=25072) 
+[oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-148f67a330b94a3485048e5b14dd4be9-96dd96b5 tokens=29952 rank=1 kind=prefix generation=22 version=0 load_async=true[oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-148f67a330b94a3485048e5b14dd4be9-96dd96b5 tokens=29952 rank=0 kind=prefix generation=22 version=0 load_async=true
+
+(Worker_TP3 pid=25075) [oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-148f67a330b94a3485048e5b14dd4be9-96dd96b5 tokens=29952 rank=3 kind=prefix generation=22 version=0 load_async=true
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-fee09b31b9d74aa5a67303f13c20cb0d-98f4c594","phase":"initial_schedule","prompt_tokens":33945,"local_hit_tokens":0,"external_hit_tokens":29952,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":88.24,"total_hit_rate_pct":88.24}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-148f67a330b94a3485048e5b14dd4be9-96dd96b5","phase":"initial_schedule","prompt_tokens":34177,"local_hit_tokens":0,"external_hit_tokens":29952,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":87.64,"total_hit_rate_pct":87.64}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-67dd76c812854927b9b0e7814165b202-9e790198","phase":"initial_schedule","prompt_tokens":34234,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.49,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.49}
+(APIServer pid=24803) INFO 11-20 03:36:50 [loggers.py:271] Engine 000: Avg prompt throughput: 3397.5 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 3 reqs, Waiting: 20 reqs, Deferred: 2 reqs, GPU KV cache usage: 21.4%, Prefix cache hit rate: 4.3%, External prefix cache hit rate: 8.0%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-0e30bab4e5234a98b11cf72c3d06469e-86bd58c3 tokens=33980
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-a8c172789bcb4ac2b5adf5ec0dd35bc9-805666e0","phase":"initial_schedule","prompt_tokens":33936,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.26,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.26}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-dbb6db1c95b44cbd8afe53f8e28f60fc-86dad33d","phase":"initial_schedule","prompt_tokens":34095,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.85,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.85}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-fe52209872894a2d8f4a5cd30aac6a38-a61b925b","phase":"initial_schedule","prompt_tokens":34263,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.42,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.42}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-9f2d27c293734e9893d808bbb6a569dd-94758194","phase":"initial_schedule","prompt_tokens":33920,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.3,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.3}
+(Worker_TP2 pid=25074) (Worker_TP3 pid=25075) [oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-b1932f16ee8f4b93bf098bff6a19a594-b75cf184 tokens=29952 rank=2 kind=prefix generation=24 version=0 load_async=true[oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-b1932f16ee8f4b93bf098bff6a19a594-b75cf184 tokens=29952 rank=3 kind=prefix generation=24 version=0 load_async=true
+
+(Worker_TP0 pid=25072) [oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-b1932f16ee8f4b93bf098bff6a19a594-b75cf184 tokens=29952 rank=0 kind=prefix generation=24 version=0 load_async=true
+(Worker_TP1 pid=25073) [oscar] KV_OFFLOAD_RESTORE request=chatcmpl-oscar-pd-b1932f16ee8f4b93bf098bff6a19a594-b75cf184 tokens=29952 rank=1 kind=prefix generation=24 version=0 load_async=true
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-b1932f16ee8f4b93bf098bff6a19a594-b75cf184","phase":"initial_schedule","prompt_tokens":33755,"local_hit_tokens":0,"external_hit_tokens":29952,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":0.0,"external_hit_rate_pct":88.73,"total_hit_rate_pct":88.73}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-9ad56a2585a64b6ea80961da00a39cef-94384c2d","phase":"initial_schedule","prompt_tokens":33831,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.53,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.53}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-b5f5daae39ae42d9be7c31376a6b588f-ada38034","phase":"initial_schedule","prompt_tokens":34250,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.45,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.45}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-7f2e27c2cb5a4efeb1231a7597b51530-92ddd600","phase":"initial_schedule","prompt_tokens":33929,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.28,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.28}
+(APIServer pid=24803) INFO:     127.0.0.1:54674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:54698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] KV_OFFLOAD_PREFIX_PUBLISHED tokens=29952
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-1c48c0c747294bfa954376db4d4c7a26-ad6739ed","phase":"initial_schedule","prompt_tokens":33961,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.2,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.2}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-629860e450d7477bbef4fa2d9fb3dcea-9c73c3ed","phase":"initial_schedule","prompt_tokens":33838,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.52,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.52}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-269797f2b3e64b47848b1d66c7535b9a-b94b2069","phase":"initial_schedule","prompt_tokens":33990,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.12,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.12}
+(APIServer pid=24803) INFO 11-20 03:37:00 [loggers.py:271] Engine 000: Avg prompt throughput: 5041.7 tokens/s, Avg generation throughput: 0.5 tokens/s, Running: 9 reqs, Waiting: 11 reqs, GPU KV cache usage: 54.7%, Prefix cache hit rate: 16.7%, External prefix cache hit rate: 11.0%
+(APIServer pid=24803) INFO:     127.0.0.1:54684 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:54690 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:54714 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-bdf44c4ae138470fbcd9516c6db6c1ed-b8396741 tokens=33852
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-937a757835cb459eb53af129d90398a2-a1c21a90 tokens=34135
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-6c7c22ba66884f98a2ad9af528a2ce7e-be95b4b0","phase":"initial_schedule","prompt_tokens":33703,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.87,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.87}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-7572a312d5634074b8f841a66822f7ab-a93d9bd1","phase":"initial_schedule","prompt_tokens":34254,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.44,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.44}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-8ad299dd774d4a038508be81b22e9205-a76193c3","phase":"initial_schedule","prompt_tokens":33980,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.15,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.15}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-9cbf38846dbb47e1ad7637e2bb249fd1-ac60d49f","phase":"initial_schedule","prompt_tokens":33852,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.48,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.48}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-116e77d808864bc5a355a0bc74ca5dc1-9ca822c1","phase":"initial_schedule","prompt_tokens":33940,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.25,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.25}
+(APIServer pid=24803) INFO:     127.0.0.1:54682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:54718 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:36426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:34698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-fee09b31b9d74aa5a67303f13c20cb0d-98f4c594 tokens=33945
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-148f67a330b94a3485048e5b14dd4be9-96dd96b5 tokens=34177
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-67dd76c812854927b9b0e7814165b202-9e790198 tokens=34234
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-1dcf3d8fbabb45b5b45fe3088293849f-99266b2f","phase":"initial_schedule","prompt_tokens":33945,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.24,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.24}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-5f003d4ae41b43f4aa17a11fbd7e94ee-a0e079fa","phase":"initial_schedule","prompt_tokens":34177,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.64,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.64}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-9849896634674a22ad594d04fbbc2c54-95649d89","phase":"initial_schedule","prompt_tokens":34135,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.75,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.75}
+(APIServer pid=24803) INFO:     127.0.0.1:42872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:54700 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:52312 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:50144 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:37:10 [loggers.py:271] Engine 000: Avg prompt throughput: 6232.4 tokens/s, Avg generation throughput: 0.8 tokens/s, Running: 9 reqs, Waiting: 4 reqs, GPU KV cache usage: 63.5%, Prefix cache hit rate: 25.2%, External prefix cache hit rate: 10.6%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-d270ef47b3e3408da9e540fd64ff4333-82ae66b4 tokens=33940
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-a8c172789bcb4ac2b5adf5ec0dd35bc9-805666e0 tokens=33936
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-dbb6db1c95b44cbd8afe53f8e28f60fc-86dad33d tokens=34095
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-fe52209872894a2d8f4a5cd30aac6a38-a61b925b tokens=34263
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-4938397e4a7844b3aec5f1287a62d5ec-ab8e56ca","phase":"initial_schedule","prompt_tokens":33755,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.73,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.73}
+(APIServer pid=24803) INFO:     127.0.0.1:52714 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:52720 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:42128 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:39474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-9f2d27c293734e9893d808bbb6a569dd-94758194 tokens=33920
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-b1932f16ee8f4b93bf098bff6a19a594-b75cf184 tokens=33755
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-9ad56a2585a64b6ea80961da00a39cef-94384c2d tokens=33831
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-b5f5daae39ae42d9be7c31376a6b588f-ada38034 tokens=34250
+(APIServer pid=24803) INFO:     127.0.0.1:50594 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:50606 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:55300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:41478 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:37:20 [loggers.py:271] Engine 000: Avg prompt throughput: 3188.9 tokens/s, Avg generation throughput: 0.8 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 50.5%, Prefix cache hit rate: 28.7%, External prefix cache hit rate: 10.4%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-7f2e27c2cb5a4efeb1231a7597b51530-92ddd600 tokens=33929
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-1c48c0c747294bfa954376db4d4c7a26-ad6739ed tokens=33961
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-629860e450d7477bbef4fa2d9fb3dcea-9c73c3ed tokens=33838
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-269797f2b3e64b47848b1d66c7535b9a-b94b2069 tokens=33990
+(APIServer pid=24803) INFO:     127.0.0.1:55804 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:55814 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:41280 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:41724 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-6c7c22ba66884f98a2ad9af528a2ce7e-be95b4b0 tokens=33703
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-7572a312d5634074b8f841a66822f7ab-a93d9bd1 tokens=34254
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-8ad299dd774d4a038508be81b22e9205-a76193c3 tokens=33980
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-9cbf38846dbb47e1ad7637e2bb249fd1-ac60d49f tokens=33852
+(APIServer pid=24803) INFO:     127.0.0.1:56908 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-116e77d808864bc5a355a0bc74ca5dc1-9ca822c1 tokens=33940
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-1dcf3d8fbabb45b5b45fe3088293849f-99266b2f tokens=33945
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-5f003d4ae41b43f4aa17a11fbd7e94ee-a0e079fa tokens=34177
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-9849896634674a22ad594d04fbbc2c54-95649d89 tokens=34135
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-4938397e4a7844b3aec5f1287a62d5ec-ab8e56ca tokens=33755
+(EngineCore pid=25045) [oscar] PD_STEP_STATS {"scope":"engine_lifetime","count_basis":"completed_classified_main_model_steps","total_steps":50,"pure_decode_steps":0,"pure_prefill_steps":50,"mixed_steps":0,"excluded_steps":0,"pure_decode_pct":0.0,"pure_prefill_pct":100.0,"mixed_pct":0.0}
+(APIServer pid=24803) INFO 11-20 03:37:30 [loggers.py:271] Engine 000: Avg prompt throughput: 2019.0 tokens/s, Avg generation throughput: 0.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 28.7%, External prefix cache hit rate: 10.4%
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-c24932ec06db4ac7b6abcb65dfefe41b-b0e25ea0","phase":"initial_schedule","prompt_tokens":34234,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.49,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.49}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-cc974d214587466a8d4bd0e722b294aa-9e0a3ecd","phase":"initial_schedule","prompt_tokens":33936,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.26,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.26}
+(APIServer pid=24803) INFO:     127.0.0.1:54600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-c24932ec06db4ac7b6abcb65dfefe41b-b0e25ea0 tokens=34234
+(APIServer pid=24803) INFO:     127.0.0.1:54602 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-cc974d214587466a8d4bd0e722b294aa-9e0a3ecd tokens=33936
+(EngineCore pid=25045) [oscar] PD_STEP_STATS {"scope":"engine_lifetime","count_basis":"completed_classified_main_model_steps","total_steps":54,"pure_decode_steps":0,"pure_prefill_steps":54,"mixed_steps":0,"excluded_steps":0,"pure_decode_pct":0.0,"pure_prefill_pct":100.0,"mixed_pct":0.0}
+(APIServer pid=24803) INFO 11-20 03:37:40 [loggers.py:271] Engine 000: Avg prompt throughput: 826.5 tokens/s, Avg generation throughput: 0.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 30.0%, External prefix cache hit rate: 10.3%
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-d98890308e304554a55ed32cc56b1e6e-aec2bf9a","phase":"initial_schedule","prompt_tokens":34095,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.85,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.85}
+(APIServer pid=24803) INFO:     127.0.0.1:55498 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-d98890308e304554a55ed32cc56b1e6e-aec2bf9a tokens=34095
+(EngineCore pid=25045) [oscar] PD_STEP_STATS {"scope":"engine_lifetime","count_basis":"completed_classified_main_model_steps","total_steps":56,"pure_decode_steps":0,"pure_prefill_steps":56,"mixed_steps":0,"excluded_steps":0,"pure_decode_pct":0.0,"pure_prefill_pct":100.0,"mixed_pct":0.0}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-5e30884cbb594beebba0d9106f3aa9c0-aeacce1f","phase":"initial_schedule","prompt_tokens":34263,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.42,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.42}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-e3318c03344e4a99897df1e6abb12177-91470087","phase":"initial_schedule","prompt_tokens":33920,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.3,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.3}
+(APIServer pid=24803) INFO:     127.0.0.1:55506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-5e30884cbb594beebba0d9106f3aa9c0-aeacce1f tokens=34263
+(APIServer pid=24803) INFO:     127.0.0.1:55520 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-e3318c03344e4a99897df1e6abb12177-91470087 tokens=33920
+(EngineCore pid=25045) [oscar] PD_STEP_STATS {"scope":"engine_lifetime","count_basis":"completed_classified_main_model_steps","total_steps":60,"pure_decode_steps":0,"pure_prefill_steps":60,"mixed_steps":0,"excluded_steps":0,"pure_decode_pct":0.0,"pure_prefill_pct":100.0,"mixed_pct":0.0}
+(APIServer pid=24803) INFO 11-20 03:37:50 [loggers.py:271] Engine 000: Avg prompt throughput: 1242.2 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 31.9%, External prefix cache hit rate: 10.1%
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-bb88c91ff8774f29a7f107e062e7a0b7-a41e963d","phase":"initial_schedule","prompt_tokens":33831,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.53,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.53}
+(APIServer pid=24803) INFO:     127.0.0.1:46444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-bb88c91ff8774f29a7f107e062e7a0b7-a41e963d tokens=33831
+(EngineCore pid=25045) [oscar] PD_STEP_STATS {"scope":"engine_lifetime","count_basis":"completed_classified_main_model_steps","total_steps":62,"pure_decode_steps":0,"pure_prefill_steps":62,"mixed_steps":0,"excluded_steps":0,"pure_decode_pct":0.0,"pure_prefill_pct":100.0,"mixed_pct":0.0}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-b3b4d2268b7c473bab4877512ffa31b0-b01275a4","phase":"initial_schedule","prompt_tokens":34250,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.45,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.45}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-8b4e5d420c4e4d9fb8a15df03e0335b8-a82ef95c","phase":"initial_schedule","prompt_tokens":33929,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.28,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.28}
+(APIServer pid=24803) INFO:     127.0.0.1:46460 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-b3b4d2268b7c473bab4877512ffa31b0-b01275a4 tokens=34250
+(APIServer pid=24803) INFO:     127.0.0.1:46472 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-093e614ddb024187b357e653a5298080-9b87e412","phase":"initial_schedule","prompt_tokens":33961,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.2,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.2}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-1541aaaa00d14fe1a8a6972443b1708f-b308cc09","phase":"initial_schedule","prompt_tokens":33838,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.52,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.52}
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-8b4e5d420c4e4d9fb8a15df03e0335b8-a82ef95c tokens=33929
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-1ae7ebb7b1194fbb8dbab40d3c7f0a6f-8c85f5aa","phase":"initial_schedule","prompt_tokens":33990,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.12,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.12}
+(APIServer pid=24803) INFO:     127.0.0.1:46488 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:46496 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:38:00 [loggers.py:271] Engine 000: Avg prompt throughput: 2004.9 tokens/s, Avg generation throughput: 0.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 11.3%, Prefix cache hit rate: 35.3%, External prefix cache hit rate: 9.9%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-093e614ddb024187b357e653a5298080-9b87e412 tokens=33961
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-1541aaaa00d14fe1a8a6972443b1708f-b308cc09 tokens=33838
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-b4f5119f2da84a69bb72164b19393e42-a530dfae","phase":"initial_schedule","prompt_tokens":33703,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.87,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.87}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-8271f8c81fc24f04879bcf6c23cb9c01-877e764b","phase":"initial_schedule","prompt_tokens":34254,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.44,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.44}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-138c4008cc674505bb1f35103cb5e087-b1c3035a","phase":"initial_schedule","prompt_tokens":33980,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.15,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.15}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-cdbf3f14db3a489390670820b6aa1544-bbd36827","phase":"initial_schedule","prompt_tokens":33852,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.48,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.48}
+(APIServer pid=24803) INFO:     127.0.0.1:46508 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-c9f48bcfb581445fb9a07a3de2fb3ef1-99d70e8f","phase":"initial_schedule","prompt_tokens":33940,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.25,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.25}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-ca514fc0cc0b4667a21eb9bc2b3ec41d-9c2aee68","phase":"initial_schedule","prompt_tokens":33945,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.24,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.24}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-d33f3154f6c64985ba2ea4f52e410932-83489e1d","phase":"initial_schedule","prompt_tokens":34177,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.64,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.64}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-70ed33a1c99046ef90d6897d49be0f58-a357b67d","phase":"initial_schedule","prompt_tokens":34135,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.75,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.75}
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-1ae7ebb7b1194fbb8dbab40d3c7f0a6f-8c85f5aa tokens=33990
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-afdfff8c506e471d921034a05f4f098e-b3b336f8","phase":"initial_schedule","prompt_tokens":33755,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.73,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.73}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-aa2e302b1d39487a9accd8bce00ee832-bf245307","phase":"initial_schedule","prompt_tokens":34234,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.49,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.49}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-73a20dde8c414247981bb7c79bc17f1c-89801ae9","phase":"initial_schedule","prompt_tokens":33936,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.26,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.26}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-04721b895fd8466f8bce5bcc5c1083d6-94cff5bd","phase":"initial_schedule","prompt_tokens":34095,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.85,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.85}
+(APIServer pid=24803) INFO:     127.0.0.1:43066 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:43082 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:43088 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-af01083c15334666bdb2de0107689002-a19e01f4","phase":"initial_schedule","prompt_tokens":34263,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.42,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.42}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-4f70853dd39e42b7b5038f7969f19fd1-a34478d0","phase":"initial_schedule","prompt_tokens":33920,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.3,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.3}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-a801c43ddaf946bd9a6577c96836519c-a8923774","phase":"initial_schedule","prompt_tokens":33831,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.53,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.53}
+(APIServer pid=24803) INFO:     127.0.0.1:43098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:38:10 [loggers.py:271] Engine 000: Avg prompt throughput: 2001.9 tokens/s, Avg generation throughput: 0.5 tokens/s, Running: 8 reqs, Waiting: 1 reqs, GPU KV cache usage: 46.7%, Prefix cache hit rate: 41.3%, External prefix cache hit rate: 9.4%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-b4f5119f2da84a69bb72164b19393e42-a530dfae tokens=33703
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-8271f8c81fc24f04879bcf6c23cb9c01-877e764b tokens=34254
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-138c4008cc674505bb1f35103cb5e087-b1c3035a tokens=33980
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-ff86717fc1b14217a7cd7cf2762371f6-b640bec0","phase":"initial_schedule","prompt_tokens":34250,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.45,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.45}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-11f428a4f4cc496386d23358d70ea4bb-ad89fc32","phase":"initial_schedule","prompt_tokens":33929,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.28,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.28}
+(APIServer pid=24803) INFO:     127.0.0.1:43106 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:43114 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:43126 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:43130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-cdbf3f14db3a489390670820b6aa1544-bbd36827 tokens=33852
+(APIServer pid=24803) INFO:     127.0.0.1:43138 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:43150 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:43166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:43174 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO 11-20 03:38:20 [loggers.py:271] Engine 000: Avg prompt throughput: 3259.8 tokens/s, Avg generation throughput: 0.8 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 50.3%, Prefix cache hit rate: 43.3%, External prefix cache hit rate: 9.2%
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-c9f48bcfb581445fb9a07a3de2fb3ef1-99d70e8f tokens=33940
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-ca514fc0cc0b4667a21eb9bc2b3ec41d-9c2aee68 tokens=33945
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-d33f3154f6c64985ba2ea4f52e410932-83489e1d tokens=34177
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-70ed33a1c99046ef90d6897d49be0f58-a357b67d tokens=34135
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-ab707c48c8df4f9490aef8e741ee93d4-8e107dd6","phase":"initial_schedule","prompt_tokens":33961,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.2,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.2}
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-6e45b0de04454488b72ea5211b64fcba-90a442e9","phase":"initial_schedule","prompt_tokens":33838,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.52,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.52}
+(APIServer pid=24803) INFO:     127.0.0.1:43186 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:43196 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:43200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-afdfff8c506e471d921034a05f4f098e-b3b336f8 tokens=33755
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-aa2e302b1d39487a9accd8bce00ee832-bf245307 tokens=34234
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-73a20dde8c414247981bb7c79bc17f1c-89801ae9 tokens=33936
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-04721b895fd8466f8bce5bcc5c1083d6-94cff5bd tokens=34095
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-1f86ef4aa1ab4d9fa441813d2c95bf97-9242356a","phase":"initial_schedule","prompt_tokens":33990,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.12,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.12}
+(APIServer pid=24803) INFO:     127.0.0.1:36814 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:36824 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-af01083c15334666bdb2de0107689002-a19e01f4 tokens=34263
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-4f70853dd39e42b7b5038f7969f19fd1-a34478d0 tokens=33920
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-a801c43ddaf946bd9a6577c96836519c-a8923774 tokens=33831
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-ff86717fc1b14217a7cd7cf2762371f6-b640bec0 tokens=34250
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-11f428a4f4cc496386d23358d70ea4bb-ad89fc32 tokens=33929
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-4b3ab566a68b4bfbb2157c9ec17619a1-8356410b","phase":"initial_schedule","prompt_tokens":33703,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":88.87,"external_hit_rate_pct":0.0,"total_hit_rate_pct":88.87}
+(APIServer pid=24803) INFO:     127.0.0.1:53282 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:53288 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=24803) INFO:     127.0.0.1:53298 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-ab707c48c8df4f9490aef8e741ee93d4-8e107dd6 tokens=33961
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-6e45b0de04454488b72ea5211b64fcba-90a442e9 tokens=33838
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-1f86ef4aa1ab4d9fa441813d2c95bf97-9242356a tokens=33990
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-686a4844d0144e9c8de206518446d281-8f7030a3","phase":"initial_schedule","prompt_tokens":34254,"local_hit_tokens":29952,"external_hit_tokens":0,"total_hit_tokens":29952,"hit_rate_denominator":"prompt_tokens","local_hit_rate_pct":87.44,"external_hit_rate_pct":0.0,"total_hit_rate_pct":87.44}
+(APIServer pid=24803) INFO:     127.0.0.1:53302 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=25045) [oscar] PD_HANDOFF_PUBLISHED request=chatcmpl-oscar-pd-4b3ab566a68b4bfbb2157c9ec17619a1-8356410b tokens=33703
+(EngineCore pid=25045) [oscar] PREFIX_CACHE_REQUEST {"request_id":"chatcmpl-oscar-pd-44c2eb1f9f5444c4a3be549d4e626ea8-b44cf939","phase":"initial_schedule","prompt_tokens":33980,"local_hit_

@@ -1,0 +1,383 @@
+{
+  "scope": "User supplied partial logs only; not a complete benchmark or post-budget-change validation.",
+  "roles": {
+    "prefill": {
+      "source": "/Users/loki.yao/.codex/attachments/31233423-9d42-463a-b289-090c624f877d/已粘贴的文本.txt",
+      "sha256": "8bcb8e9588f682f9fe4b7891df56b4ca0f8af2ee63a1008e78dcadf6e685a087",
+      "bytes": 65536,
+      "metrics": [
+        {
+          "time": "03:34:30",
+          "prompt_tps": 3394.5,
+          "generation_tps": 0.1,
+          "running": 3,
+          "waiting_including_deferred": 22,
+          "deferred": 0,
+          "kv_pct": 11.8
+        },
+        {
+          "time": "03:34:40",
+          "prompt_tps": 3417.5,
+          "generation_tps": 0.1,
+          "running": 3,
+          "waiting_including_deferred": 21,
+          "deferred": 0,
+          "kv_pct": 13.0
+        },
+        {
+          "time": "03:34:50",
+          "prompt_tps": 3413.1,
+          "generation_tps": 0.1,
+          "running": 3,
+          "waiting_including_deferred": 20,
+          "deferred": 0,
+          "kv_pct": 12.5
+        },
+        {
+          "time": "03:35:00",
+          "prompt_tps": 3375.5,
+          "generation_tps": 0.1,
+          "running": 4,
+          "waiting_including_deferred": 19,
+          "deferred": 0,
+          "kv_pct": 15.9
+        },
+        {
+          "time": "03:35:10",
+          "prompt_tps": 6816.9,
+          "generation_tps": 0.2,
+          "running": 3,
+          "waiting_including_deferred": 19,
+          "deferred": 0,
+          "kv_pct": 12.5
+        },
+        {
+          "time": "03:35:20",
+          "prompt_tps": 3409.3,
+          "generation_tps": 0.1,
+          "running": 3,
+          "waiting_including_deferred": 19,
+          "deferred": 0,
+          "kv_pct": 12.0
+        },
+        {
+          "time": "03:35:30",
+          "prompt_tps": 3425.9,
+          "generation_tps": 0.1,
+          "running": 3,
+          "waiting_including_deferred": 20,
+          "deferred": 0,
+          "kv_pct": 12.7
+        },
+        {
+          "time": "03:35:40",
+          "prompt_tps": 3391.8,
+          "generation_tps": 0.1,
+          "running": 4,
+          "waiting_including_deferred": 19,
+          "deferred": 0,
+          "kv_pct": 15.9
+        },
+        {
+          "time": "03:35:50",
+          "prompt_tps": 3382.8,
+          "generation_tps": 0.1,
+          "running": 4,
+          "waiting_including_deferred": 20,
+          "deferred": 0,
+          "kv_pct": 16.1
+        },
+        {
+          "time": "03:36:00",
+          "prompt_tps": 6817.2,
+          "generation_tps": 0.2,
+          "running": 3,
+          "waiting_including_deferred": 19,
+          "deferred": 0,
+          "kv_pct": 12.7
+        },
+        {
+          "time": "03:36:10",
+          "prompt_tps": 3395.8,
+          "generation_tps": 0.1,
+          "running": 4,
+          "waiting_including_deferred": 19,
+          "deferred": 0,
+          "kv_pct": 15.5
+        },
+        {
+          "time": "03:36:20",
+          "prompt_tps": 3383.7,
+          "generation_tps": 0.1,
+          "running": 4,
+          "waiting_including_deferred": 19,
+          "deferred": 0,
+          "kv_pct": 15.4
+        },
+        {
+          "time": "03:36:30",
+          "prompt_tps": 6768.6,
+          "generation_tps": 0.2,
+          "running": 2,
+          "waiting_including_deferred": 20,
+          "deferred": 0,
+          "kv_pct": 10.5
+        },
+        {
+          "time": "03:36:40",
+          "prompt_tps": 3425.1,
+          "generation_tps": 0.1,
+          "running": 3,
+          "waiting_including_deferred": 20,
+          "deferred": 1,
+          "kv_pct": 16.2
+        },
+        {
+          "time": "03:36:50",
+          "prompt_tps": 3397.5,
+          "generation_tps": 0.1,
+          "running": 3,
+          "waiting_including_deferred": 20,
+          "deferred": 2,
+          "kv_pct": 21.4
+        },
+        {
+          "time": "03:37:00",
+          "prompt_tps": 5041.7,
+          "generation_tps": 0.5,
+          "running": 9,
+          "waiting_including_deferred": 11,
+          "deferred": 0,
+          "kv_pct": 54.7
+        },
+        {
+          "time": "03:37:10",
+          "prompt_tps": 6232.4,
+          "generation_tps": 0.8,
+          "running": 9,
+          "waiting_including_deferred": 4,
+          "deferred": 0,
+          "kv_pct": 63.5
+        },
+        {
+          "time": "03:37:20",
+          "prompt_tps": 3188.9,
+          "generation_tps": 0.8,
+          "running": 5,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 50.5
+        },
+        {
+          "time": "03:37:30",
+          "prompt_tps": 2019.0,
+          "generation_tps": 0.5,
+          "running": 0,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 0.0
+        },
+        {
+          "time": "03:37:40",
+          "prompt_tps": 826.5,
+          "generation_tps": 0.2,
+          "running": 0,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 0.0
+        },
+        {
+          "time": "03:37:50",
+          "prompt_tps": 1242.2,
+          "generation_tps": 0.3,
+          "running": 0,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 0.0
+        },
+        {
+          "time": "03:38:00",
+          "prompt_tps": 2004.9,
+          "generation_tps": 0.5,
+          "running": 1,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 11.3
+        },
+        {
+          "time": "03:38:10",
+          "prompt_tps": 2001.9,
+          "generation_tps": 0.5,
+          "running": 8,
+          "waiting_including_deferred": 1,
+          "deferred": 0,
+          "kv_pct": 46.7
+        },
+        {
+          "time": "03:38:20",
+          "prompt_tps": 3259.8,
+          "generation_tps": 0.8,
+          "running": 5,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 50.3
+        }
+      ],
+      "complete_first_schedule_records": 77,
+      "first_schedule_kinds": {
+        "cold": 20,
+        "local": 54,
+        "external": 3
+      },
+      "handoff_published": 76,
+      "errors": []
+    },
+    "decode": {
+      "source": "/Users/loki.yao/.codex/attachments/de172013-1148-43cf-9bdc-e66961d6a50e/已粘贴的文本.txt",
+      "sha256": "a3dd8a8f30d4e452d36543aa5e7fb4298ade40b483b3a3fc41ca8f4a61e01212",
+      "bytes": 64504,
+      "metrics": [
+        {
+          "time": "03:37:40",
+          "prompt_tps": 0.2,
+          "generation_tps": 328.1,
+          "running": 26,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 88.8
+        },
+        {
+          "time": "03:37:50",
+          "prompt_tps": 0.3,
+          "generation_tps": 311.7,
+          "running": 25,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 85.3
+        },
+        {
+          "time": "03:38:00",
+          "prompt_tps": 0.3,
+          "generation_tps": 307.6,
+          "running": 19,
+          "waiting_including_deferred": 2,
+          "deferred": 2,
+          "kv_pct": 71.9
+        },
+        {
+          "time": "03:38:10",
+          "prompt_tps": 0.3,
+          "generation_tps": 252.1,
+          "running": 10,
+          "waiting_including_deferred": 4,
+          "deferred": 4,
+          "kv_pct": 34.1
+        },
+        {
+          "time": "03:38:20",
+          "prompt_tps": 0.4,
+          "generation_tps": 197.9,
+          "running": 11,
+          "waiting_including_deferred": 8,
+          "deferred": 8,
+          "kv_pct": 37.5
+        },
+        {
+          "time": "03:38:30",
+          "prompt_tps": 1.7,
+          "generation_tps": 215.6,
+          "running": 24,
+          "waiting_including_deferred": 1,
+          "deferred": 1,
+          "kv_pct": 81.6
+        },
+        {
+          "time": "03:38:40",
+          "prompt_tps": 0.4,
+          "generation_tps": 315.4,
+          "running": 25,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 85.1
+        },
+        {
+          "time": "03:38:50",
+          "prompt_tps": 0.1,
+          "generation_tps": 318.2,
+          "running": 25,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 85.4
+        },
+        {
+          "time": "03:39:00",
+          "prompt_tps": 0.0,
+          "generation_tps": 332.7,
+          "running": 21,
+          "waiting_including_deferred": 1,
+          "deferred": 1,
+          "kv_pct": 72.0
+        },
+        {
+          "time": "03:39:10",
+          "prompt_tps": 0.1,
+          "generation_tps": 187.5,
+          "running": 1,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 3.4
+        },
+        {
+          "time": "03:39:20",
+          "prompt_tps": 0.1,
+          "generation_tps": 53.6,
+          "running": 1,
+          "waiting_including_deferred": 0,
+          "deferred": 0,
+          "kv_pct": 3.4
+        },
+        {
+          "time": "03:39:30",
+          "prompt_tps": 0.1,
+          "generation_tps": 42.6,
+          "running": 1,
+          "waiting_including_deferred": 1,
+          "deferred": 1,
+          "kv_pct": 3.4
+        },
+        {
+          "time": "03:39:40",
+          "prompt_tps": 0.1,
+          "generation_tps": 62.0,
+          "running": 1,
+          "waiting_including_deferred": 1,
+          "deferred": 1,
+          "kv_pct": 3.4
+        },
+        {
+          "time": "03:39:50",
+          "prompt_tps": 0.1,
+          "generation_tps": 64.2,
+          "running": 1,
+          "waiting_including_deferred": 1,
+          "deferred": 1,
+          "kv_pct": 3.4
+        }
+      ],
+      "complete_first_schedule_records": 43,
+      "first_schedule_kinds": {
+        "external": 43
+      },
+      "handoff_published": 0,
+      "errors": []
+    }
+  },
+  "decision": {
+    "prefill_budget_before": 16384,
+    "prefill_budget_after": 24576,
+    "decode_and_fused_budget": 16384,
+    "max_num_seqs": 128,
+    "reason": "P cold requests queue at low KV occupancy. For 33703–34263 prompt tokens, ideal isolated minimum chunks change from 3 to 2; real splitting and mixing may differ. D reaches Running 26, KV 88.8%; do not raise request concurrency.",
+    "remaining_risk": "Prior Ascend full-input reservation gap remains; higher budget does not fix it. Native activations and OSCAR workspace also grow; KV usage alone does not establish HBM headroom."
+  }
+}
