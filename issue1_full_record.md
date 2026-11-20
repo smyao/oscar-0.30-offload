@@ -17,6 +17,8 @@
 
 # 症状速查表（报错关键字 → 条目编号）
 
+- PD的P实例`Running=0, Waiting=26, KV=0%`持续卡住，冷请求可完成、暖prefix反复命中但无restore：见 #184；Ascend producer复制调度遗漏零计算异步接收的对齐豁免。
+
 - native_exact交付后质量单轮38.58/44.19/35.71/38.58、API1173.43秒，用户要求弃用：见 #174；仅记录实测反馈，未将局部反例确认为现场全部根因。
 
 - 32K/64K性能通过，但127条PC质量集十轮top3四项仍落后：见 #173，原无历史精确current路径的额外旋转误差与native_exact政策。
@@ -28904,3 +28906,14 @@ FAILED tests/test_cv_contracts.py::test_npu_cv_matches_independent_dense_pr_orac
 **修复**：host_get先执行已有严格exists查询；不存在则直接返回MissingObjectsError，由现有RPC映射为正常missing，不发GET。存在才读取，保留空返回后的二次存在性检查，以区分并发驱逐与现存对象不可读。exists异常/非法状态、get异常/非bytes/超长、现存空数据及manifest校验失败仍明确报错；不屏蔽SDK日志、不加入negative cache、不改flags或发布协议。并发驱逐发生在预查之后时仍可能触发SDK日志，不能承诺此类错误永不出现。
 
 **验证**：新增冷miss不GET且后续同key发布可读、预查错误不转miss、读取期间驱逐及get异常保留cause等5项实例。metadata/transport/native bridge/native completion/reset共115项主机测试通过。首次本机沙箱禁止/tmp Unix socket绑定；获自动审批后单独重跑metadata文件40项通过，其他75项此前已通过，不将重复执行计为额外覆盖。原端口7878、PC/卸载入口、OSCAR数值、图地址及NPU数据传输不改；未连接真机、重启模型或测量性能。
+
+
+## [184] 真机反馈（2026-11-20 用户回传）· PD的P暖前缀异步准入持续卡住
+
+**现场事实**：用户提供P/D两份片段，随后明确确认持续停在末尾、不再推进。P完成20次PD发布，同时20次共享prefix发布；最末01:46:23为Running0/Waiting23/KV0%，01:46:33为Running0/Waiting26/KV0%/零吞吐且无Deferred。D收到20个唯一请求的完整TP0–3恢复记录，随后01:46:36/46排空。P/D的20个交接token数和顺序一致，但request ID不同，不能伪作严格ID关联。原始附件、字节哈希与路径在`reports/pd_prefill_stall_20261120/`。用户此前还提供过同一P请求29952-token PREFIX_HIT反复打印；移除打印没有修复进度问题。
+
+**源码根因与本地复现**：先前只检查主线Scheduler，遗漏了Ascend的实际替代实现。`vllm_ascend.patch.platform.patch_balance_schedule`在导入时替换Scheduler；vLLM0.23的kv_producer使`_disable_preemption=True`，即使balance关闭也进入BalanceScheduler自身schedule。其WAITING分支在外部异步命中时合法设置`num_new_tokens=0`，随后无条件执行Mamba对齐，并因结果为0直接break。还未执行allocate_slots或update_state_after_alloc，故既无页占用、无Deferred，也无worker恢复；后续请求被队首挡住。主线已有`and not load_kv_async`保护。用只读参考中的实际完整Ascend方法、真实splitter和26条waiting主机夹具复现：冷请求能推进，暖29952命中连续多轮均0调度/0分配/26waiting；这是主机代码反例，不伪写为新增设备执行记录。
+
+**修复**：外部插件在Ascend模块导入完成后，仅为该WAITING对齐条件补主线已有的`not load_kv_async`。零计算恢复仍传0给分配器，保留异步等待与全TP完成；RUNNING/普通prefill的对齐、P禁抢占、角色、PC、16K预算、MTP和所有数值/CANN/timer保持。使用严格识别的内存AST转换，保持原函数globals、签名及零参数super的类闭包；已正确的上游版本原样保留，未知接缝明确失败，卸载恢复原描述符，不编辑或部署原生源码。固定candidate与node93直启均自动安装，启动输出一次ASYNC_PREFIX_ADMISSION_FIX。
+
+**验证边界**：214项主机回归通过，覆盖原始卡住反例、修复后异步分配与完成后续算、cold/sync路径、主线委托、插件幂等/卸载和已有PD生命周期；已有不兼容schedule hook明确报冲突。具体命令与最终结果见同目录主机验证记录及PD说明。独立真实allocator反例还确认了该Ascend副本缺完整输入容量/在途预留保护：合成651页池（非现场配置）中26条恢复耗尽650可用页后，续算连续5轮均分配失败；此容量缺口本轮未修，不能解释现场KV0，也不据此认定现场26请求容量不足。未连接真机、未测速；零计算guard缺陷精确解释现场症状，修复后的现场恢复、整轮质量和性能尚未取得证据，不声称所有挂起或吞吐成本已消除。

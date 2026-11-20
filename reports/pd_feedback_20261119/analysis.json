@@ -1,0 +1,259 @@
+{
+  "source": "/Users/loki.yao/.codex/attachments/094fdceb-bdc4-4830-81ff-8eedbe6b6d56/已粘贴的文本.txt",
+  "source_sha256": "a6db1b7dfb0b9433615403ea6c222775c5f68aa862004d487b2e13dd2d611b9c",
+  "scope": "User-provided D log excerpt; no agent device access or benchmark",
+  "unique_pd_restore_requests": 15,
+  "requests_with_all_four_rank_records": 14,
+  "restores": {
+    "chatcmpl-oscar-pd-725a88a1faa44737b6548b2e480c6c6e-9130ab2f": {
+      "tokens": 33945,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-f4b87afc390a47bc9d1c3c579ba03e57-a7f8ac69": {
+      "tokens": 34177,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-98867487576746cb9daeb028339de00d-a66159a1": {
+      "tokens": 34135,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-db3eeda94b54491fb6f07c5bb0e60ccf-bc7aded4": {
+      "tokens": 33755,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-6fa14710c3ae4dbeb9b52a2e0f682668-bbc9c689": {
+      "tokens": 34234,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-be36c4bbdaca4a228ec4c7ab54a46e3d-9102d214": {
+      "tokens": 33936,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-693d7d49855f43af9f066db5cdf31428-83911bd1": {
+      "tokens": 34095,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-81bdb22c7813400991c368b86b45582d-abf28134": {
+      "tokens": 34263,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-4f221f23accc42dfb09ac152ed79039e-930a33cd": {
+      "tokens": 33920,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-d9e8ce120d8d4c7da316e02d337b2e89-b50d88bd": {
+      "tokens": 33831,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-42443e8fa8c14cc781fc9555e5563e7f-95c7bd73": {
+      "tokens": 34250,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-990e2aea09594dcbadce7c5527e6f11a-8e32be72": {
+      "tokens": 33929,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-418009de10204a6fbdf11910e877dc1e-b86f87ad": {
+      "tokens": 33961,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-e3115724d5994651b46a4ac98953d2a2-9d83b22f": {
+      "tokens": 33838,
+      "ranks": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "chatcmpl-oscar-pd-f544a5e3f9c043e49ed3867f41c5ecfa-957608f3": {
+      "tokens": 33990,
+      "ranks": [
+        0,
+        2,
+        3
+      ]
+    }
+  },
+  "samples": [
+    {
+      "time": "11:07:13",
+      "running": 1,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 3.4,
+      "generation_tokens_per_second": 44.0
+    },
+    {
+      "time": "11:07:23",
+      "running": 2,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 7.3,
+      "generation_tokens_per_second": 50.9
+    },
+    {
+      "time": "11:07:33",
+      "running": 2,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 6.9,
+      "generation_tokens_per_second": 72.9
+    },
+    {
+      "time": "11:07:43",
+      "running": 1,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 3.4,
+      "generation_tokens_per_second": 67.7
+    },
+    {
+      "time": "11:07:53",
+      "running": 2,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 6.8,
+      "generation_tokens_per_second": 62.7
+    },
+    {
+      "time": "11:08:03",
+      "running": 2,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 7.3,
+      "generation_tokens_per_second": 70.1
+    },
+    {
+      "time": "11:08:13",
+      "running": 1,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 3.4,
+      "generation_tokens_per_second": 65.8
+    },
+    {
+      "time": "11:08:23",
+      "running": 1,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 3.4,
+      "generation_tokens_per_second": 45.3
+    },
+    {
+      "time": "11:08:33",
+      "running": 1,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 3.5,
+      "generation_tokens_per_second": 65.9
+    },
+    {
+      "time": "11:08:43",
+      "running": 2,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 6.8,
+      "generation_tokens_per_second": 74.1
+    },
+    {
+      "time": "11:08:53",
+      "running": 2,
+      "waiting_including_deferred": 1,
+      "deferred": 1,
+      "kv_usage_pct": 6.8,
+      "generation_tokens_per_second": 69.8
+    }
+  ],
+  "last_step_stats": {
+    "scope": "engine_lifetime",
+    "count_basis": "completed_classified_main_model_steps",
+    "total_steps": 2100,
+    "pure_decode_steps": 2086,
+    "pure_prefill_steps": 1,
+    "mixed_steps": 13,
+    "excluded_steps": 0,
+    "pure_decode_pct": 99.33,
+    "pure_prefill_pct": 0.05,
+    "mixed_pct": 0.62
+  },
+  "limits": [
+    "Last request is cut off in the excerpt; missing rank is not proof of failure.",
+    "HTTP 200 in streaming is not proof of complete response.",
+    "Step percentages are not time percentages.",
+    "Waiting includes Deferred; ordinary waiting is zero at the sampled times.",
+    "No timings for client, P work/save, manifest wait or D restore; bottleneck remains unassigned."
+  ],
+  "local_validation": {
+    "command": ".venv/bin/python -m pytest -q tests/test_offload_prefix_lookup.py tests/test_offload_service_probe.py tests/test_prefix_cache_request_logging.py",
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 1.52
+  }
+}

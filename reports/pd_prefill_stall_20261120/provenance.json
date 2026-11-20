@@ -1,0 +1,12 @@
+{
+  "prefill_user.log": {
+    "source": "/Users/loki.yao/.codex/attachments/25f93f38-8b5a-40fc-8ac8-4d217aeef610/已粘贴的文本.txt",
+    "sha256": "12fac6571a722e6801d8aecd6beea4c31dfda4e15bb601fbb7726fbb8d00736c",
+    "bytes": 25319
+  },
+  "decode_user.log": {
+    "source": "/Users/loki.yao/.codex/attachments/68686e04-e809-4739-8eb0-0a0f7a34fc0b/已粘贴的文本.txt",
+    "sha256": "a815f9c89e425741d77db1b9dc6c40f2ac1cb5c536a6e520efcea23a1416c045",
+    "bytes": 52447
+  }
+}

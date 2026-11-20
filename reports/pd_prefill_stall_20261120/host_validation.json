@@ -1,0 +1,38 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_async_prefix_admission.py",
+    "tests/test_pd_prefill_admission.py",
+    "tests/test_plugin.py",
+    "tests/test_pd_handoff.py",
+    "tests/test_pd_launch.py",
+    "tests/test_offload_prefix_lookup.py",
+    "tests/test_offload_async_bridge.py",
+    "tests/test_offload_lifecycle.py",
+    "tests/test_offload_native_completion.py",
+    "tests/test_prefix_checkpoint_integration.py",
+    "tests/test_prefix_checkpoint_lifecycle.py",
+    "tests/test_prefix_cache_request_logging.py",
+    "tests/test_pd_step_stats.py",
+    "tests/test_offload_async_load.py",
+    "tests/test_offload_async_native_policy.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 5.782,
+  "summary": "214 passed in 5.30s",
+  "base_head": "26c933ac5ef00efc68b2dabf3bbde765cd0fffc5",
+  "scope": "Host-only actual Ascend scheduling source and external plugin regression. No NPU, SDK integration, model quality, graph replay or performance acceptance.",
+  "passed": 214,
+  "source_sha256": {
+    "oscar_ascend/plugin.py": "d4a998efd880706421dadf1c13649e2ede16905cc0d87cf62cf25e24f6695017",
+    "oscar_ascend/integration/async_prefix_admission.py": "f0e90c51c5ca85deb51a72478f606e88a42c4c976a8b7c6414d4a1fbe95abd8d",
+    "tests/test_async_prefix_admission.py": "3d6d1bfb9877ee37ff0cbafe41b4fafb662a1472a58dbd9e3af473c5ffe7603c",
+    "tests/test_pd_prefill_admission.py": "261315ffb43ee09cc7fd60fb18349dc033f4d929f249a9649ce1cb9ad6c91f2d",
+    "references/vllm-ascend/vllm_ascend/patch/platform/patch_balance_schedule.py": "408c685820945f4f19105a315bfb2c0970b912993e85a8ffee8fba1ca2382867",
+    "references/vllm/vllm/v1/core/sched/scheduler.py": "9ae1491f57a6294e32416b93ef2ea68107fa0d65c3a4d7f745f1261012f735e9"
+  },
+  "remaining_independent_risk": "Ascend copied scheduler capacity reservation gap remains; see capacity_reproduction.json. Not the supplied zero-KV-use stall."
+}

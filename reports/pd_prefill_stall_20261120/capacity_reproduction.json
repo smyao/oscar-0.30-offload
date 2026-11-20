@@ -1,0 +1,265 @@
+{
+  "schema": "oscar-pd-host-capacity-counterexample-v1",
+  "status": "reproduced_independent_capacity_gap",
+  "evidence": "actual native Python allocator and Ascend Mamba manager on host metadata",
+  "synthetic_pool_not_target_capacity": true,
+  "target_pool_capacity_known": false,
+  "target_connected": false,
+  "npu_or_sdk_executed": false,
+  "benchmark_executed": false,
+  "capacity_fix_implemented": false,
+  "current_zero_kv_stall_explained_by_this_case": false,
+  "current_fix_scope": "only the missing WAITING async-load Mamba alignment guard",
+  "pool_pages": 651,
+  "initial_free_pages": 650,
+  "group_block_sizes": [
+    2304,
+    768,
+    768,
+    768
+  ],
+  "request_count": 26,
+  "prompt_tokens_after_pd_truncation": 33945,
+  "external_prefix_tokens": 29952,
+  "next_prefill_tokens": 3072,
+  "lookahead_tokens": 3,
+  "admissions": [
+    {
+      "request_id": "0",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 625
+    },
+    {
+      "request_id": "1",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 600
+    },
+    {
+      "request_id": "2",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 575
+    },
+    {
+      "request_id": "3",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 550
+    },
+    {
+      "request_id": "4",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 525
+    },
+    {
+      "request_id": "5",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 500
+    },
+    {
+      "request_id": "6",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 475
+    },
+    {
+      "request_id": "7",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 450
+    },
+    {
+      "request_id": "8",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 425
+    },
+    {
+      "request_id": "9",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 400
+    },
+    {
+      "request_id": "10",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 375
+    },
+    {
+      "request_id": "11",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 350
+    },
+    {
+      "request_id": "12",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 325
+    },
+    {
+      "request_id": "13",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 300
+    },
+    {
+      "request_id": "14",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 275
+    },
+    {
+      "request_id": "15",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 250
+    },
+    {
+      "request_id": "16",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 225
+    },
+    {
+      "request_id": "17",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 200
+    },
+    {
+      "request_id": "18",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 175
+    },
+    {
+      "request_id": "19",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 150
+    },
+    {
+      "request_id": "20",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 125
+    },
+    {
+      "request_id": "21",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 100
+    },
+    {
+      "request_id": "22",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 75
+    },
+    {
+      "request_id": "23",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 50
+    },
+    {
+      "request_id": "24",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 25
+    },
+    {
+      "request_id": "25",
+      "compute_tokens": 0,
+      "external_tokens": 29952,
+      "allocated_pages": 25,
+      "free_pages_after": 0
+    }
+  ],
+  "tail_retries": [
+    {
+      "attempt": 1,
+      "requests_checked": 26,
+      "admitted_request_ids": [],
+      "minimum_required_new_pages": 8,
+      "maximum_required_new_pages": 8,
+      "free_pages": 0
+    },
+    {
+      "attempt": 2,
+      "requests_checked": 26,
+      "admitted_request_ids": [],
+      "minimum_required_new_pages": 8,
+      "maximum_required_new_pages": 8,
+      "free_pages": 0
+    },
+    {
+      "attempt": 3,
+      "requests_checked": 26,
+      "admitted_request_ids": [],
+      "minimum_required_new_pages": 8,
+      "maximum_required_new_pages": 8,
+      "free_pages": 0
+    },
+    {
+      "attempt": 4,
+      "requests_checked": 26,
+      "admitted_request_ids": [],
+      "minimum_required_new_pages": 8,
+      "maximum_required_new_pages": 8,
+      "free_pages": 0
+    },
+    {
+      "attempt": 5,
+      "requests_checked": 26,
+      "admitted_request_ids": [],
+      "minimum_required_new_pages": 8,
+      "maximum_required_new_pages": 8,
+      "free_pages": 0
+    }
+  ],
+  "interpretation": "With this deliberately synthetic pool, all 26 zero-compute async restores fit but leave no pages for any request's next prefill. The Ascend producer scheduler preserves disabled preemption and lacks the main scheduler's full-sequence/reservation admission checks. The guard fix makes this existing independent capacity gap reachable; this is not proof that the reported server has this capacity or will hit the same state.",
+  "source_sha256": {
+    "references/vllm-ascend/vllm_ascend/patch/platform/patch_balance_schedule.py": "408c685820945f4f19105a315bfb2c0970b912993e85a8ffee8fba1ca2382867",
+    "references/vllm-ascend/vllm_ascend/patch/platform/patch_mamba_manager.py": "f39b28a75509ff5b8617104a00c73e6bd21b8b7acd43f81b50c57ea7c474815e",
+    "references/vllm/vllm/v1/core/kv_cache_manager.py": "a69aa08062714b40b149648bbec031a42d22e422fbf9543cd10fbd12d2496edb",
+    "references/vllm/vllm/v1/core/single_type_kv_cache_manager.py": "dc425e1e87b6157f3e5c46be2bfee54076ccb020b86c5a8aaa3d9901c75e46ef",
+    "references/vllm/vllm/v1/core/kv_cache_coordinator.py": "aeca063d319413d2bd0f094158a16be08c2a4c9b1c96a21617f97936c23bd9ce",
+    "references/vllm/vllm/v1/core/block_pool.py": "84755b84c36ed6460ceefe2690c9484a9c31488c5da6daa6c918f497d8837dee",
+    "tests/test_prefix_checkpoint_lifecycle.py": "7de62e4a67aef5da1ae5cf3284196577c9e9fc26a43be440ba80d7164d32a82e",
+    "tests/test_prefix_checkpoint_retention.py": "9f859982474b42c8ac44e0d848df5e0f0332207aecb4e12b8a1d737f6d7c7ef3",
+    "tests/test_runtime_native.py": "f262d89114db8d4aed5df7d25d7f582617700b3775ed3dff70199fb24a7f6836",
+    "reports/pd_prefill_stall_20261120/capacity_reproduction.py": "2872c1350d1670f849473fdc172d3bc083c25c318183f799c9c2274b85b6ebf4"
+  }
+}

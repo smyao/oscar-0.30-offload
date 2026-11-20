@@ -79,3 +79,25 @@ python3 -m tools.install_serve --variant candidate --pd-role decode --rear-cards
 参照档案 #183 的“控制路径重复日志不等于实际传输”边界，本轮移除 connector 两处查询阶段的 `KV_OFFLOAD_PREFIX_HIT` 打印。原生 scheduler 在成功分配前可以重试匹配，因此同请求重复 HIT 不是重复 DMA 的证据。保留每请求一次的 `PREFIX_CACHE_REQUEST`、真实保存/恢复及所有错误；查询与传输行为不变。服务 probe 改为以完整四 rank `kind=prefix` 恢复为必要证据，旧 HIT 仅保留为可选报告字段，单 HIT 或缺任意 rank 均不能通过。
 
 本地主机回归 47 项通过（prefix lookup、服务 probe、请求级命中统计），命令和结果见 `analysis.json`。未改调度、并发、启动配置、CANN/PT/数值或 timer；移除打印不等于已经解决 D 的低并发，也没有本轮修改后的现场速度证据。
+
+## 2026-11-20 P 侧暖前缀异步准入卡住修复
+
+用户确认新日志末尾持续卡住：P有26条waiting、0条running、KV占用0%；D收到此前20次交接后排空。两份原始日志与哈希保存在 `reports/pd_prefill_stall_20261120/`，档案 #184 区分现场事实、源码结论和主机复现。
+
+此前只检查主线Scheduler不足以覆盖实际P执行路径。Ascend的 `patch_balance_schedule` 在导入时替换Scheduler；vLLM0.23下P的 `kv_producer` 角色启用原生禁抢占策略，因此即使balance关闭也执行BalanceScheduler自己的schedule副本。该副本缺少主线已有的异步接收保护：外部prefix命中先设置 `num_new_tokens=0`，随后进入Mamba splitter，结果仍为0便直接 `break`，尚未执行页分配或恢复派发。这准确产生无Running、无页占用、无Deferred且队首不断重试的状态；它也解释旧的同request PREFIX_HIT刷屏。D默认委托主线，不会触发这个P专属选择条件。
+
+外部插件对已加载或随后导入的该模块安装精确的函数内存修复，仅把WAITING分支条件补为 `self.need_mamba_block_aligned_split and not load_kv_async`。保留0-token异步分配、源页生命周期、全TP完成屏障和恢复后的真正计算；RUNNING/普通prefill对齐及原生P禁抢占策略不变。修复保留原函数globals、默认参数、签名和 `super()` 所需的类闭包；已有正确guard的版本保持原样，无法识别的代码结构明确报错。原生源码文件与CANN产物不改，也不改kv_role、PC、MTP、16384预算、128并发上限或timer。
+
+固定candidate和node93入口自动安装，无新增启动参数。更新代码并重启P后，受影响版本应在启动时打印一次：
+
+```text
+[oscar] ASYNC_PREFIX_ADMISSION_FIX scheduler=BalanceScheduler zero_compute_receive=enabled native_files=unchanged
+```
+
+214项主机回归通过：执行真实Ascend方法，覆盖冷请求正常推进、原始暖命中26条队列卡住、修复后的零计算异步分配、完成前不forward及恢复后续算，并验证主线委托、加载/卸载和既有PD生命周期。与已有request-window schedule hook不能组合的安装顺序均明确报冲突，不静默漏装；当前candidate未启用该实验开关。最终命令与结果见 `reports/pd_prefill_stall_20261120/host_validation.json`。准入测试的allocator spy隔离了状态机，不证明任意物理容量下26条请求都能同时驻留。agent未连接真机或测速；这是已复现代码缺陷的修复，现场恢复与模型质量/性能仍需真实运行证据。P同步保存、控制查询锁耦合等吞吐成本仍存在，不能将本次进度修复写成吞吐验收通过。
+
+### 独立的容量准入缺口（未修复，非本次零占用根因）
+
+同一Ascend副本还缺少主线WAITING分配的 `full_sequence_must_fit`、`reserved_blocks` 和 `_inflight_prefills` 登记。用真实KVCacheManager、AscendMambaManager和2304/768四组布局，在**合成651页池（650可用，非现场配置）**上复现：26条33945-token请求各恢复29952-token prefix、各占25页，池耗尽后连续5轮全部无法分配3072-token续块；P禁抢占使该状态不能靠抢占解除。复现代码与结果见同目录 `capacity_reproduction.py` / `capacity_reproduction.json`。
+
+本轮仅补零计算异步接收guard，未改变既有容量策略；这一缺口在高占用时仍可能形成第二种停滞，不能宣称本轮消除了所有PD挂起。现场末尾KV为0且缺少实际池页数，不符合该容量反例，不能据此认定现场BS26容量不足。容量保护应单独覆盖恢复中、运行中、完成/取消和混合冷暖请求的预留生命周期，不能通过固定降低并发或仅增加单个kwargs冒充完整修复。

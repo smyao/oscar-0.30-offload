@@ -1,5 +1,7 @@
 # 完成状态与证据
 
+2026-11-20 PD卡住：用户确认P持续Running0/Waiting26/KV0、D排空。已在真实Ascend BalanceScheduler方法上复现kv_producer路径遗漏异步接收guard：暖prefix命中0计算量被Mamba对齐后的break挡住，未分配/未恢复。外部插件仅补WAITING异步接收豁免，保持原生P禁抢占、PC、角色、16K预算、页所有权与全TP屏障，原生参考/CANN/timer不动。见[档案#184](../issue1_full_record.md)及[修复与主机验证](pd_separation_20261119.md#2026-11-20-p-侧暖前缀异步准入卡住修复)。此为代码复现和主机修复，修改后的现场进展/质量/性能不据此升级。
+
 2026-11-19 PD现场反馈：用户D片段已有14条四rank完整PD恢复、持续生成及图回放日志；采样Running为1–2，Waiting 1已含Deferred 1，不能认定D内有26条可执行请求积压。移除P/D共享connector在匹配重试时的重复HIT打印，保留实际恢复和请求级统计；服务probe仍要求四rank联合恢复，47项主机回归通过。详见[现场证据与并发分析](pd_separation_20261119.md#2026-11-19-用户现场反馈与日志消噪)。仅确认片段中的链路运行，整轮完成、模型质量、性能和修改后效果不据此升级；agent未连接设备或测速。
 
 2026-11-19 PD分离：在卸载分支新增显式P/D角色、N−1原生GDN边界、全TP完整状态交接、原生源页延迟释放和D异步准入，以及文本OpenAI HTTP/SSE代理。固定candidate直启与probe入口共用角色配置。新增双实例/异址/TP1与TP4/none与align/错误和取消/本机HTTP回归；最终结果见[PD设计及部署](pd_separation_20261119.md)和对应host_validation.json。原生树、CANN/PT/数值/MTP/图模式/16384预算/timer不改；未连接真机或测速，不将主机通过写成SDK/NPU/模型/图/质量/性能验收。

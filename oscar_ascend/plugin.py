@@ -263,6 +263,11 @@ def _patch_request_window_scheduler(module):
     """Keep native schedule/preempt bodies; add missing forced-reset notices."""
     if not _request_windows_configured():
         return
+    from .integration.async_prefix_admission import is_async_prefix_admission_repaired
+    if any(p.owner is module.Scheduler and p.name == "schedule"
+           and is_async_prefix_admission_repaired(p.replacement) for p in _patches):
+        raise OscarHookConflictError(
+            "request-window schedule hook conflicts with Ascend async prefix admission repair")
 
     def preempt(original):
         def wrapped(scheduler, request, timestamp):
@@ -368,6 +373,30 @@ def _patch_scheduler(module):
         _patch_offload_scheduler(module)
     else:
         _patch_scheduler_output(module)
+
+
+def _patch_ascend_async_prefix_admission(module):
+    """#184/#127/#128: permit zero-compute receives on Ascend's P scheduler."""
+    if not _offload_configured():
+        return
+    from .integration.async_prefix_admission import (
+        is_async_prefix_admission_repaired, repair_async_prefix_admission)
+    cls = module.BalanceScheduler
+    existing = next((p for p in _patches if p.owner is cls and p.name == "schedule"), None)
+    if existing is not None:
+        # Use the registry's conflict check without transforming a second time.
+        _patch(cls, "schedule", repair_async_prefix_admission)
+        if not is_async_prefix_admission_repaired(existing.replacement):
+            raise OscarHookConflictError(
+                "Ascend async prefix admission repair conflicts with an existing schedule hook")
+        return
+    original = cls.__dict__["schedule"]
+    repaired = repair_async_prefix_admission(original)
+    if repaired is original:  # Upstream already has the receive guard.
+        return
+    _patch(cls, "schedule", lambda original: repaired)
+    print("[oscar] ASYNC_PREFIX_ADMISSION_FIX scheduler=BalanceScheduler "
+          "zero_compute_receive=enabled native_files=unchanged", flush=True)
 
 
 def _patch_prefix_cache_logging(module):
@@ -716,6 +745,7 @@ _callbacks = {
     "vllm_ascend.spec_decode.llm_base_proposer": _patch_mtp_proposer,
     "vllm.model_executor.layers.attention.attention": _patch_attention_registration,
     "vllm.v1.core.sched.scheduler": _patch_scheduler,
+    "vllm_ascend.patch.platform.patch_balance_schedule": _patch_ascend_async_prefix_admission,
     "vllm_ascend.ops.triton.reject_sample": _patch_native_greedy_sampling,
     "vllm_ascend.sample.rejection_sampler": _patch_native_greedy_sampling,
     "vllm_ascend.ops.gdn_attn_builder": _patch_gdn_prefill_classification,
