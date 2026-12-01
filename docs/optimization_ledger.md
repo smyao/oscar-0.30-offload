@@ -221,3 +221,7 @@ Kt/Vt共同连续NZ发布的新实验：`experiments/c4_kvt_nz/`将K也改为物
 
 - **C4 MDL资格仍未建立**：真H16基底CPU20全1008任务28.28秒通过；候选CPU20在120秒未完成。独立CPU4保留所有任务且按源码重建owner后，baseline仍120秒超时，已停止换拓扑或加时。原始日志、44份失败PID专属GM临时数据均已归档校验，资源已回收；未证实OOM/SDK死锁，不判数学错误，更不判通过。C4生产未启用MDL。[状态](../reports/c4_mdl_load_20261012/summary.json)、[超时审查](../reports/c4_mdl_cpu4_timeout_review_20261012.md)。
 - **压缩码字直接NZ研究**：在UINT16码字上新增4352B Gather，再按原Shift/And和FP32 Mul/Add形成NZ；history免去后置64KiB FP32重排。显式UB171680B，Cast/Mul/Add各4→8、source1/2精确域转换及Rv常量均须计费；host全码型/地址筛选通过，真实CPU/CANN helper已通过：K/V各65536码型与17个旧新FP32bits/status/非法值/尾部/guards用例，12.374秒；完整消费者和速度未验收。[设计](../csrc/experiments/decode_direct_nz/README.md)。
+
+## 2026-12-01 用户指定改造：C4 展开 KV 的 L1 复用
+
+在当前 official BF16 C4 中增加两个各128KiB的独立B1缓冲，保持一个MatmulImpl及原QK/PV交错顺序。K/V每轮各显式装载一次，四成员共享；原AIV→GM发布仍保留，无额外UB/GM或跨step BF16历史缓存。C1调用语义不变，但B装载实现改为C16已有的外部B1方式，必须纳入数值门。decode/C16/PT/PC/卸载/timer/服务参数未改；不能将旧独立GM-B消费次数等同实测HBM流量。已接默认candidate生成链并保留精确逆变换母源SHA门。主机验证与SDK配对脚手架见[本轮记录](c4_resident_kv_20261201.md)；**CANN/SDK CPU-debug/NPU/图/质量/性能未验证**，本机无SDK/Lima，不连接真机、不报提速倍率。这是当前BF16固定tile驻留修改，不重启已回退的AIV全NZ发布实验。

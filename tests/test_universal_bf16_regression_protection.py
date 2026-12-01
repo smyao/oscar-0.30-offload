@@ -1,9 +1,11 @@
 """Archive #126/#145/#148/#172/#174: source and route protection.
 
 The fixed hashes were read from git show 232b563b:<path> and 34bc2b75:<path>.
-They protect the complete decoder and unchanged current-only/C4/routing path,
+They protect the complete decoder and unchanged current-only/routing path,
 while retaining the independently changed C16 from 34bc2b75. No context-length
 parameter or new threshold is permitted in those pinned dispatch/runtime files.
+The user-authorized C4 L1 transport change is reversed exactly before comparing
+its original 232b digest; this does not relax any numerical/ownership source pin.
 This does not assert that every 32K stage is original: warm C16 still differs
 from 232b563b, and no source/host check proves device or end-to-end speed.
 """
@@ -49,10 +51,13 @@ def digest(data):
 
 @pytest.mark.parametrize("path,expected", sorted(BASE_232B_SHA256.items()))
 def test_restored_and_unchanged_production_bytes_match_232b(path, expected):
-    if path in {"oscar_ascend/runtime.py", "tools/target_cli.py", "configs/target.json"}:
+    if path == "csrc/kernels/attention_cv_official_cluster4.cpp":
+        from tools.official_cluster4_l1_transform import inverse
+        assert digest(inverse((ROOT / path).read_text())) == expected
+    elif path in {"oscar_ascend/runtime.py", "tools/target_cli.py", "configs/target.json"}:
         # The user explicitly authorized offload and its bounded service probe.
         # Remove only the exact reviewed seams, retaining the original SHA for
-        # every other byte. CANN and attention routes keep unconditional hashes.
+        # every other byte. Other CANN kernels and attention routes stay pinned.
         original = before_authorized_offload_extension(path, (ROOT / path).read_text())
         assert digest(original) == expected
     else:
@@ -73,7 +78,10 @@ def test_default_and_packaged_generation_cannot_reenable_decode_cast_experiment(
     assert digest(generated.outputs()[path]) == expected
     assert digest(generated.cluster(16)) == RETAINED_34BC_SHA256[
         "csrc/kernels/attention_cv_official_cluster16.cpp"]
-    assert digest(generated.cluster(4)) == BASE_232B_SHA256[
+    from tools.official_cluster4_l1_transform import inverse
+    assert digest(inverse(generated.cluster(4))) == BASE_232B_SHA256[
+        "csrc/kernels/attention_cv_official_cluster4.cpp"]
+    assert digest(generated.cluster(4, optimize=False)) == BASE_232B_SHA256[
         "csrc/kernels/attention_cv_official_cluster4.cpp"]
 
 

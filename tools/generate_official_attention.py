@@ -162,6 +162,9 @@ def cluster(size, *, optimize=True):
         from tools.official_softmax_visibility_transform import transform as visibility
         from tools.official_finite_transform import transform as finite
         text = finite(visibility(text))
+    if optimize and size == 4:
+        from tools.official_cluster4_l1_transform import transform as resident_kv
+        text = resident_kv(text)
     return text
 
 

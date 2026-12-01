@@ -1,0 +1,8 @@
+{
+  "configs/target.json": "be73a9c8375327d9053bbd3ebe06edd7ffa277e148df07843c57e1b11300860c",
+  "tools/target_cli.py": "fe661d5aebc7ab4c05c12df29bb877a2a0adbec8c2f23f24faed75be76c20d2a",
+  "tools/serving_variants.py": "ff31ae7106ac76f4d7fcfb069f280fc7bdcfd187e2ee04667d85f396745f1e42",
+  "tests/offload_frozen_contract.py": "96f2d249c5d2c4637cbace559f33278f3906adc33aeb4579bfabd63b962eda41",
+  "tests/test_stable_launch_frozen.py": "35ad3f329f9b08d4ecb1c526257ee0c2979256174a8193dbdcc6b6388410a8dc",
+  "reports/precision_stability_20261028/accepted_candidate_config.json": "48f4bbbe3f1fafde34d0a2112a1d56f94f45da19174b6c3b53f403bd939fcbfc"
+}

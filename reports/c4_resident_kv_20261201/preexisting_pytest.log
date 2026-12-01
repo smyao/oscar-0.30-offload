@@ -1,0 +1,49 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_ test_restored_and_unchanged_production_bytes_match_232b[configs/target.json-855b35cc37935ef52e61308a742c758b7ae7081b27d826ade33e6a89e00fc416] _
+/var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-preexisting-9u2tvrv8/test_preexisting_universal.py:57: in test_restored_and_unchanged_production_bytes_match_232b
+    assert digest(original) == expected
+E   AssertionError: assert 'b9867f11162d...84afb6e80ff50' == '855b35cc3793...e6a89e00fc416'
+E
+E     - 855b35cc37935ef52e61308a742c758b7ae7081b27d826ade33e6a89e00fc416
+E     + b9867f11162d76c43eecc3a28d715c48ea29b59c3b9ee22988284afb6e80ff50
+_ test_restored_and_unchanged_production_bytes_match_232b[tools/target_cli.py-ca282f3b52f866159f2f8ad7ab9d3f5b616cdd0b707dfd43f979b6caff6e07b5] _
+/var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-preexisting-9u2tvrv8/test_preexisting_universal.py:57: in test_restored_and_unchanged_production_bytes_match_232b
+    assert digest(original) == expected
+E   AssertionError: assert '7b573587bacd...b97c12b359b44' == 'ca282f3b52f8...9b6caff6e07b5'
+E
+E     - ca282f3b52f866159f2f8ad7ab9d3f5b616cdd0b707dfd43f979b6caff6e07b5
+E     + 7b573587bacd6eddfecbc14576ad7a3ca4ac6fbe28e81932f0db97c12b359b44
+___ test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source ____
+/var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-preexisting-9u2tvrv8/test_preexisting_universal.py:82: in test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source
+    text = before_authorized_offload_extension('tools/serving_variants.py', text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/offload_frozen_contract.py:94: in before_authorized_offload_extension
+    assert text.count(current) == 1, f"{path}: authorized offload seam changed or duplicated"
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: tools/serving_variants.py: authorized offload seam changed or duplicated
+____ test_candidate_configuration_matches_accepted_performance_base[False] _____
+/var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-preexisting-9u2tvrv8/test_preexisting_universal.py:100: in test_candidate_configuration_matches_accepted_performance_base
+    assert candidate_config(prefix) == expected
+E   AssertionError: assert {'model': '/s...0.0.0.0', ...} == {'model': '/s...0.0.0.0', ...}
+E
+E     Omitting 53 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {'pd_prefill_max_num_batched_tokens': 24576}
+E     Use -v to get more diff
+_____ test_candidate_configuration_matches_accepted_performance_base[True] _____
+/var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-preexisting-9u2tvrv8/test_preexisting_universal.py:100: in test_candidate_configuration_matches_accepted_performance_base
+    assert candidate_config(prefix) == expected
+E   AssertionError: assert {'model': '/s...0.0.0.0', ...} == {'model': '/s...0.0.0.0', ...}
+E
+E     Omitting 53 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {'pd_prefill_max_num_batched_tokens': 24576}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED ../../../../../var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-preexisting-9u2tvrv8/test_preexisting_universal.py::test_restored_and_unchanged_production_bytes_match_232b[configs/target.json-855b35cc37935ef52e61308a742c758b7ae7081b27d826ade33e6a89e00fc416]
+FAILED ../../../../../var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-preexisting-9u2tvrv8/test_preexisting_universal.py::test_restored_and_unchanged_production_bytes_match_232b[tools/target_cli.py-ca282f3b52f866159f2f8ad7ab9d3f5b616cdd0b707dfd43f979b6caff6e07b5]
+FAILED ../../../../../var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-preexisting-9u2tvrv8/test_preexisting_universal.py::test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source
+FAILED ../../../../../var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-preexisting-9u2tvrv8/test_preexisting_universal.py::test_candidate_configuration_matches_accepted_performance_base[False]
+FAILED ../../../../../var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-preexisting-9u2tvrv8/test_preexisting_universal.py::test_candidate_configuration_matches_accepted_performance_base[True]
+5 failed, 39 deselected in 0.06s

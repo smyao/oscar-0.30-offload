@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-01",
+  "branch": "oscar-new-7-offload",
+  "base_commit": "f5bb116ba181c3cb6303ef49dd47ad4c59ae2430",
+  "scope": "C4 external B1 KV reuse; host checks only",
+  "source_sha256": {
+    "csrc/kernels/attention_cv_official_cluster4.cpp": "f1deff3e6824feb9cb610eea3be868bb6a0377b5a44658a9a1a2f8288f75e9e5",
+    "tools/generate_official_attention.py": "4b7e8955f9273f969c6bfd7b03c47ca1089797d0f518d5fd2dcee8dbccb4b0d3",
+    "tools/official_cluster4_l1_transform.py": "57e505113ecdf094d2215c56de64d496c798ca8f7ce19f5eeeff1493e27f9716",
+    "tools/validate_cluster4_l1.py": "df20e6a5d251f21643dbf9d25b5f10bca28e9addab46eaabfc564ad283e4410c",
+    "tests/test_official_cluster4_l1.py": "d4c46da983117a399236abdb744063b208bc5ee8f610e47e4c8c7b3be8a1d840",
+    "tests/test_cluster4_l1_validation.py": "f1d06791159a9389650082f9dc608e81983566e9b5da1c74a35ee5d5836579c4",
+    "tests/test_universal_bf16_regression_protection.py": "f6e5e6ea67f303fbc80a8ebeef3130cbec0df8a50eb07262ec527d191d1afbd5"
+  },
+  "unchanged_from_base": {
+    "csrc/kernels/attention_cv_official_decode.cpp": "817a5cbb7738e9ad572e39796838cd915a902c98301c452e21caefe6ceaebc22",
+    "csrc/kernels/attention_cv_official_cluster16.cpp": "1bcf9ccfe0181f3103b255f67589845a9d83b4e232baa9aa11561b61326d8264",
+    "csrc/kernels/attention_aligned_unpack.h": "ad8e7aee0a6521a71e9346fa12eac81f4b4356c01507a4257e5c72c866376e07",
+    "configs/target.json": "be73a9c8375327d9053bbd3ebe06edd7ffa277e148df07843c57e1b11300860c",
+    "scripts/start_node93_oscar.sh": "ce2f43e699b8a5337796ee5cdeeb99897b259bfe36b210c217141d1f6b8c9069",
+    "scripts/env_node93_memcache.sh": "bb0f48736ff8f48e35997142086e7c9a344c0e340986120cde08ab1f360a2b23",
+    "tools/serving_variants.py": "ff31ae7106ac76f4d7fcfb069f280fc7bdcfd187e2ee04667d85f396745f1e42",
+    "oscar_ascend/runtime.py": "8c664b2411229283dc759f86c9015be040d7a6f9d8483510be7f59526bac009d"
+  },
+  "generation_check": "passed",
+  "git_diff_check": "passed",
+  "focused_host_suite": {
+    "passed": 117,
+    "skipped": 29,
+    "failed": 0,
+    "files": [
+      "tests/test_official_cluster4_l1.py",
+      "tests/test_cluster4_l1_validation.py",
+      "tests/test_official_attention_generation.py",
+      "tests/test_official_reference.py",
+      "tests/test_official_lifecycle_probes.py",
+      "tests/test_bf16_runtime_dispatch.py",
+      "tests/test_install_serve.py",
+      "tests/test_serving_variants.py",
+      "tests/test_cv_contracts.py"
+    ],
+    "skip_reasons": {
+      "C++ harness syntax check: Xcode CommandLineTools unavailable": 1,
+      "opt-in real NPU tests, not replaced with CPU": 28
+    }
+  },
+  "universal_source_and_route_suite": {
+    "passed": 39,
+    "failed": 5,
+    "preexisting_failures_verified_at_base": 5,
+    "failure_domains": [
+      "PD config target JSON/source SHA (2)",
+      "old serving_variants offload seam (1)",
+      "candidate config with pd_prefill_max_num_batched_tokens=24576 (2)"
+    ],
+    "baseline_reproduction": "preexisting_pytest.log",
+    "baseline_source_identity": "preexisting_source_identity.json",
+    "baseline_log_format": "trailing whitespace stripped; error text and results preserved",
+    "baseline_raw_log_sha256": "540b66abee642a0fec8152f75ac52923bc33c1241646c229cf30a4a6e6e2d82d"
+  },
+  "launch": {
+    "devices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "port": 7878,
+    "prefix_caching": true,
+    "entry": "bash scripts/start_node93_oscar.sh",
+    "plan": "launch_plan.json"
+  },
+  "CANN_compilation": "not_run: SDK/Lima unavailable",
+  "official_CPU_debug": "not_run: SDK unavailable",
+  "NPU_completion": "not_run",
+  "graph_capture": "not_run",
+  "graph_replay": "not_run",
+  "model_quality": "not_run",
+  "performance": "not_run",
+  "limits": [
+    "source invariants and host fixture tests do not execute AscendC kernels",
+    "C1 uses explicit B1 loads too and requires numerical validation",
+    "AIV to GM publication remains",
+    "no actual HBM traffic or end-to-end speedup claim"
+  ]
+}
