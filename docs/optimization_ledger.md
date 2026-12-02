@@ -225,3 +225,5 @@ Kt/Vt共同连续NZ发布的新实验：`experiments/c4_kvt_nz/`将K也改为物
 ## 2026-12-01 用户指定改造：C4 展开 KV 的 L1 复用
 
 在当前 official BF16 C4 中增加两个各128KiB的独立B1缓冲，保持一个MatmulImpl及原QK/PV交错顺序。K/V每轮各显式装载一次，四成员共享；原AIV→GM发布仍保留，无额外UB/GM或跨step BF16历史缓存。C1调用语义不变，但B装载实现改为C16已有的外部B1方式，必须纳入数值门。decode/C16/PT/PC/卸载/timer/服务参数未改；不能将旧独立GM-B消费次数等同实测HBM流量。已接默认candidate生成链并保留精确逆变换母源SHA门。主机验证与SDK配对脚手架见[本轮记录](c4_resident_kv_20261201.md)；**CANN/SDK CPU-debug/NPU/图/质量/性能未验证**，本机无SDK/Lima，不连接真机、不报提速倍率。这是当前BF16固定tile驻留修改，不重启已回退的AIV全NZ发布实验。
+
+2026-12-02 q4/q1 精确BF16发布：保留原FP32检查和异常Cast，正常window/current直接使用既有BF16 UB，短tile仅发布Cube消费的16对齐范围，Q padding直接写BF16正零。完整旧源SHA通过严格inverse保护，history数学/分片/flags/C4/C16/PC/MTP/argv/timer不动。candidate实际生成启用；主机证据、SDK配对工具及未验边界见[专项记录](decode_precise_transport_20261202.md)。不连接真机，不计实测性能收益。上一轮C4用户反馈融合推理无明显差异，定性保留。

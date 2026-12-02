@@ -4,8 +4,8 @@ The fixed hashes were read from git show 232b563b:<path> and 34bc2b75:<path>.
 They protect the complete decoder and unchanged current-only/routing path,
 while retaining the independently changed C16 from 34bc2b75. No context-length
 parameter or new threshold is permitted in those pinned dispatch/runtime files.
-The user-authorized C4 L1 transport change is reversed exactly before comparing
-its original 232b digest; this does not relax any numerical/ownership source pin.
+The user-authorized C4 L1 and decode precise transport changes are reversed
+exactly before comparing original 232b digests; all other source pins remain.
 This does not assert that every 32K stage is original: warm C16 still differs
 from 232b563b, and no source/host check proves device or end-to-end speed.
 """
@@ -51,7 +51,10 @@ def digest(data):
 
 @pytest.mark.parametrize("path,expected", sorted(BASE_232B_SHA256.items()))
 def test_restored_and_unchanged_production_bytes_match_232b(path, expected):
-    if path == "csrc/kernels/attention_cv_official_cluster4.cpp":
+    if path == "csrc/kernels/attention_cv_official_decode.cpp":
+        from tools.official_decode_precise_transform import inverse
+        assert digest(inverse((ROOT / path).read_text())) == expected
+    elif path == "csrc/kernels/attention_cv_official_cluster4.cpp":
         from tools.official_cluster4_l1_transform import inverse
         assert digest(inverse((ROOT / path).read_text())) == expected
     elif path in {"oscar_ascend/runtime.py", "tools/target_cli.py", "configs/target.json"}:
@@ -75,7 +78,11 @@ def test_default_and_packaged_generation_cannot_reenable_decode_cast_experiment(
     assert inspect.signature(generated.decode).parameters["optimize"].default is False
     assert digest(generated.decode()) == expected
     assert digest(generated.decode(optimize=False)) == expected
-    assert digest(generated.outputs()[path]) == expected
+    from tools.official_decode_precise_transform import inverse as decode_inverse
+    assert digest(decode_inverse(generated.outputs()[path])) == expected
+    assert generated.outputs()[path] == generated.decode(optimize=False, precise=True)
+    with pytest.raises(ValueError, match="retired decode batch Cast"):
+        generated.decode(optimize=True, precise=True)
     assert digest(generated.cluster(16)) == RETAINED_34BC_SHA256[
         "csrc/kernels/attention_cv_official_cluster16.cpp"]
     from tools.official_cluster4_l1_transform import inverse

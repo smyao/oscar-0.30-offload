@@ -33,9 +33,8 @@ def test_generated_sources_keep_numerical_hot_path_and_old_mothers(family):
     # their exact anchors before checking ALL numerical/ownership code.
     numerical_source = source
     if family == "decode":
-        numerical_source = numerical_source.replace(
-            "oscar_c16_cast::CastRne(rounded,scores,activeRows*kKvRows);",
-            "oscar_bf16::CastRne(rounded,scores,activeRows*kKvRows);")
+        from tools.official_decode_precise_transform import inverse
+        numerical_source = inverse(numerical_source)
     if family == "cluster16":
         from tools import official_finite_transform as finite
         from tools import official_softmax_visibility_transform as visibility

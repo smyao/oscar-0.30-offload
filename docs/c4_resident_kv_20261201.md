@@ -47,3 +47,5 @@ bash scripts/start_node93_oscar.sh
 ```
 
 该入口编译安装当前候选后启动服务，要求原 MemCache MetaService 已在运行；它不新建中央服务，也不更改现有 host_shm/device_rdma 配置。不使用 `--rear-cards`。
+
+2026-12-02 用户反馈：PD 融合真机验证“没有明显的性能差异”。未提供本轮具体时长或采样区间，故不填造倍率，也不将条件字节账转为实测收益。后续改造转向 [q4/q1 精确数据发布](decode_precise_transport_20261202.md)，本 C4 实现保持。

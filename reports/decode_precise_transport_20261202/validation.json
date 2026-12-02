@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-02",
+  "branch": "oscar-new-7-offload",
+  "base_commit": "53dd8179a932ffee219be2cb18f26fe0204abaff",
+  "scope": "q4/q1 precise BF16 operand transport and Q padding; host checks only",
+  "source_sha256": {
+    "csrc/kernels/attention_cv_official_decode.cpp": "5a067267a8cc0cb9ab9de976bb12db2b8671fc0e74738928002ca82dd60e00b8",
+    "tools/generate_official_attention.py": "e2b30b5026ac7d35e9295153d0554cf29f698701547e969166a55a50babf5278",
+    "tools/official_decode_precise_transform.py": "5ddc0202e5af8a7b42442e2ab361cbc4afe4623882f3d30700829add394127ab",
+    "tools/validate_decode_precise.py": "9388e95b888251e0c369c14cbc55e38a39a41831413a72b627908c68f8411425",
+    "tests/test_decode_precise_transport.py": "2ecd9334b05794c4789a1b34f6d78f9883d8344403151e03346ab650eb1774ae",
+    "tests/test_official_attention_generation.py": "4f16d8dfce79a5ff9148ea4ee30cae0f9873d0d34887434168944a6f0e5454eb",
+    "tests/test_universal_bf16_regression_protection.py": "c94fcb3419ab768c520be96527e23f5d3ca6d6759286e6b4251c2a22c6269ca4"
+  },
+  "unchanged_from_base": {
+    "csrc/kernels/attention_cv_official_cluster4.cpp": "f1deff3e6824feb9cb610eea3be868bb6a0377b5a44658a9a1a2f8288f75e9e5",
+    "csrc/kernels/attention_cv_official_cluster16.cpp": "1bcf9ccfe0181f3103b255f67589845a9d83b4e232baa9aa11561b61326d8264",
+    "csrc/kernels/attention_aligned_unpack.h": "ad8e7aee0a6521a71e9346fa12eac81f4b4356c01507a4257e5c72c866376e07",
+    "configs/target.json": "be73a9c8375327d9053bbd3ebe06edd7ffa277e148df07843c57e1b11300860c",
+    "tools/target_cli.py": "fe661d5aebc7ab4c05c12df29bb877a2a0adbec8c2f23f24faed75be76c20d2a",
+    "tools/serving_variants.py": "ff31ae7106ac76f4d7fcfb069f280fc7bdcfd187e2ee04667d85f396745f1e42",
+    "scripts/start_node93_oscar.sh": "ce2f43e699b8a5337796ee5cdeeb99897b259bfe36b210c217141d1f6b8c9069",
+    "scripts/env_node93_memcache.sh": "bb0f48736ff8f48e35997142086e7c9a344c0e340986120cde08ab1f360a2b23",
+    "oscar_ascend/runtime.py": "8c664b2411229283dc759f86c9015be040d7a6f9d8483510be7f59526bac009d"
+  },
+  "exact_inverse_sha256": "817a5cbb7738e9ad572e39796838cd915a902c98301c452e21caefe6ceaebc22",
+  "finite_BF16_host_proof": {
+    "scope": "host_Torch_conversion_only",
+    "finite_encodings": 65280,
+    "signed_zeros": 2,
+    "subnormal_encodings": 254,
+    "nonfinite_encodings_require_original_error_path": 256,
+    "CANN_cast_semantics": "not_run"
+  },
+  "generation_check": "passed",
+  "git_diff_check": "passed",
+  "focused_host_suite": {
+    "passed": 148,
+    "failed": 5,
+    "skipped": 1,
+    "seconds": 9.57,
+    "files": [
+      "tests/test_decode_precise_transport.py",
+      "tests/test_official_attention_generation.py",
+      "tests/test_official_decode_cast_transform.py",
+      "tests/test_universal_bf16_regression_protection.py",
+      "tests/test_official_runtime.py",
+      "tests/test_probe_official_attention.py",
+      "tests/test_official_lifecycle_probes.py",
+      "tests/test_install_serve.py",
+      "tests/test_serving_variants.py"
+    ],
+    "skip_reason": "generated host C++ harness syntax: xcrun cannot start; Xcode CommandLineTools missing",
+    "preexisting_failures": {
+      "count": 5,
+      "domains": [
+        "configs/target.json frozen pre-PD SHA",
+        "tools/target_cli.py frozen pre-PD SHA",
+        "serving_variants old offload seam",
+        "candidate config extra pd_prefill_max_num_batched_tokens (PC false/true)"
+      ],
+      "confirmation": "Re-executed the five HEAD tests, with only ROOT adjusted for a temporary location, against the affected files unchanged from HEAD: same 5 failed, 39 deselected. Also recorded at base in reports/c4_resident_kv_20261201/validation.json. No test expected hashes or config values were relaxed."
+    }
+  },
+  "new_transport_suite": {
+    "passed": 13,
+    "skipped": 1,
+    "failed": 0
+  },
+  "independent_source_review": {
+    "reviewers": 2,
+    "blocking_findings": 0,
+    "scope": "source/control-flow/UB ownership/paired harness only, not CANN execution"
+  },
+  "paired_CPU_debug_harness": {
+    "cases": 18,
+    "families": [
+      "q4",
+      "q1"
+    ],
+    "available_modes": [
+      0,
+      1
+    ],
+    "replays_same_addresses": 2,
+    "checks": [
+      "complete prepared-task output ownership",
+      "different output poisons",
+      "bitwise partial/LSE/status control comparison",
+      "independent v4 oracle for healthy data",
+      "canaries and immutable inputs/tasks",
+      "NaN/Inf and finite ReduceSum overflow",
+      "nonfinite/tag error precedence",
+      "virtual128 and physical512 page/ring crossings"
+    ],
+    "execution": "not_run: official CANN CPU-debug SDK unavailable"
+  },
+  "launch": {
+    "entry": "bash scripts/start_node93_oscar.sh",
+    "devices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "port": 7878,
+    "TP": 4,
+    "pd_role": null,
+    "prefix_caching": true,
+    "memcache_offload": true,
+    "load_async": true,
+    "max_num_batched_tokens": 16384,
+    "num_speculative_tokens": 3,
+    "vllm_argv_identical_to_previous_delivery": true,
+    "plan": "launch_plan.json"
+  },
+  "CANN_compilation": "not_run: SDK/Lima unavailable",
+  "official_CPU_debug": "not_run: SDK unavailable",
+  "NPU_completion": "not_run",
+  "graph_capture": "not_run",
+  "graph_replay": "not_run",
+  "model_quality": "not_run",
+  "performance": "not_run",
+  "limits": [
+    "Host Torch all-encoding proof does not certify device Cast subnormal semantics.",
+    "Source review cannot certify asynchronous DMA ownership at runtime.",
+    "Precise KV still goes through GM; history INT2 dequantization is unchanged.",
+    "No claimed measured memory-traffic, latency or throughput improvement."
+  ]
+}
