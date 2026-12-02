@@ -1,0 +1,83 @@
+{
+  "baseline_commit": "c1f5d5ed7ca9136e9578e3983f789ea142fd5317",
+  "source": "git archive exact HEAD; no working-tree files copied",
+  "snapshot": "/private/tmp/oscar-head-regression-p5uf884t",
+  "archive_bytes": 35563520,
+  "archive_sha256": "4e33aafdc65c81cabb8a2f70156e9b7b7b186cfa81ed519f4909b7c8f01a3931",
+  "python": "/Users/loki.yao/Documents/workgit/gpt_new_oscar_kimi_2/.venv/bin/python",
+  "references": {
+    "mode": "read-only reused reference tree symlink",
+    "forward_context_sha256": "1c6fa51e9a02a120fed5e7357afb1190516cbdfefd1c644dfcd860603f1527c5"
+  },
+  "scope": "six selected existing host regressions; no kernel execution/NPU/performance",
+  "command": [
+    "/Users/loki.yao/Documents/workgit/gpt_new_oscar_kimi_2/.venv/bin/python",
+    "/private/tmp/oscar-head-regression-p5uf884t/run_selected.py"
+  ],
+  "process_returncode": 1,
+  "log": "reports/decode_task_efficiency_20261202/baseline_failures.log",
+  "returncode": 1,
+  "selected": [
+    "tests/test_universal_bf16_regression_protection.py::test_restored_and_unchanged_production_bytes_match_232b[configs/target.json-855b35cc37935ef52e61308a742c758b7ae7081b27d826ade33e6a89e00fc416]",
+    "tests/test_universal_bf16_regression_protection.py::test_restored_and_unchanged_production_bytes_match_232b[tools/target_cli.py-ca282f3b52f866159f2f8ad7ab9d3f5b616cdd0b707dfd43f979b6caff6e07b5]",
+    "tests/test_universal_bf16_regression_protection.py::test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source",
+    "tests/test_universal_bf16_regression_protection.py::test_candidate_configuration_matches_accepted_performance_base[False]",
+    "tests/test_universal_bf16_regression_protection.py::test_candidate_configuration_matches_accepted_performance_base[True]",
+    "tests/test_mixed_prepare_reuse.py::test_legacy_v3_16k_mixed_forward_selects_aligned_decode_and_c16_with_prepare_reuse"
+  ],
+  "results": [
+    {
+      "nodeid": "tests/test_universal_bf16_regression_protection.py::test_restored_and_unchanged_production_bytes_match_232b[configs/target.json-855b35cc37935ef52e61308a742c758b7ae7081b27d826ade33e6a89e00fc416]",
+      "phase": "call",
+      "outcome": "failed",
+      "longrepr": "tests/test_universal_bf16_regression_protection.py:65: in test_restored_and_unchanged_production_bytes_match_232b\n    assert digest(original) == expected\nE   AssertionError: assert 'b9867f11162d...84afb6e80ff50' == '855b35cc3793...e6a89e00fc416'\nE     \nE     - 855b35cc37935ef52e61308a742c758b7ae7081b27d826ade33e6a89e00fc416\nE     + b9867f11162d76c43eecc3a28d715c48ea29b59c3b9ee22988284afb6e80ff50"
+    },
+    {
+      "nodeid": "tests/test_universal_bf16_regression_protection.py::test_restored_and_unchanged_production_bytes_match_232b[tools/target_cli.py-ca282f3b52f866159f2f8ad7ab9d3f5b616cdd0b707dfd43f979b6caff6e07b5]",
+      "phase": "call",
+      "outcome": "failed",
+      "longrepr": "tests/test_universal_bf16_regression_protection.py:65: in test_restored_and_unchanged_production_bytes_match_232b\n    assert digest(original) == expected\nE   AssertionError: assert '7b573587bacd...b97c12b359b44' == 'ca282f3b52f8...9b6caff6e07b5'\nE     \nE     - ca282f3b52f866159f2f8ad7ab9d3f5b616cdd0b707dfd43f979b6caff6e07b5\nE     + 7b573587bacd6eddfecbc14576ad7a3ca4ac6fbe28e81932f0db97c12b359b44"
+    },
+    {
+      "nodeid": "tests/test_universal_bf16_regression_protection.py::test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source",
+      "phase": "call",
+      "outcome": "failed",
+      "longrepr": "tests/test_universal_bf16_regression_protection.py:97: in test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source\n    text = before_authorized_offload_extension('tools/serving_variants.py', text)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/offload_frozen_contract.py:94: in before_authorized_offload_extension\n    assert text.count(current) == 1, f\"{path}: authorized offload seam changed or duplicated\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: tools/serving_variants.py: authorized offload seam changed or duplicated"
+    },
+    {
+      "nodeid": "tests/test_universal_bf16_regression_protection.py::test_candidate_configuration_matches_accepted_performance_base[False]",
+      "phase": "call",
+      "outcome": "failed",
+      "longrepr": "tests/test_universal_bf16_regression_protection.py:115: in test_candidate_configuration_matches_accepted_performance_base\n    assert candidate_config(prefix) == expected\nE   AssertionError: assert {'model': '/s...0.0.0.0', ...} == {'model': '/s...0.0.0.0', ...}\nE     \nE     Omitting 53 identical items, use -vv to show\nE     Left contains 1 more item:\nE     {'pd_prefill_max_num_batched_tokens': 24576}\nE     Use -v to get more diff"
+    },
+    {
+      "nodeid": "tests/test_universal_bf16_regression_protection.py::test_candidate_configuration_matches_accepted_performance_base[True]",
+      "phase": "call",
+      "outcome": "failed",
+      "longrepr": "tests/test_universal_bf16_regression_protection.py:115: in test_candidate_configuration_matches_accepted_performance_base\n    assert candidate_config(prefix) == expected\nE   AssertionError: assert {'model': '/s...0.0.0.0', ...} == {'model': '/s...0.0.0.0', ...}\nE     \nE     Omitting 53 identical items, use -vv to show\nE     Left contains 1 more item:\nE     {'pd_prefill_max_num_batched_tokens': 24576}\nE     Use -v to get more diff"
+    },
+    {
+      "nodeid": "tests/test_mixed_prepare_reuse.py::test_legacy_v3_16k_mixed_forward_selects_aligned_decode_and_c16_with_prepare_reuse",
+      "phase": "call",
+      "outcome": "failed",
+      "longrepr": "tests/test_mixed_prepare_reuse.py:255: in test_legacy_v3_16k_mixed_forward_selects_aligned_decode_and_c16_with_prepare_reuse\n    f.run(metadata)\ntests/test_prepare_reuse.py:160: in run\n    impl.forward(SimpleNamespace(layer_name=name), q, kv, kv,\noscar_ascend/integration/impl.py:136: in forward\n    return dispatch_mixed_decode(self, layer, query, key, value, kv_cache,\noscar_ascend/integration/mixed_decode_split.py:116: in dispatch_mixed_decode\n    impl.forward(layer,query[tb:te],key[tb:te],value[tb:te],kv_cache,child,output=output[tb:te])\noscar_ascend/integration/impl.py:294: in forward\n    mode_args = (dequant_mode(attn_metadata, self.provider.config),)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\noscar_ascend/integration/aligned_math.py:18: in dequant_mode\n    raise OscarReadinessError(\"fp32_metadata requires official aligned BF16 attention\")\nE   oscar_ascend.integration.runtime_api.OscarReadinessError: fp32_metadata requires official aligned BF16 attention"
+    }
+  ],
+  "package_file": "/private/tmp/oscar-head-regression-p5uf884t/oscar_ascend/__init__.py",
+  "variant_file": "/private/tmp/oscar-head-regression-p5uf884t/tools/serving_variants.py",
+  "snapshot_source_sha256": {
+    "tests/test_universal_bf16_regression_protection.py": "c94fcb3419ab768c520be96527e23f5d3ca6d6759286e6b4251c2a22c6269ca4",
+    "tests/test_mixed_prepare_reuse.py": "18f4af63bf411d89a690dae467200380a942c555008bf6db449a8feb87764364",
+    "tests/offload_frozen_contract.py": "96f2d249c5d2c4637cbace559f33278f3906adc33aeb4579bfabd63b962eda41",
+    "configs/target.json": "be73a9c8375327d9053bbd3ebe06edd7ffa277e148df07843c57e1b11300860c",
+    "tools/target_cli.py": "fe661d5aebc7ab4c05c12df29bb877a2a0adbec8c2f23f24faed75be76c20d2a",
+    "tools/serving_variants.py": "ff31ae7106ac76f4d7fcfb069f280fc7bdcfd187e2ee04667d85f396745f1e42",
+    "oscar_ascend/integration/aligned_math.py": "88f16ef5cd13d1c668890b8b53f4d458870311b36c0c64b957f08e2bcdc7da56"
+  },
+  "conclusion": {
+    "selected": 6,
+    "failed": 6,
+    "all_six_reproduce_at_unmodified_HEAD": true,
+    "scope_limit": "This proves these six failures predate the current uncommitted patches; it does not certify new kernels or justify ignoring other failures."
+  }
+}

@@ -53,7 +53,8 @@ def digest(data):
 def test_restored_and_unchanged_production_bytes_match_232b(path, expected):
     if path == "csrc/kernels/attention_cv_official_decode.cpp":
         from tools.official_decode_precise_transform import inverse
-        assert digest(inverse((ROOT / path).read_text())) == expected
+        from tools.official_decode_tasks_transform import inverse as tasks_inverse
+        assert digest(inverse(tasks_inverse((ROOT / path).read_text()))) == expected
     elif path == "csrc/kernels/attention_cv_official_cluster4.cpp":
         from tools.official_cluster4_l1_transform import inverse
         assert digest(inverse((ROOT / path).read_text())) == expected
@@ -79,8 +80,9 @@ def test_default_and_packaged_generation_cannot_reenable_decode_cast_experiment(
     assert digest(generated.decode()) == expected
     assert digest(generated.decode(optimize=False)) == expected
     from tools.official_decode_precise_transform import inverse as decode_inverse
-    assert digest(decode_inverse(generated.outputs()[path])) == expected
-    assert generated.outputs()[path] == generated.decode(optimize=False, precise=True)
+    from tools.official_decode_tasks_transform import inverse as tasks_inverse
+    assert digest(decode_inverse(tasks_inverse(generated.outputs()[path]))) == expected
+    assert generated.outputs()[path] == generated.decode(optimize=False, precise=True, tasks=True)
     with pytest.raises(ValueError, match="retired decode batch Cast"):
         generated.decode(optimize=True, precise=True)
     assert digest(generated.cluster(16)) == RETAINED_34BC_SHA256[

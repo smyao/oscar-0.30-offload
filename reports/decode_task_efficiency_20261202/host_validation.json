@@ -1,0 +1,47 @@
+{
+  "scope": "host_source_identity_fixture_oracle_and_staging_only",
+  "pytest": {
+    "command": ".venv/bin/python -m pytest -q tests/test_decode_task_efficiency.py",
+    "returncode": 0,
+    "output": "..........s                                                              [100%]\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_decode_task_efficiency.py:248: host compiler unavailable: xcrun: error: invalid active developer path (/Library/Developer/CommandLineTools), missing xcrun at: /Library/Developer/CommandLineTools/usr/bin/xcrun\n10 passed, 1 skipped in 9.00s\n"
+  },
+  "staging": {
+    "status": "passed",
+    "path": "/var/folders/7j/33nttyqs7ss78clh7tx4gy240000gn/T/oscar-decode-tasks-stage-s1u85w4k/sources",
+    "control_sha256": "5a067267a8cc0cb9ab9de976bb12db2b8671fc0e74738928002ca82dd60e00b8",
+    "candidate_sha256": "6ac2f91af043214a0ea0477b933a58124e7f16b428e1fd75d558c240879a585b"
+  },
+  "fixture_matrix_declared": {
+    "cases": 23,
+    "replays": 2,
+    "dequant_modes": [
+      0,
+      1
+    ],
+    "configurations": 92,
+    "scope": "fixture/harness configuration; not kernel executions"
+  },
+  "host_oracle": {
+    "healthy_cases": 8,
+    "replays_per_case": 2,
+    "dequant_modes": [
+      0,
+      1
+    ],
+    "evaluations": 32,
+    "scope": "existing independent v4 reference over declarative owners; actual prepare is deferred to SDK harness"
+  },
+  "fault_cases": {
+    "scope": "fixture payloads, explicit task patches and status expectations checked on host; old/new kernel comparison not_run"
+  },
+  "cpu_debug": "not_run",
+  "CANN_compile": "not_run",
+  "NPU": "not_run",
+  "graph": "not_run",
+  "performance": "not_run",
+  "limitations": [
+    "Local CANN CPU-debug SDK unavailable",
+    "Host C++ syntax check skipped because xcrun CommandLineTools path is invalid",
+    "Fixed-address paired SDK harness has not executed"
+  ]
+}

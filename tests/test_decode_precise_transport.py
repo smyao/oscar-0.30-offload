@@ -32,7 +32,8 @@ def test_candidate_is_exact_reversible_delta_of_frozen_control():
     assert validation.sha256(control.encode()) == validation.BASELINE_SHA256
     assert candidate == transform(control)
     assert inverse(candidate) == control
-    assert (validation.ROOT / validation.SOURCE_PATH).read_text() == candidate
+    from tools.official_decode_tasks_transform import inverse as tasks_inverse
+    assert tasks_inverse((validation.ROOT / validation.SOURCE_PATH).read_text()) == candidate
     with pytest.raises(ValueError):
         decode(optimize=True, precise=True)
     with pytest.raises(ValueError):
@@ -218,12 +219,16 @@ def test_error_fixtures_assert_order_not_just_any_error(fixtures):
 
 def test_staging_binds_control_candidate_and_rejects_source_drift(tmp_path):
     output = tmp_path / "stage"
-    manifest = validation.stage(output)
+    with pytest.raises(ValueError, match="current decode differs"):
+        validation.stage(output)
+    manifest = validation.stage(output, historical_precise_only=True)
+    assert manifest["scope"] == "historical_precise_only"
+    assert manifest["current_production_validated"] is False
     assert manifest["control_sha256"] == validation.BASELINE_SHA256
     assert all(manifest[k] == "not_run" for k in ("cpu_debug", "NPU", "graph", "performance"))
     validation.verify_sources(output, manifest)
     with pytest.raises(FileExistsError):
-        validation.stage(output)
+        validation.stage(output, historical_precise_only=True)
     (output / "candidate.cpp").write_text("modified")
     with pytest.raises(ValueError, match="staged validation source changed"):
         validation.verify_sources(output, manifest)

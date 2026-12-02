@@ -101,7 +101,7 @@ def remove_c1_inverse(text, publish):
     return edit_function(text, "VectorTask", vector)
 
 
-def decode(*, optimize=False, precise=False):
+def decode(*, optimize=False, precise=False, tasks=False):
     # Archive #172: preserve the 232b563b q4/q1 implementation at every
     # context length. The batched-cast experiment remains explicitly
     # reproducible, but must not be composed into serving output again.
@@ -109,6 +109,8 @@ def decode(*, optimize=False, precise=False):
     # this complete base; it does not re-enable multi-repeat Cast.
     if optimize and precise:
         raise ValueError("retired decode batch Cast cannot compose with precise transport")
+    if tasks and not precise:
+        raise ValueError("decode task efficiency requires precise transport")
     text = remove_c1_inverse(mother("decode"), "CastRne(rounded,acc")
     text = replace(text, "kNormReady=12,kRotReady=13,kTaskDone=14;", "kTaskDone=14;")
     text = edit_function(text, "HistoryCubeTask", lambda f: replace(f,
@@ -132,6 +134,9 @@ def decode(*, optimize=False, precise=False):
         text = transform(text)
     if precise:
         from tools.official_decode_precise_transform import transform
+        text = transform(text)
+    if tasks:
+        from tools.official_decode_tasks_transform import transform
         text = transform(text)
     return text
 
@@ -222,7 +227,7 @@ def prepare_tasks():
 
 
 def outputs():
-    result = {ROOT / "csrc/kernels/attention_cv_official_decode.cpp": decode(optimize=False, precise=True)}
+    result = {ROOT / "csrc/kernels/attention_cv_official_decode.cpp": decode(optimize=False, precise=True, tasks=True)}
     result[ROOT / "csrc/kernels/attention_official_tasks.cpp"] = prepare_tasks()
     for size in (4, 16):
         result[ROOT / f"csrc/kernels/attention_cv_official_cluster{size}.cpp"] = cluster(size)

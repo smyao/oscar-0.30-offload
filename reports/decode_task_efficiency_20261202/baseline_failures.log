@@ -1,0 +1,67 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_restored_and_unchanged_production_bytes_match_232b[configs/target.json-855b35cc37935ef52e61308a742c758b7ae7081b27d826ade33e6a89e00fc416] _
+tests/test_universal_bf16_regression_protection.py:65: in test_restored_and_unchanged_production_bytes_match_232b
+    assert digest(original) == expected
+E   AssertionError: assert 'b9867f11162d...84afb6e80ff50' == '855b35cc3793...e6a89e00fc416'
+E     
+E     - 855b35cc37935ef52e61308a742c758b7ae7081b27d826ade33e6a89e00fc416
+E     + b9867f11162d76c43eecc3a28d715c48ea29b59c3b9ee22988284afb6e80ff50
+_ test_restored_and_unchanged_production_bytes_match_232b[tools/target_cli.py-ca282f3b52f866159f2f8ad7ab9d3f5b616cdd0b707dfd43f979b6caff6e07b5] _
+tests/test_universal_bf16_regression_protection.py:65: in test_restored_and_unchanged_production_bytes_match_232b
+    assert digest(original) == expected
+E   AssertionError: assert '7b573587bacd...b97c12b359b44' == 'ca282f3b52f8...9b6caff6e07b5'
+E     
+E     - ca282f3b52f866159f2f8ad7ab9d3f5b616cdd0b707dfd43f979b6caff6e07b5
+E     + 7b573587bacd6eddfecbc14576ad7a3ca4ac6fbe28e81932f0db97c12b359b44
+___ test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source ____
+tests/test_universal_bf16_regression_protection.py:97: in test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source
+    text = before_authorized_offload_extension('tools/serving_variants.py', text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/offload_frozen_contract.py:94: in before_authorized_offload_extension
+    assert text.count(current) == 1, f"{path}: authorized offload seam changed or duplicated"
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: tools/serving_variants.py: authorized offload seam changed or duplicated
+____ test_candidate_configuration_matches_accepted_performance_base[False] _____
+tests/test_universal_bf16_regression_protection.py:115: in test_candidate_configuration_matches_accepted_performance_base
+    assert candidate_config(prefix) == expected
+E   AssertionError: assert {'model': '/s...0.0.0.0', ...} == {'model': '/s...0.0.0.0', ...}
+E     
+E     Omitting 53 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {'pd_prefill_max_num_batched_tokens': 24576}
+E     Use -v to get more diff
+_____ test_candidate_configuration_matches_accepted_performance_base[True] _____
+tests/test_universal_bf16_regression_protection.py:115: in test_candidate_configuration_matches_accepted_performance_base
+    assert candidate_config(prefix) == expected
+E   AssertionError: assert {'model': '/s...0.0.0.0', ...} == {'model': '/s...0.0.0.0', ...}
+E     
+E     Omitting 53 identical items, use -vv to show
+E     Left contains 1 more item:
+E     {'pd_prefill_max_num_batched_tokens': 24576}
+E     Use -v to get more diff
+_ test_legacy_v3_16k_mixed_forward_selects_aligned_decode_and_c16_with_prepare_reuse _
+tests/test_mixed_prepare_reuse.py:255: in test_legacy_v3_16k_mixed_forward_selects_aligned_decode_and_c16_with_prepare_reuse
+    f.run(metadata)
+tests/test_prepare_reuse.py:160: in run
+    impl.forward(SimpleNamespace(layer_name=name), q, kv, kv,
+oscar_ascend/integration/impl.py:136: in forward
+    return dispatch_mixed_decode(self, layer, query, key, value, kv_cache,
+oscar_ascend/integration/mixed_decode_split.py:116: in dispatch_mixed_decode
+    impl.forward(layer,query[tb:te],key[tb:te],value[tb:te],kv_cache,child,output=output[tb:te])
+oscar_ascend/integration/impl.py:294: in forward
+    mode_args = (dequant_mode(attn_metadata, self.provider.config),)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+oscar_ascend/integration/aligned_math.py:18: in dequant_mode
+    raise OscarReadinessError("fp32_metadata requires official aligned BF16 attention")
+E   oscar_ascend.integration.runtime_api.OscarReadinessError: fp32_metadata requires official aligned BF16 attention
+=========================== short test summary info ============================
+FAILED tests/test_universal_bf16_regression_protection.py::test_restored_and_unchanged_production_bytes_match_232b[configs/target.json-855b35cc37935ef52e61308a742c758b7ae7081b27d826ade33e6a89e00fc416]
+FAILED tests/test_universal_bf16_regression_protection.py::test_restored_and_unchanged_production_bytes_match_232b[tools/target_cli.py-ca282f3b52f866159f2f8ad7ab9d3f5b616cdd0b707dfd43f979b6caff6e07b5]
+FAILED tests/test_universal_bf16_regression_protection.py::test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source
+FAILED tests/test_universal_bf16_regression_protection.py::test_candidate_configuration_matches_accepted_performance_base[False]
+FAILED tests/test_universal_bf16_regression_protection.py::test_candidate_configuration_matches_accepted_performance_base[True]
+FAILED tests/test_mixed_prepare_reuse.py::test_legacy_v3_16k_mixed_forward_selects_aligned_decode_and_c16_with_prepare_reuse
+6 failed, 75 deselected in 1.17s
+
+STDERR

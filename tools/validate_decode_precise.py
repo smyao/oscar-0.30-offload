@@ -145,11 +145,19 @@ extern "C" void oscar_attention_cv_precise_control_q1_kernel(CV_ARGS);
     return source
 
 
-def stage(output: Path) -> dict:
+def stage(output: Path, *, historical_precise_only: bool = False) -> dict:
     control = baseline_source()
-    candidate = (ROOT / SOURCE_PATH).read_text()
-    if candidate != decode(optimize=False, precise=True):
-        raise ValueError("current decode differs from precise generator")
+    current = (ROOT / SOURCE_PATH).read_text()
+    candidate = decode(optimize=False, precise=True)
+    if current != candidate:
+        if not historical_precise_only:
+            raise ValueError("current decode differs from precise generator; use validate_decode_tasks for current production")
+        # The old suite remains reproducible without mislabeling its control
+        # as the currently deployed task candidate. Only a strict reversible
+        # authorized delta is accepted; arbitrary production drift still fails.
+        from tools.official_decode_tasks_transform import inverse as tasks_inverse
+        if tasks_inverse(current) != candidate:
+            raise ValueError("current decode differs from task generator")
     output.mkdir(parents=True, exist_ok=False)
     (output / "control.cpp").write_text(control.replace("attention_cv_official_decode", "attention_cv_precise_control"))
     (output / "candidate.cpp").write_text(candidate)
@@ -169,6 +177,8 @@ target_compile_options(oscar_decode_precise_cpu PRIVATE -O0 -g)
              for p in (ROOT / directory).rglob("*") if p.is_file() and p.suffix in (".py", ".cpp", ".h", ".json")}
     paths.add(ROOT / "csrc/experiments/official_math_20261021/fixture.py")
     manifest = {"status": "staged", "control_sha256": BASELINE_SHA256,
+                "scope": "historical_precise_only" if historical_precise_only else "production_precise",
+                "current_production_validated": current == candidate,
                 "candidate_sha256": sha256(candidate.encode()),
                 "cpu_debug": "not_run", "NPU": "not_run", "graph": "not_run", "performance": "not_run",
                 "repository_sources": {str(p.relative_to(ROOT)): sha256(p.read_bytes()) for p in sorted(paths)},

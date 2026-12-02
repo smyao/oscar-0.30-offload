@@ -34,7 +34,8 @@ def test_generated_sources_keep_numerical_hot_path_and_old_mothers(family):
     numerical_source = source
     if family == "decode":
         from tools.official_decode_precise_transform import inverse
-        numerical_source = inverse(numerical_source)
+        from tools.official_decode_tasks_transform import inverse as tasks_inverse
+        numerical_source = inverse(tasks_inverse(numerical_source))
     if family == "cluster16":
         from tools import official_finite_transform as finite
         from tools import official_softmax_visibility_transform as visibility

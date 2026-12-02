@@ -142,7 +142,7 @@ UNPACK_TAIL='''  // FP32 metadata follows both code arrays. Gather uses byte off
 } // namespace oscar_ascend_aligned
 '''
 
-def writer():
+def writer(*, valid_rows=True):
     source=mother("rotate_clip_store_striped.cpp")
     # Keep the independently tested sort/pack/window ownership mechanisms;
     # remove both generic and Hadamard rotation engines from this new ABI.
@@ -205,7 +205,7 @@ def writer():
     store = replace(store, "  TPipe pipe_; RotationEngine<T> engine_; ClipQuantize quant_;", "  TPipe pipe_;ClipQuantize quant_;")
     store = replace(store, "  TBuf<TPosition::VECCALC> packBuf_,statusBuf_,metaBuf_,rawBuf_;", "  TBuf<TPosition::VECCALC> packBuf_,statusBuf_,metaBuf_,rawBuf_,inputBuf_,floatBuf_;")
     store = replace(store, "  GlobalTensor<T> k_,v_; GlobalTensor<float> rk_,rv_;", "  GlobalTensor<bfloat16_t> k_,v_,originalK_,originalV_;")
-    return HEADER + '''#include "oscar_common.h"
+    result = HEADER + '''#include "oscar_common.h"
 #include "striped_store_pack.h"
 #include "attention_bf16_cast.h"
 #include "../include/oscar_aligned_store_launch.h"
@@ -213,6 +213,10 @@ using namespace oscar_ascend_device;
 namespace {
 constexpr int32_t kRowTile=8;
 ''' + quant + "\n" + store + "\n}\n" + WRITER_FOOTER + QUERY_COPY
+    if valid_rows:
+        from tools.official_store_valid_rows_transform import transform
+        result = transform(result)
+    return result
 
 QUERY_COPY='''
 // Bounded dtype bridge after native BF16 matmul. Padding is cleared before
