@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-03",
+  "base_commit": "bca87996379bfa282b0966efc7d8c5e1aa8f4928",
+  "overall": "host_checks_passed; target_fix_unverified",
+  "production_files_changed": [
+    "csrc/kernels/attention_official_lut_unpack.h"
+  ],
+  "source_checks": {
+    "csrc/kernels/attention_official_lut_unpack.h": {
+      "sha256": "0745bd65331ecdd00e0052be5f53d181ab66161c93f1fbd68b41ade7ba1a2183",
+      "matches_base": false
+    },
+    "tests/test_official_lut_gather_bounds.py": {
+      "sha256": "09edaf495d212db6de438e70db521ec1f908cd9b1bf237f14ad7a9d289409af8"
+    },
+    "configs/target.json": {
+      "sha256": "be73a9c8375327d9053bbd3ebe06edd7ffa277e148df07843c57e1b11300860c",
+      "matches_base": true
+    },
+    "tools/serving_variants.py": {
+      "sha256": "27f9200ae49640719d74c1d9041cb073f9c36268390749365d74f2ff918bde25",
+      "matches_base": true
+    },
+    "scripts/start_node93_oscar.sh": {
+      "sha256": "ce2f43e699b8a5337796ee5cdeeb99897b259bfe36b210c217141d1f6b8c9069",
+      "matches_base": true
+    },
+    "tools/build_ops.py": {
+      "sha256": "775ff305fb0eb3a83be082f05c0ff369683e4b4239861dc26cdfa4932e64f369",
+      "matches_base": true
+    },
+    "csrc/kernels/attention_cv_official_decode.cpp": {
+      "sha256": "444d87ef33f0866817b3425e8bdc9a13a452ddba3d1870068b3890bd5b69de1d",
+      "matches_base": true
+    },
+    "csrc/kernels/attention_cv_official_cluster4.cpp": {
+      "sha256": "d2b81ed0559adfd1f7747ddd31cf86ee4ecb4b734def133a1df8199a824b77ab",
+      "matches_base": true
+    },
+    "csrc/kernels/attention_cv_official_cluster16.cpp": {
+      "sha256": "5e313f9f268a2ef5447bb22dc7a22fe0000e0f7fe43a24ebefb0e9f58203ba17",
+      "matches_base": true
+    }
+  },
+  "host_tests": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/test_official_lut_gather_bounds.py",
+      "passed": 9,
+      "skipped": 0,
+      "failed": 0,
+      "seconds": 0.79,
+      "runner": "delegated agent, final #186 run"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/test_official_lut_unpack.py tests/test_official_attention_generation.py tests/test_decode_precise_transport.py tests/test_decode_task_efficiency.py tests/test_official_runtime.py tests/test_probe_official_attention.py tests/test_memcache_launch.py tests/test_install_serve.py",
+      "passed": 113,
+      "skipped": 2,
+      "failed": 0,
+      "seconds": 19.47,
+      "runner": "root",
+      "skip_reason": "two host C++ harness syntax checks: CommandLineTools/xcrun unavailable"
+    }
+  ],
+  "unique_tests": {
+    "passed": 122,
+    "skipped": 2,
+    "failed": 0
+  },
+  "source_generation": {
+    "command": ".venv/bin/python -m tools.generate_official_attention --check",
+    "exit_code": 0
+  },
+  "independent_scalar_oracle": {
+    "tested_by": "tests/test_official_lut_unpack.py::test_independent_host_bitwise_oracle",
+    "source_word_plane_cases": 524288,
+    "bf16_rounding_cases": 327680,
+    "selected_reconstruction_values": 606208,
+    "status": "passed"
+  },
+  "new_raw_copy_host_tests": {
+    "uint16_patterns_per_shape": 65536,
+    "half_kv": [
+      32,
+      64
+    ],
+    "scope": "documented byte-address model; not actual AscendC instructions"
+  },
+  "launch_plan": {
+    "mode": "read_only install_serve.main --variant candidate --kv-offload --enable-prefix-caching --plan",
+    "status": "passed",
+    "devices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "port": 7878,
+    "prefix_caching": true,
+    "kv_offload": true,
+    "load_async": true,
+    "official_math": true,
+    "runtime_route_tests": "q1/q4/C4/C16 ABI and generated sources passed"
+  },
+  "build_binding": "tools/build_ops.py hashes complete csrc before artifact reuse; helper is also bound by official probe SOURCE_PATHS",
+  "target_stages": {
+    "CANN_compilation": "not_run_no_available_SDK",
+    "SDK_CPU_debug": "not_run_no_available_SDK",
+    "NPU": "not_run_user_constraint",
+    "graph_capture_replay": "not_run",
+    "model_quality": "not_run",
+    "performance": "not_run"
+  },
+  "limitations": [
+    "PC proves PipelineUnpack, not exact offending instruction",
+    "Changing count Gather to single repeats is a candidate; no target success claim",
+    "More Gather dispatches; no throughput or latency benefit claimed"
+  ],
+  "delivery_command": "bash scripts/start_node93_oscar.sh",
+  "diff_check": "passed"
+}

@@ -28938,3 +28938,14 @@ FAILED tests/test_cv_contracts.py::test_npu_cv_matches_independent_dense_pr_orac
 **修复**：transport 的 SDK 导入/构造/ensure_initialized 成功或异常后，无条件恢复初始化前的进程原 handler，保留 vLLM one-shot 与 SDK 自身 atexit；watchdog 使用独立 session，由 owner 管道 EOF 正常退出。退出仍先 drain 接受的传输、等待读租约、注销缓冲，再 SDK close；关闭持 GIL 卡住时保留独立进程 deadline。没有过滤 SDK INFO、改协议/端口/容量、关闭卸载或修改推理数值/PC/MTP/图/timer。
 
 **验证边界**：真实主机进程组信号、C 层覆盖、重复停止、异步排空、清理仅一次、持 GIL 挂起和异常 owner EOF 回归；具体命令、对照失败与最终计数见 `reports/memcache_shutdown_20261203/validation.json` 和 `docs/memcache_shutdown_20261203.md`。本机模拟存储不调用 MemCache/NPU，未连接真机或运行 benchmark，不将本地反例修复签为现场退组、资源释放、模型质量或性能通过。初始化尚未返回期间的信号窗口及 SIGKILL 不属于正常退出保证。
+
+
+## [186] 真机反馈（2026-12-03 用户回传）· q1 推理 VEC UB 越界定位到 PipelineUnpack
+
+**现场事实**：用户在bca8799推理时，PID102996/device1的 `oscar_attention_cv_official_decode_q1_kernel_26` 报VEC UB read/write out of bounds（stream47/task18271/program8）；后续GDN H2D调用才收到异步runtime错误。库 `liboscar_ascend_kernels_5fcc2149a86a795a.so` 的用户回传SHA256为0253df694006091702d1e0c2fb1c6d929eeffd74d8ebb5e8400e03e43952dc26，manifest匹配。现场用户只能复制少量文字，未取得二进制或成功复验记录。
+
+**逐步定位**：现场msobjdump不支持先前给出的 `--sass`（exit2）；最终ELF的GLOBAL符号未覆盖修正PC，不表示源码无问题。用户进一步读取未剥离AIV `device.o`，decode/q1/C4三个入口差值均为0xc69a8。修正后的最终PC offset0x2323b8映射至object PC0x16ba10，唯一LOCAL FUNC为 `AttentionCv<256,1>::PipelineUnpack`，起点0x16ab68、大小3780、内偏移0xea8，距尾部28字节。现有证据确认函数，不能确认具体vector指令；尾部PIPE_V可能报告前面发射的错误。原始PC差、相邻C4符号、GDN H2D及MemCache端口均不能替代该定位。
+
+**候选修正与D.4**：只将共享LUT helper最后H*D count Gather改为normal-mask128/repeat1，固定LUT源地址，逐段推进索引/输出，保留最终PIPE_V。H64/H32每次512B索引与256B输出均在原分配内，原UINT16位值、FP32 Sub→Mul→BF16 RNE、metadata错误域、索引生成、mode1、DMA所有权不变。q1/q4/C4/C16共用，无长度分流、异常后回退或新缓冲。对应D.4有界fused history重建，不恢复旧全历史展开；参考#126/#145/#164/#172，新增发射成本如实单列，不当作性能优化收益。
+
+**验收边界**：主机逐地址/全部UINT16位模式、helper整源inverse、既有独立数学oracle与路由/启动回归另存 `reports/q1_pipeline_unpack_20261203/validation.json`。这不能证明大count Gather是唯一根因或目标故障已经消失。agent未连接真机，当前主机无CANN SDK；编译、NPU、图回放、模型质量和性能均未验收。用户同步候选后用原失败请求复验，不要求重跑性能集。详见 `docs/q1_pipeline_unpack_20261203.md`。

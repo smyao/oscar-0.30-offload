@@ -1,0 +1,53 @@
+{
+  "source": "user-pasted target output, not agent-executed target commands",
+  "target_commit": "bca8799",
+  "library": "liboscar_ascend_kernels_5fcc2149a86a795a.so",
+  "library_sha256": "0253df694006091702d1e0c2fb1c6d929eeffd74d8ebb5e8400e03e43952dc26",
+  "manifest_hash_match": true,
+  "target_object": "build/ascendc/oscar_ascend_kernels_aiv_device_dir/device.o",
+  "anchors": [
+    {
+      "name": "decode",
+      "object_address": "0x157294",
+      "final_address": "0x21dc3c",
+      "delta": "0xc69a8"
+    },
+    {
+      "name": "decode_q1",
+      "object_address": "0x1580c8",
+      "final_address": "0x21ea70",
+      "delta": "0xc69a8"
+    },
+    {
+      "name": "cluster4",
+      "object_address": "0x16ca24",
+      "final_address": "0x2333cc",
+      "delta": "0xc69a8"
+    }
+  ],
+  "corrected_final_pc_offset": "0x2323b8",
+  "object_pc": "0x16ba10",
+  "covering_function": "(anonymous namespace)::AttentionCv<256, 1>::PipelineUnpack(AscendC::TBuf<(AscendC::TPosition)11>&, bool)",
+  "function_start": "0x16ab68",
+  "function_size_bytes": 3780,
+  "pc_function_offset": "0xea8",
+  "bytes_before_function_end": 28,
+  "exact_faulting_instruction": "not_identified",
+  "target_attachments": [
+    {
+      "id": "7dc26051-78a8-4898-87c4-47769eeb1b5a",
+      "sha256": "0c9f61b4212556eb2260f26f1a52d18bc576f6ac99ce701ee357478fb654d38f",
+      "bytes": 25294
+    },
+    {
+      "id": "ac619c6d-ba02-4113-9ac8-f66c64977d34",
+      "sha256": "a4aaace523137faeb29f0ff649fd0c3edb0f61772e5e7647e6b8a01a91832d45",
+      "bytes": 7120
+    },
+    {
+      "id": "9d69c0bd-66ba-438f-9a28-c7273cc8abd0",
+      "sha256": "f2677396f12d832572d34c0b4d587b7dc23fe25a4c360bb5ee22c802c1940b50",
+      "bytes": 10236
+    }
+  ]
+}

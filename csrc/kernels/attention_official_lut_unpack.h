@@ -8,6 +8,9 @@
 // finite predicate, context dispatch or full-history tensor. Mode1 is legacy.
 // D.4(4): existing UB buffers only; packed/GM/task/flags unchanged. BF16
 // conversion shrinks, Gather/index work grows; net performance unmeasured.
+// Archive #186: target q1 PC mapped to PipelineUnpack, not a particular
+// instruction. Bound the final UINT16 Gather to normal-mask single repeats;
+// this candidate preserves LUT bits but still requires target verification.
 // API evidence (A2, UINT16 Gather/byte offsets, FP32->INT32 CAST_TRUNC):
 // https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/900/API/ascendcopapi/atlasascendc_api_07_0092.html
 // https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/900/API/ascendcopapi/atlasascendc_api_07_0073.html
@@ -150,8 +153,21 @@ __aicore__ inline void Unpack(bool value,int32_t liveKvRows,int32_t& error,
   PipeBarrier<PIPE_V>();
   // Separate src/index/dst allocations, raw bits (not half interpretation).
   // [0,H*D) UINT16 output is the unchanged dense natural [row,D] order.
-  Gather(naturalBuf.Get<uint16_t>(),scratchBuf.Get<uint16_t>(),
-      dequantBuf.Get<uint32_t>(),static_cast<uint32_t>(0),elements);
+  // Archive #186/#164: do not issue one H*D counter-mode Gather. Each
+  // normal-mask repeat reads 128 UINT32 offsets and writes 128 UINT16 bits.
+  // Source table/base stay fixed; only destination and index windows move.
+  // H32/H64 tables contain 128/256 entries, all addressed by even byte offsets.
+  constexpr int32_t kGatherElements=128;
+  static_assert(elements%kGatherElements==0 && 4*HalfKv>=kGatherElements);
+  auto gathered=naturalBuf.Get<uint16_t>();
+  auto table=scratchBuf.Get<uint16_t>();
+  auto offsets=dequantBuf.Get<uint32_t>();
+  SetMaskNorm();
+  for(int32_t offset=0;offset<elements;offset+=kGatherElements)
+    Gather(gathered[offset],table,offsets[offset],static_cast<uint32_t>(0),
+        static_cast<uint64_t>(kGatherElements),static_cast<uint8_t>(1),
+        static_cast<uint16_t>(8));
+  ResetMask();
   PipeBarrier<PIPE_V>();
   // Mode0 now returns already rounded BF16 in naturalBuf. The generated
   // publisher retains its ownership events and skips only its old CastRne.

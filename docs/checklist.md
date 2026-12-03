@@ -1,5 +1,7 @@
 # 完成状态与证据
 
+2026-12-03推理故障：用户通过三个同差入口和未剥离AIV对象，将q1 VEC UB越界PC定位到 `AttentionCv<256,1>::PipelineUnpack` 尾部；尚未定位具体vector指令。共享LUT helper末尾Gather改为normal-mask128/repeat1的有界分段，保持数值、布局、PC/MTP/卸载及发布所有权。见[档案#186与候选验证](q1_pipeline_unpack_20261203.md)。只有主机地址/位值/源码与路由回归，CANN、NPU、图、质量、性能没有本轮通过证据，42项状态不升级。
+
 2026-12-03停服修复：用户确认Ctrl+C后反复出现SMEM旧版本事件日志。外部transport恢复SDK初始化前的进程信号handler，并将SDK watchdog放入独立session，使停服仍执行排空/注销/close且保持超时保护。见[档案#185与修复证据](memcache_shutdown_20261203.md)。仅有源码与真实主机信号回归；没有连接真机，42项设备、图、质量和性能状态不升级。
 
 2026-11-20 PD预算：用户新片段已有暖prefix四rank恢复和D Running26，P冷请求仍有19–22条排队。按本轮明确授权仅P默认预算改24576，D/融合仍16384；有效配置、服务argv与workspace共用角色策略，支持P显式覆盖。见[日志与配置调整](pd_separation_20261119.md#2026-11-20-p-单步预算调整为-24576)。不把原16K日志写成24K验证；未连接真机/测速，既有容量预留缺口仍未修复。

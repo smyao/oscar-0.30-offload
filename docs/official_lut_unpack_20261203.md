@@ -33,6 +33,11 @@ H32/H64 的布局均在原分配范围内，额外 UB/GM 容量为 0。
 Gather 的三个参数处于独立缓冲；byte offset 为 `2*(code*H+row)`，范围 `[0,8H-2]`，保持自然 row/D 顺序。
 C4/C16 原 H32 两段 H16 的交错发布保持。
 
+2026-12-03 用户将 q1 的 UB 越界 PC 定位到 `PipelineUnpack`，具体故障指令仍未知。
+末尾 Gather 现改为 normal-mask128、repeat1、dstRepStride8，LUT 基址固定，仅推进输出与索引。
+H64/H32 分别为128/64次调用，原数据量和位值保持；不据此声称根因或设备修复已确认。
+详见[定位、候选修正与边界](q1_pipeline_unpack_20261203.md)及档案 #186。
+
 ## 新旧静态工作量
 
 单侧 K 或 V、单个 H 行 subtile：原最终 BF16 转换处理 `H*256` 个值，新表只转换 `H*4` 个值。
