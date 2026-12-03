@@ -136,10 +136,13 @@ def test_launch_merges_fp32_rotated_partials_then_casts_once_before_inverse():
             calls.append('cv');buffers['partial'].copy_(golden['partial']);buffers['lse'].copy_(golden['lse'])
             buffers['status'].zero_()
         def merge_lse_out(self,partial,lse,out,out_lse,status):
-            calls.append('merge');out.copy_(golden['merged_rotated'].view_as(out))
+            calls.append('merge_control');out.copy_(golden['merged_rotated'].view_as(out))
             out_lse.copy_(golden['output_lse'].view_as(out_lse));status.zero_()
+        def merge_lse_prefetch_bf16_out(self,partial,lse,out,rounded,out_lse,status):
+            calls.append('merge');out.copy_(golden['merged_rotated'].view_as(out))
+            rounded.copy_(out);out_lse.copy_(golden['output_lse'].view_as(out_lse));status.zero_()
     probe.launch(Ops(),'q4',fixture['cpu'],fixture,buffers,1,dequant_mode=0)
-    assert calls==['cv','merge','final_copy','guard','guard']
+    assert calls==['cv','merge_control','merge','final_copy','guard','guard']
     assert torch.equal(buffers['pre_inverse'],golden['pre_inverse_bf16'].reshape_as(buffers['pre_inverse']))
     assert torch.equal(buffers['bf16'],golden['output'].reshape_as(buffers['bf16']))
     assert not torch.equal(buffers['pre_inverse'],buffers['bf16'])
@@ -153,9 +156,11 @@ def test_output_gate_checks_fp32_merge_and_final_inverse_independently():
     buffers=probe.allocate(torch,fixture,torch.device('cpu'),1,'q4')
     buffers['tasks'].copy_(tasks);buffers['status'].zero_();buffers['merge_status'].zero_();buffers['final_status'].zero_()
     for name,field in (('partial','partial'),('lse','lse'),('output','merged_rotated'),
+                       ('merge_control','merged_rotated'),('merge_control_lse','output_lse'),
                        ('output_lse','output_lse'),('pre_inverse','pre_inverse_bf16'),
                        ('inverse_result','output'),('final_lse','output_lse'),('bf16','output')):
         buffers[name].copy_(golden[field].reshape_as(buffers[name]))
+    buffers['merge_control_status'].zero_()
     assert probe.check_outputs(torch,fixture,buffers,golden,tasks,'q4')['status']=='passed'
     buffers['bf16'].copy_(buffers['pre_inverse'])
     with pytest.raises(RuntimeError,match='bf16'):
@@ -178,6 +183,9 @@ def test_final_copy_fault_is_guarded_after_original_source_and_merge_status(fail
             out.copy_(golden['merged_rotated'].view_as(out))
             out_lse.copy_(golden['output_lse'].view_as(out_lse));status.zero_()
             if failure=='copy_lse_nan':out_lse[0]=float('nan')
+        def merge_lse_prefetch_bf16_out(self,partial,lse,out,rounded,out_lse,status):
+            self.merge_lse_out(partial,lse,out,out_lse,status)
+            rounded.copy_(out)
     ops=Ops();ops.events=events
     if failure in ('inverse_nan','source_error_priority'):
         fixture['cpu']['rv'].fill_(float('nan'))
@@ -219,6 +227,7 @@ def test_v3_configuration_is_rejected_before_device_access(tmp_path,monkeypatch)
 
 
 def complete_receipt():
+    from tools.probe_merge_prefetch import SHAPES, MERGE, ROWS, BOUNDARY_CASES
     rows=[]
     for case in probe.case_plan():
         shape=case['shape'];graph=None
@@ -235,12 +244,17 @@ def complete_receipt():
         'performance':'not_run_user_requested','acceptance_sha256':probe.digest(probe.ROOT/'configs/acceptance_official_bf16.json'),
         'oracle_sha256':probe.digest(probe.ROOT/'tools/official_reference.py'),'probe_sha256':probe.digest(probe.__file__),
         'source_binding':probe.source_binding(),'operator_families':probe.OPERATORS,'cases':rows,
+        'merge_prefetch':{'status':'passed','operator':MERGE,'fp32_output_lse_status':'bitwise',
+            'rounded_bf16':'native_cast_bitwise','canaries':'exact','same_addresses':True,
+            'iterations':2,'shapes':[list(shape) for shape in SHAPES],'device_completion':'passed',
+            'fixture_rows':ROWS,'status_domain':'exact',
+            'boundary_cases':[name for name,_,_ in BOUNDARY_CASES]},
         'writer_rotation':{'status':'passed','writer':probe.WRITER,'query_copy':probe.QUERY_COPY,
             'codec_bytes':'exact','rotated_windows':'exact','canaries':'exact','query_status':'exact','writer_status':'exact',
             'graph_capture':'passed','graph_replay':'passed','graph_same_addresses':True}}
 
 
-@pytest.mark.parametrize('failure',('v3','old_prepare','old_reader','old_window','missing_case','timing','old_graph_oracle','missing_copy_graph'))
+@pytest.mark.parametrize('failure',('v3','old_prepare','old_reader','old_window','missing_case','timing','old_graph_oracle','missing_copy_graph','old_merge','missing_merge_pair','missing_merge_boundaries'))
 def test_v3_or_incomplete_success_receipts_cannot_certify_v4(failure):
     report=complete_receipt();assert probe.validate_evidence(report)==[]
     if failure=='v3':report['contract']='oscar_bf16_attention_v3'
@@ -251,6 +265,9 @@ def test_v3_or_incomplete_success_receipts_cannot_certify_v4(failure):
     elif failure=='timing':report['cases'][0]['timing']={'passed':True}
     elif failure=='old_graph_oracle':report['cases'][0]['graph']['states'][0].pop('v4_oracle')
     elif failure=='missing_copy_graph':report['cases'][0]['graph'].pop('final_copy_and_guard')
+    elif failure=='old_merge':report['merge_prefetch']['operator']='merge_lse_out'
+    elif failure=='missing_merge_pair':report.pop('merge_prefetch')
+    elif failure=='missing_merge_boundaries':report['merge_prefetch'].pop('boundary_cases')
     assert probe.validate_evidence(report)
 
 

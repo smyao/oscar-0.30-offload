@@ -85,10 +85,11 @@ def test_cluster4_state_is_explicit_bounded_and_includes_counter_buffer():
 
 
 @pytest.mark.parametrize("value", [1, "true", None])
-def test_candidate_route_requires_explicit_boolean(value):
+@pytest.mark.parametrize("flag", ["experimental_history_reuse", "experimental_compact_later_attention", "experimental_merge_prefetch"])
+def test_candidate_route_requires_explicit_boolean(value, flag):
     with pytest.raises(runtime_api.OscarReadinessError, match="explicit boolean"):
-        AscendRuntimeProvider({"experimental_history_reuse": value})
-    assert AscendRuntimeProvider({}).config.get("experimental_history_reuse", False) is False
+        AscendRuntimeProvider({flag: value})
+    assert AscendRuntimeProvider({}).config.get(flag, False) is False
 
 
 def test_mixed_cv_requires_explicit_fast_history_and_reserves_c16(monkeypatch):
@@ -587,6 +588,10 @@ def test_forward_dispatches_native_draft_strides_and_int32_slots_in_order(capaci
             output_lse.zero_()
             status.zero_()
 
+        def merge_lse_prefetch_bf16_out(self, partial, lse, output, rounded, output_lse, status):
+            self.merge_lse_out(partial, lse, output, output_lse, status)
+            rounded.copy_(output)
+
         def rotate_clip_store_out(self, *args):
             calls.append("store")
             assert args[2] is state.rotation_k_transpose and args[2].dtype == torch.float32
@@ -658,6 +663,9 @@ def test_forward_dispatches_native_draft_strides_and_int32_slots_in_order(capaci
         selected = variant_config({"devices": [0,1,2,3], "port":8989}, "candidate")
         selected["experimental_aligned_math"] = _aligned
         selected["experimental_official_math"] = _official
+        # This historical routing fixture has no real native forward context.
+        # tests/test_later_attention_rows.py covers the qualified compact path.
+        selected["experimental_compact_later_attention"] = False
         selected["experimental_c16_tuned"] = _aligned if _c16_tuned is None else _c16_tuned
         assert selected["experimental_bf16_attention"] is True
         provider = AscendRuntimeProvider(selected)

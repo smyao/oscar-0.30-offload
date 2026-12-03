@@ -213,3 +213,5 @@ q4诊断接入同一`--probe-only`：原生paged BF16 FIA与OSCAR CV+merge的未
 2026-12-01 C4 bounded L1 KV复用（本机变更，不新增真机故障档案）：当前candidate仅改变official C4的Cube B装载，K/V各128KiB外部B1，保留原flags/FP32算序与固定GM工作区。原C4可由精确逆变换还原232b SHA，decode/C16母源与数值helper不变；主机回归及源码门见 `reports/c4_resident_kv_20261201/validation.json`。本机缺CANN/Lima/可用C++编译器，SDK CPU-debug、CANN编译、NPU完成、图捕获/回放、质量、性能分别保持未验证。已有5项PD配置冻结测试失败在原HEAD上复现，未为变绿改动配置。42项checkpoint编号与既有设备验收状态不因本轮主机检查改变。
 
 2026-12-02 q4/q1 精确BF16发布：本轮仅改有界数据运输与Q补齐，旧完整源身份可逆、原数值/异常覆盖顺序/flags受保护；现有candidate直接编译并使用。主机回归、有限BF16位模式与有界tail覆盖验证单列，CANN/SDK CPU-debug/NPU/graph/模型质量/性能均未验，不提升42个稳定checkpoint的设备或性能状态。见[专项记录](decode_precise_transport_20261202.md)。
+
+2026-12-03 本机有界数据流改造：四等级精确重建、decode有效score行、later-MTP attention范围裁剪与保序merge双输出已接默认candidate。旧母源/guard/PT/合同、原四次GEMM形状、PC/卸载/图固定arena/argv/timer保持；源码严格inverse、主机数值和错误域测试与真实设备证据分列。既有6项基底失败未掩盖。CANN/SDK CPU-debug/NPU/图/模型质量/性能仍未验证，不提升42个稳定checkpoint的设备或性能状态，亦不追加真机错误编号。见[本轮记录](official_dataflow_20261203.md)。

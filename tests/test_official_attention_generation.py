@@ -31,7 +31,8 @@ def test_generated_sources_keep_numerical_hot_path_and_old_mothers(family):
     assert source == generated.outputs()[path]
     # Only the independently verified transforms below may differ. Reverse
     # their exact anchors before checking ALL numerical/ownership code.
-    numerical_source = source
+    from tools.official_dataflow_source import before_dataflow
+    numerical_source = before_dataflow(source)
     if family == "decode":
         from tools.official_decode_precise_transform import inverse
         from tools.official_decode_tasks_transform import inverse as tasks_inverse

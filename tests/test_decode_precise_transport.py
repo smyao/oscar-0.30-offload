@@ -33,7 +33,8 @@ def test_candidate_is_exact_reversible_delta_of_frozen_control():
     assert candidate == transform(control)
     assert inverse(candidate) == control
     from tools.official_decode_tasks_transform import inverse as tasks_inverse
-    assert tasks_inverse((validation.ROOT / validation.SOURCE_PATH).read_text()) == candidate
+    from tools.official_dataflow_source import before_dataflow
+    assert tasks_inverse(before_dataflow((validation.ROOT / validation.SOURCE_PATH).read_text())) == candidate
     with pytest.raises(ValueError):
         decode(optimize=True, precise=True)
     with pytest.raises(ValueError):

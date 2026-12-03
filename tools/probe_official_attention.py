@@ -20,12 +20,18 @@ OPERATORS = {'q4': 'attention_cv_official_decode_out', 'q1': 'attention_cv_offic
 WRITER = 'store_aligned_int2_out'
 QUERY_COPY = 'copy_validate_bf16_query_out'
 PREPARE = 'prepare_official_attention_tasks_out'
+MERGE = 'merge_lse_prefetch_bf16_out'
 SOURCE_PATHS = (
  'csrc/kernels/attention_cv_official_decode.cpp', 'csrc/kernels/attention_cv_official_cluster4.cpp',
  'csrc/kernels/attention_cv_official_cluster16.cpp', 'csrc/kernels/attention_aligned_unpack.h',
+ 'csrc/kernels/attention_official_lut_unpack.h', 'tools/official_lut_unpack_transform.py',
+ 'tools/official_decode_score_transform.py',
  'csrc/kernels/store_aligned_int2.cpp', 'csrc/include/oscar_official_decode_launch.h',
  'csrc/include/oscar_official_cluster_launch.h', 'csrc/include/oscar_aligned_store_launch.h',
  'csrc/kernels/attention_bf16_cast.h', 'csrc/kernels/attention_official_tasks.cpp', 'csrc/kernels/merge_lse.cpp',
+ 'csrc/kernels/merge_lse_prefetch.cpp', 'csrc/include/oscar_merge_prefetch_launch.h',
+ 'csrc/merge_prefetch_bindings.cpp', 'tools/generate_merge_prefetch.py',
+ 'tools/probe_merge_prefetch.py',
  'csrc/include/oscar_official_tasks_launch.h', 'tools/generate_official_attention.py',
  'csrc/striped_attention_bindings.cpp', 'csrc/torch_bindings.cpp',
  'csrc/official_attention_bindings.cpp', 'csrc/aligned_store_bindings.cpp',
@@ -39,6 +45,7 @@ SOURCE_PATHS = (
  'configs/acceptance_official_bf16.json', 'configs/acceptance_fp32_dequant_bf16.json', 'oscar_ascend/runtime.py',
  'oscar_ascend/integration/impl.py', 'oscar_ascend/integration/aligned_math.py',
  'oscar_ascend/integration/official_math.py',
+ 'oscar_ascend/integration/compact_later_attention.py',
  'oscar_ascend/integration/cache_storage_ops.py', 'oscar_ascend/layout.py', 'oscar_ascend/integration/specs.py',
  'oscar_ascend/ops/cv_dispatch.py', 'oscar_ascend/ops/contracts.py',
  'tools/serving_variants.py', 'tools/probe_official_attention.py', 'tools/probe_current_only.py',
@@ -71,6 +78,11 @@ def allocate(torch, fixture, device, cores, family):
     buffers['inverse_result'] = torch.empty_like(buffers['bf16'])
     buffers['final_lse'] = torch.empty_like(buffers['output_lse'])
     buffers['final_status'] = torch.empty_like(buffers['merge_status'])
+    # Device-only control uses the same partial/LSE and separate outputs.
+    # This is a functional gate, never a production or timing path.
+    buffers['merge_control'] = torch.empty_like(buffers['output'])
+    buffers['merge_control_lse'] = torch.empty_like(buffers['output_lse'])
+    buffers['merge_control_status'] = torch.empty_like(buffers['merge_status'])
     return buffers
 
 
@@ -147,6 +159,9 @@ def poison(torch, buffers):
     buffers['inverse_result'].fill_(float('nan'))
     buffers['final_lse'].fill_(float('nan'))
     buffers['final_status'].fill_(-99)
+    buffers['merge_control'].fill_(float('nan'))
+    buffers['merge_control_lse'].fill_(float('nan'))
+    buffers['merge_control_status'].fill_(-97)
 
 
 def launch(ops, family, tensors, fixture, buffers, cores, *, dequant_mode, merge=True):
@@ -164,9 +179,11 @@ def launch(ops, family, tensors, fixture, buffers, cores, *, dequant_mode, merge
     getattr(ops, OPERATORS[family])(*args)
     if merge:
         n, h, d, s = fixture['tokens'], spec.heads, spec.dim, 3 * spec.splits
-        ops.merge_lse_out(buffers['partial'].view(n*h, s, d), buffers['lse'].view(n*h, s),
-                          buffers['output'], buffers['output_lse'], buffers['merge_status'])
-        buffers['pre_inverse'].copy_(buffers['output'])
+        ops.merge_lse_out(buffers['partial'].view(n*h,s,d), buffers['lse'].view(n*h,s),
+            buffers['merge_control'], buffers['merge_control_lse'], buffers['merge_control_status'])
+        getattr(ops, MERGE)(buffers['partial'].view(n*h, s, d), buffers['lse'].view(n*h, s),
+            buffers['output'], buffers['pre_inverse'].view(n*h,d),
+            buffers['output_lse'], buffers['merge_status'])
         import torch
         torch.matmul(buffers['pre_inverse'], tensors['rv'].T, out=buffers['inverse_result'])
         ops.copy_validate_current_out(buffers['inverse_result'].view(n,h,d),
@@ -229,6 +246,10 @@ def check_outputs(torch, fixture, buffers, golden, tasks, family):
     for name in ('status', 'merge_status', 'final_status'):
         if bool(buffers[name].ne(0).any()):
             raise RuntimeError('official valid case has nonzero ' + name)
+    for new, old in (('output','merge_control'),('output_lse','merge_control_lse'),
+                     ('merge_status','merge_control_status')):
+        if not torch.equal(buffers[new].view(torch.int32), buffers[old].view(torch.int32)):
+            raise RuntimeError('ordered merge differs bitwise from frozen merge: ' + new)
     details = {}
     for name, field in (('partial','partial'), ('lse','lse'), ('output','merged_rotated'),
                         ('output_lse','output_lse'), ('pre_inverse','pre_inverse_bf16'),
@@ -440,6 +461,8 @@ def validate_evidence(report, config=None):
             bad.append(field)
     if report.get('source_binding') != source_binding(): bad.append('source_binding')
     if report.get('operator_families') != OPERATORS: bad.append('operator_families')
+    from .probe_merge_prefetch import validate as validate_merge
+    bad.extend('merge_prefetch.'+key for key in validate_merge(report.get('merge_prefetch')))
     writer = report.get('writer_rotation', {})
     for key, value in {'status': 'passed', 'writer': WRITER, 'query_copy': QUERY_COPY,
                        'codec_bytes': 'exact', 'rotated_windows': 'exact', 'canaries': 'exact',
@@ -482,10 +505,12 @@ def run_npu(config_path=ROOT / 'configs/target.json'):
     from oscar_ascend.ops.loader import validate_build_artifacts, require_capabilities
     manifest = validate_build_artifacts(ROOT / 'build/ascendc/build_manifest.json')
     require_capabilities(set(OPERATORS.values()) | {WRITER, QUERY_COPY, PREPARE,
-        'merge_lse_out', 'copy_validate_current_out', 'status_guard'})
+        'merge_lse_out', MERGE, 'copy_validate_current_out', 'status_guard'})
     bindings, config_hash = source_binding(), digest(config_path)
     cores = reuse._core_count(torch, config); device = torch.device('npu:0')
     writer = writer_rotation_gate(torch, torch.ops.oscar_ascend_ops, device, cores)
+    from .probe_merge_prefetch import run as run_merge
+    merge_evidence = run_merge(torch, torch.ops.oscar_ascend_ops, device)
     rows = []
     for case in case_plan():
         row = run_case(torch, torch.ops.oscar_ascend_ops, case, device, cores); rows.append(row)
@@ -498,7 +523,8 @@ def run_npu(config_path=ROOT / 'configs/target.json'):
         'source_binding': bindings, 'effective_config_sha256': config_hash, 'operator_families': OPERATORS,
         'acceptance_sha256': digest(ACCEPTANCE), 'oracle_sha256': digest(ROOT / 'tools/official_reference.py'),
         'probe_sha256': digest(__file__), 'artifact_signature': manifest['signature'], 'artifact_sha256': manifest['sha256'],
-        'writer_rotation': writer, 'cases': rows, 'device_completion': 'passed', 'precision': 'passed',
+        'writer_rotation': writer, 'merge_prefetch': merge_evidence,
+        'cases': rows, 'device_completion': 'passed', 'precision': 'passed',
         'error_domain': 'passed', 'graph_capture': 'passed', 'graph_replay': 'passed',
         'performance': 'not_run_user_requested', 'model_quality': 'not_established'}
     bad = validate_evidence(report, config)

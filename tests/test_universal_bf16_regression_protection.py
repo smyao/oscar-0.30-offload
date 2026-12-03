@@ -25,6 +25,7 @@ from tools import install_serve, observe_serve
 from tools.serving_variants import variant_config
 from offload_frozen_contract import before_authorized_offload_extension
 from test_stable_launch_frozen import AUTHORIZED_KV_OFFLOAD
+from tools.official_dataflow_source import before_dataflow, before_dataflow_host
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_232B_SHA256 = {
@@ -54,23 +55,23 @@ def test_restored_and_unchanged_production_bytes_match_232b(path, expected):
     if path == "csrc/kernels/attention_cv_official_decode.cpp":
         from tools.official_decode_precise_transform import inverse
         from tools.official_decode_tasks_transform import inverse as tasks_inverse
-        assert digest(inverse(tasks_inverse((ROOT / path).read_text()))) == expected
+        assert digest(inverse(tasks_inverse(before_dataflow((ROOT / path).read_text())))) == expected
     elif path == "csrc/kernels/attention_cv_official_cluster4.cpp":
         from tools.official_cluster4_l1_transform import inverse
-        assert digest(inverse((ROOT / path).read_text())) == expected
+        assert digest(inverse(before_dataflow((ROOT / path).read_text()))) == expected
     elif path in {"oscar_ascend/runtime.py", "tools/target_cli.py", "configs/target.json"}:
         # The user explicitly authorized offload and its bounded service probe.
         # Remove only the exact reviewed seams, retaining the original SHA for
         # every other byte. Other CANN kernels and attention routes stay pinned.
-        original = before_authorized_offload_extension(path, (ROOT / path).read_text())
+        original = before_authorized_offload_extension(path, before_dataflow_host(path, (ROOT / path).read_text()))
         assert digest(original) == expected
     else:
-        assert digest((ROOT / path).read_bytes()) == expected
+        assert digest(before_dataflow_host(path, (ROOT / path).read_text())) == expected
 
 
 @pytest.mark.parametrize("path,expected", sorted(RETAINED_34BC_SHA256.items()))
 def test_complete_c16_and_certificate_remain_34bc(path, expected):
-    assert digest((ROOT / path).read_bytes()) == expected
+    assert digest(before_dataflow((ROOT / path).read_text())) == expected
 
 
 def test_default_and_packaged_generation_cannot_reenable_decode_cast_experiment():
@@ -81,8 +82,8 @@ def test_default_and_packaged_generation_cannot_reenable_decode_cast_experiment(
     assert digest(generated.decode(optimize=False)) == expected
     from tools.official_decode_precise_transform import inverse as decode_inverse
     from tools.official_decode_tasks_transform import inverse as tasks_inverse
-    assert digest(decode_inverse(tasks_inverse(generated.outputs()[path]))) == expected
-    assert generated.outputs()[path] == generated.decode(optimize=False, precise=True, tasks=True)
+    assert digest(decode_inverse(tasks_inverse(before_dataflow(generated.outputs()[path])))) == expected
+    assert generated.outputs()[path] == generated.decode(optimize=False, precise=True, tasks=True, lut=True, score=True)
     with pytest.raises(ValueError, match="retired decode batch Cast"):
         generated.decode(optimize=True, precise=True)
     assert digest(generated.cluster(16)) == RETAINED_34BC_SHA256[
@@ -96,6 +97,7 @@ def test_default_and_packaged_generation_cannot_reenable_decode_cast_experiment(
 
 def test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source():
     text = (ROOT / 'tools/serving_variants.py').read_text()
+    text = before_dataflow_host('tools/serving_variants.py', text)
     text = before_authorized_offload_extension('tools/serving_variants.py', text)
     cleanup = """    # User withdrew the unsuccessful exact-current delivery. A reused
     # generated config must not carry its retired policy into any variant.
@@ -114,6 +116,8 @@ def test_candidate_configuration_matches_accepted_performance_base(prefix):
     expected['enable_prefix_caching'] = prefix
     expected['kv_offload'] = AUTHORIZED_KV_OFFLOAD
     expected['port'] = 7878  # User-authorized HTTP port change, 2026-11-10.
+    expected['experimental_compact_later_attention'] = True
+    expected['experimental_merge_prefetch'] = True
     assert candidate_config(prefix) == expected
 
 

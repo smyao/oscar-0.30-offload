@@ -151,6 +151,14 @@ class OscarAttentionImpl(AttentionImpl):
         if getattr(attn_metadata, "mixed_split_segment", None) is not None:
             timing_fields["mixed_segment"] = attn_metadata.mixed_split_segment
         workspace.validate(n, h, hk, d)
+        # #34/#36/#142/#148/#172: keep N-row prepare and all four GEMMs;
+        # only qualified later-MTP CV/merge/store omit native padding rows.
+        from oscar_ascend.integration.compact_later_attention import attention_rows
+        padded_tokens = n
+        active_tokens = attention_rows(
+            attn_metadata, n, layer.layer_name,
+            enabled=self.provider.config.get("experimental_compact_later_attention", False),
+            official_math=official_math)
         g = workspace.geometry
         split_tokens = attn_metadata.cv_shape_tokens
         if split_tokens is None:
@@ -164,10 +172,11 @@ class OscarAttentionImpl(AttentionImpl):
             timing_fields["cv_shape_tokens"] = split_tokens
         source_splits = g.splits_for_tokens(split_tokens)
         splits = 3 * source_splits
-        task_count = n * hk * splits
+        prepare_task_count = n * hk * splits
+        task_count = active_tokens * hk * splits
         statuses = workspace.attention_status[:task_count]
         qr = workspace.query_rot[:n]
-        partial, partial_lse = workspace.partial_views(n, source_splits)
+        partial, partial_lse = workspace.partial_views(active_tokens, source_splits)
         ops = self.provider.ops
         prepare_geometry = (n, h, hk, state.snapshots.sink_tokens,
                             state.snapshots.recent_tokens, official_math, source_splits)
@@ -190,7 +199,7 @@ class OscarAttentionImpl(AttentionImpl):
         else:
             invalidate_prepare_reuse(workspace)
             cached_slots = None
-            tasks, positions, slot_output = (workspace.tasks[:task_count],
+            tasks, positions, slot_output = (workspace.tasks[:prepare_task_count],
                                             workspace.positions[:n],workspace.slots[:n])
         with phase("prepare", layer=layer.layer_name, tokens=n, requests=attn_metadata.num_reqs,
                    source_splits=source_splits, **timing_fields):
@@ -240,6 +249,18 @@ class OscarAttentionImpl(AttentionImpl):
                 rotate_query(ops,state,q,slots,qr,workspace.rotate_status[:n])
             else:
                 getattr(ops, rotate_name)(q, state.rotation_k_transpose, qr, workspace.rotate_status[:n], state.hadamard, slots)
+        if active_tokens < padded_tokens:
+            from oscar_ascend.integration.compact_later_attention import guard_tail_slots
+            # Full prepare above keeps malformed offsets and slot-derived
+            # context checks. Negative tail slots alone authorize omission.
+            # This writes only fixed padding status; the final guard uses N.
+            guard_tail_slots(slots, workspace.rotate_status,
+                             workspace.attention_status[task_count:prepare_task_count],
+                             active_tokens, padded_tokens)
+            n = active_tokens
+            q, k, v, qr = q[:n], k[:n], v[:n], qr[:n]
+            attention_q, attention_k, attention_v = attention_q[:n], attention_k[:n], attention_v[:n]
+            tasks, positions, slots = tasks[:task_count], positions[:n], slots[:n]
         cluster_size = getattr(g, "history_cluster_size", 1)
         # #150/#154: choose the preset's q4/q1 reader and its cache format.
         # Host shape selection also fixes the op recorded during capture.
@@ -324,14 +345,17 @@ class OscarAttentionImpl(AttentionImpl):
                                       active, source_splits)
         with phase("merge", layer=layer.layer_name, tokens=n, splits=splits,
                    requests=attn_metadata.num_reqs, **timing_fields):
-            ops.merge_lse_out(
-                partial.view(n * h, splits, d), partial_lse.view(n * h, splits),
-                workspace.output[:n].view(n * h, d), workspace.lse[:n].view(n * h),
-                workspace.merge_status[:n].view(n * h))
             if official_math:
-                from .official_math import finalize_output
-                finalize_output(ops,state,workspace.output[:n],workspace.lse[:n],output)
+                from .official_math import merge_and_finalize
+                merge_and_finalize(
+                    ops, state, partial, partial_lse, output,
+                    prefetch=self.provider.config.get("experimental_merge_prefetch", False),
+                    finalize_tokens=padded_tokens)
             else:
+                ops.merge_lse_out(
+                    partial.view(n * h, splits, d), partial_lse.view(n * h, splits),
+                    workspace.output[:n].view(n * h, d), workspace.lse[:n].view(n * h),
+                    workspace.merge_status[:n].view(n * h))
                 output.view(n, h, d).copy_(workspace.output[:n])
         # Read before write is essential for a chunk longer than the ring:
         # every query sees the previous exact window until attention completes.
@@ -345,12 +369,12 @@ class OscarAttentionImpl(AttentionImpl):
         with phase("status_guard", layer=layer.layer_name, tokens=n,
                    requests=attn_metadata.num_reqs, **timing_fields):
             run_status_guard(ops, f"forward:{layer.layer_name}",
-                             [("attention", statuses), ("rotate", workspace.rotate_status[:n]),
+                             [("attention", statuses), ("rotate", workspace.rotate_status[:padded_tokens]),
                               ("merge", workspace.merge_status[:n]), ("store", workspace.store_status[:n])],
                              capture=attn_metadata.capture_origin or attn_metadata.dummy_origin)
             if official_math:
                 from .official_math import guard_final_output
-                guard_final_output(ops,state,n,
+                guard_final_output(ops,state,padded_tokens,
                     capture=attn_metadata.capture_origin or attn_metadata.dummy_origin)
         emit_once("attention_dispatched", key=(layer.layer_name, n, attn_metadata.max_query_len),
                   layer=layer.layer_name, tokens=n, requests=attn_metadata.num_reqs,

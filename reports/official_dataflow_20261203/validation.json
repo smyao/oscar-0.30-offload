@@ -1,0 +1,128 @@
+{
+  "base_commit": "1150086fe19a99f6d89bf094b68c821fdee93527",
+  "overall": "host_checks_completed_with_six_preexisting_failures; target_unverified",
+  "latest_result_per_unique_test": {
+    "passed": 651,
+    "failure": 6,
+    "error": 0,
+    "skipped": 10
+  },
+  "raw_suites": {
+    "host_tests.xml": [
+      {
+        "errors": "60",
+        "failures": "6",
+        "skipped": "10",
+        "tests": "669",
+        "time": "30.984"
+      }
+    ],
+    "ipc_tests.xml": [
+      {
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "72",
+        "time": "9.299"
+      }
+    ],
+    "merge_boundary_tests.xml": [
+      {
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "43",
+        "time": "1.490"
+      }
+    ]
+  },
+  "subtests_note": "initial pytest log also reports four passed subtests; do not add these again to unique test counts",
+  "initial_ipc_errors": {
+    "count": 60,
+    "cause": "sandbox rejected Unix socket bind (Operation not permitted)",
+    "resolved_by": "local IPC-only test run outside sandbox; 72 tests passed",
+    "remote_or_npu_used": false
+  },
+  "preexisting_failures": [
+    "tests/test_mixed_prepare_reuse.py::test_legacy_v3_16k_mixed_forward_selects_aligned_decode_and_c16_with_prepare_reuse",
+    "tests/test_universal_bf16_regression_protection.py::test_restored_and_unchanged_production_bytes_match_232b[configs/target.json-855b35cc37935ef52e61308a742c758b7ae7081b27d826ade33e6a89e00fc416]",
+    "tests/test_universal_bf16_regression_protection.py::test_restored_and_unchanged_production_bytes_match_232b[tools/target_cli.py-ca282f3b52f866159f2f8ad7ab9d3f5b616cdd0b707dfd43f979b6caff6e07b5]",
+    "tests/test_universal_bf16_regression_protection.py::test_variant_source_only_adds_retired_policy_cleanup_to_accepted_source",
+    "tests/test_universal_bf16_regression_protection.py::test_candidate_configuration_matches_accepted_performance_base[False]",
+    "tests/test_universal_bf16_regression_protection.py::test_candidate_configuration_matches_accepted_performance_base[True]"
+  ],
+  "baseline_evidence": "reports/decode_task_efficiency_20261202/baseline_failures.json",
+  "skipped": [
+    {
+      "test": "tests/test_decode_task_efficiency.py::test_host_harness_syntax_only_when_compiler_available",
+      "result": "skipped",
+      "report": "host_tests.xml"
+    },
+    {
+      "test": "tests/test_decode_precise_transport.py::test_generated_host_harness_cpp_syntax",
+      "result": "skipped",
+      "report": "host_tests.xml"
+    },
+    {
+      "test": "tests/test_runtime.py::test_forward_dispatches_native_draft_strides_and_int32_slots_in_order[False-1-False-False-False-8192-20-1-8192]",
+      "result": "skipped",
+      "report": "host_tests.xml"
+    },
+    {
+      "test": "tests/test_runtime.py::test_forward_dispatches_native_draft_strides_and_int32_slots_in_order[False-4-False-False-False-8192-20-1-8192]",
+      "result": "skipped",
+      "report": "host_tests.xml"
+    },
+    {
+      "test": "tests/test_runtime.py::test_forward_dispatches_native_draft_strides_and_int32_slots_in_order[False-4-True-False-False-8192-20-1-8192]",
+      "result": "skipped",
+      "report": "host_tests.xml"
+    },
+    {
+      "test": "tests/test_runtime.py::test_forward_dispatches_native_draft_strides_and_int32_slots_in_order[True-1-False-False-False-8192-20-1-8192]",
+      "result": "skipped",
+      "report": "host_tests.xml"
+    },
+    {
+      "test": "tests/test_runtime.py::test_forward_dispatches_native_draft_strides_and_int32_slots_in_order[True-4-False-False-False-8192-20-1-8192]",
+      "result": "skipped",
+      "report": "host_tests.xml"
+    },
+    {
+      "test": "tests/test_runtime.py::test_forward_dispatches_native_draft_strides_and_int32_slots_in_order[True-4-True-False-False-8192-20-1-8192]",
+      "result": "skipped",
+      "report": "host_tests.xml"
+    },
+    {
+      "test": "tests/test_runtime.py::test_forward_dispatches_native_draft_strides_and_int32_slots_in_order[True-16-True-True-False-8192-20-1-8192]",
+      "result": "skipped",
+      "report": "host_tests.xml"
+    },
+    {
+      "test": "tests/test_runtime.py::test_forward_dispatches_native_draft_strides_and_int32_slots_in_order[True-16-True-True-True-8192-20-1-8192]",
+      "result": "skipped",
+      "report": "host_tests.xml"
+    }
+  ],
+  "source_generation": "passed --check for official attention and merge",
+  "diff_check": "passed",
+  "independent_lut_host_oracle": {
+    "source_word_plane_cases": 524288,
+    "bf16_rounding_cases": 327680,
+    "selected_reconstruction_values": 606208,
+    "status": "passed",
+    "scope": "independent scalar FP32/BF16/layout test; no AscendC execution"
+  },
+  "stages": {
+    "host_tests": "completed with known failures listed",
+    "CANN_compilation": "not_run_no_available_SDK",
+    "SDK_CPU_debug": "not_run_no_available_SDK",
+    "NPU": "not_run_user_constraint",
+    "graph_capture_and_replay": "not_run",
+    "model_quality": "not_run",
+    "performance": "not_run"
+  },
+  "known_toolchain_limit": "clang++ resolves to xcrun but CommandLineTools path is missing; no CANN SDK or limactl available",
+  "delivery_command": "bash scripts/start_node93_oscar.sh",
+  "scope": "No speedup, target precision or device completion is claimed."
+}

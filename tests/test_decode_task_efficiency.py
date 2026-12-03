@@ -28,7 +28,8 @@ def test_frozen_precise_control_reversible_candidate_and_rejected_drift():
     control, candidate = validation.baseline_source(), decode(precise=True, tasks=True)
     assert validation.sha256(control.encode()) == validation.BASELINE_SHA256
     assert candidate == transform(control) and inverse(candidate) == control
-    assert (validation.ROOT / validation.SOURCE_PATH).read_text() == candidate
+    from tools.official_dataflow_source import before_dataflow
+    assert before_dataflow((validation.ROOT / validation.SOURCE_PATH).read_text()) == candidate
     for kwargs in ({"tasks": True}, {"tasks": True, "precise": True, "optimize": True}):
         with pytest.raises(ValueError):
             decode(**kwargs)

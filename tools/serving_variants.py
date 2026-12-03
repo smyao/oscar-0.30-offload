@@ -42,6 +42,9 @@ def apply_pd_arguments(config, args):
 
 
 FEATURE_FLAGS = {
+    # 2026-12-03: preserve rotation shapes and FP32 accumulation order.
+    "compact_later_attention": "experimental_compact_later_attention",
+    "merge_prefetch": "experimental_merge_prefetch",
     "official_math": "experimental_official_math",
     "c16_tuned": "experimental_c16_tuned",
     "aligned_math": "experimental_aligned_math",
@@ -174,6 +177,9 @@ def variant_config(config: dict, variant: str | None) -> dict:
             raise ValueError(f"{flag} must be an explicit boolean")
         if variant in {"baseline", "native"} and flag in selected:
             selected[flag] = False
+    for flag in ("experimental_compact_later_attention", "experimental_merge_prefetch"):
+        if selected.get(flag, False) and not selected.get("experimental_official_math", False):
+            raise ValueError(f"{flag} requires official rotated-source attention")
     # Retire owned scheduler variants; stable keeps an explicit token budget
     # while an explicit native-budget request still omits that argument.
     # The worker only observes the resulting native capacity for allocation.

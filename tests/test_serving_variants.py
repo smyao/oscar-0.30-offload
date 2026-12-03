@@ -14,6 +14,7 @@ def test_install_and_probe_plans_select_the_same_bundle(variant, enabled, capsys
     assert observe_serve.main(["--variant", variant, "--plan"]) == 0
     probe = json.loads(capsys.readouterr().out)
     assert install["optimizations"] == probe["optimizations"] == {
+        "compact_later_attention": enabled, "merge_prefetch": enabled,
         "history_cluster4": enabled, "later_mtp_q1": enabled,
         "fast_unpack": enabled, "mixed_cv": enabled,
         "striped_cache": enabled, "quantization_bundle": enabled, "current_only": enabled,
@@ -53,6 +54,7 @@ def test_default_retains_config_and_candidate_does_not_mutate_input():
 
 
 @pytest.mark.parametrize("flag", ["experimental_current_only", "experimental_first_mtp_current_fia",
+                                  "experimental_compact_later_attention", "experimental_merge_prefetch",
                                   "experimental_compact_later_mtp", "experimental_mixed_decode_split",
                                   "experimental_decode_bundle", "experimental_c4_member_pipeline", "experimental_bf16_attention"])
 def test_candidate_features_cannot_leak_to_native(flag):

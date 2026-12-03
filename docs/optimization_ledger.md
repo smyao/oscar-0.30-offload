@@ -231,3 +231,5 @@ Kt/Vt共同连续NZ发布的新实验：`experiments/c4_kvt_nz/`将K也改为物
 2026-12-02 再排查：用户反馈最新改造仍无明显性能收益，当前现场提交/数值未提供。静态q4例中precise发布节省仅占全部KV发布约0.29%–1.50%，不冒充HBM/时间；确认旧M128 split planner与q4/q1 owner不一致、三个source统一S以及later-MTP padding固定成本。融合多路、旋转/merge/卸载链均需分开记账。生产代码与KV卸载开关保持，后续优先保原区间/错误域的任务成本，再独立评估有数值影响的split重规划；见[重新定位](fused_pd_reaudit_20261202.md)及[静态账](../reports/fused_pd_reaudit_20261202/static_workload.json)。
 
 2026-12-02 用户授权按上述排查改造：默认生成q4 metadata四行有界DMA、q4/q1合法空区间等价发布与padding常量行复用；store提前读取原只读metadata，仅跳明确无效行量化。原split/数学/错误顺序/PC/MTP/卸载/timer/argv保持，q4增加384B metadata UB，store新增137B标量有效载荷。严格inverse保留原hash；主机联合272通过、6项原HEAD亦失败、3项缺编译器跳过。旋转/merge的拷贝经审查承担舍入/校验，不直接删除。CANN/NPU/图/质量/性能未验证，不声称吞吐提升；详见[改造记录](decode_task_efficiency_20261202.md)。
+
+2026-12-03 用户授权有界数据流改造：candidate q1/q4/C4/C16 mode0改四等级精确FP32重建后Gather；q4/q1 score仅搬运有效行；真实eager later-MTP仅CV/merge/store缩B，完整N prepare/四次GEMM/错误guard保留；merge最多8个连续非零split保序DMA并直接发布最终BF16。旧母源/merge/status_guard及数学合同可逆或冻结，PC/卸载/argv/timer保持。新增索引运算、tail谓词和merge UB成本单列，不把BF16 Cast数量减少64倍当作吞吐倍率。主机/基底失败/SDK未验分别记账；无真机连接、测速或新性能结论。见[改造与验证](official_dataflow_20261203.md)。

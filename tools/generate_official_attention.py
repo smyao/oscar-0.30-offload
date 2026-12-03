@@ -101,7 +101,7 @@ def remove_c1_inverse(text, publish):
     return edit_function(text, "VectorTask", vector)
 
 
-def decode(*, optimize=False, precise=False, tasks=False):
+def decode(*, optimize=False, precise=False, tasks=False, lut=False, score=False):
     # Archive #172: preserve the 232b563b q4/q1 implementation at every
     # context length. The batched-cast experiment remains explicitly
     # reproducible, but must not be composed into serving output again.
@@ -111,6 +111,8 @@ def decode(*, optimize=False, precise=False, tasks=False):
         raise ValueError("retired decode batch Cast cannot compose with precise transport")
     if tasks and not precise:
         raise ValueError("decode task efficiency requires precise transport")
+    if (lut or score) and not tasks:
+        raise ValueError("decode dataflow requires the current task-efficiency base")
     text = remove_c1_inverse(mother("decode"), "CastRne(rounded,acc")
     text = replace(text, "kNormReady=12,kRotReady=13,kTaskDone=14;", "kTaskDone=14;")
     text = edit_function(text, "HistoryCubeTask", lambda f: replace(f,
@@ -138,10 +140,16 @@ def decode(*, optimize=False, precise=False, tasks=False):
     if tasks:
         from tools.official_decode_tasks_transform import transform
         text = transform(text)
+    if lut:
+        from tools.official_lut_unpack_transform import transform
+        text = transform(text)
+    if score:
+        from tools.official_decode_score_transform import transform
+        text = transform(text)
     return text
 
 
-def cluster(size, *, optimize=True):
+def cluster(size, *, optimize=True, lut=False):
     text = remove_c1_inverse(mother(f"cluster{size}"), "PublishNormalizedQueries()")
     def cube(f):
         begin = f.rindex("    SelectClusterSlots(0,0);")
@@ -177,6 +185,9 @@ def cluster(size, *, optimize=True):
     if optimize and size == 4:
         from tools.official_cluster4_l1_transform import transform as resident_kv
         text = resident_kv(text)
+    if lut:
+        from tools.official_lut_unpack_transform import transform
+        text = transform(text)
     return text
 
 
@@ -227,10 +238,13 @@ def prepare_tasks():
 
 
 def outputs():
-    result = {ROOT / "csrc/kernels/attention_cv_official_decode.cpp": decode(optimize=False, precise=True, tasks=True)}
+    from tools.generate_merge_prefetch import transform as merge_prefetch
+    result = {ROOT / "csrc/kernels/attention_cv_official_decode.cpp": decode(optimize=False, precise=True, tasks=True, lut=True, score=True)}
+    result[ROOT / "csrc/kernels/merge_lse_prefetch.cpp"] = merge_prefetch(
+        (ROOT / "csrc/kernels/merge_lse.cpp").read_text())
     result[ROOT / "csrc/kernels/attention_official_tasks.cpp"] = prepare_tasks()
     for size in (4, 16):
-        result[ROOT / f"csrc/kernels/attention_cv_official_cluster{size}.cpp"] = cluster(size)
+        result[ROOT / f"csrc/kernels/attention_cv_official_cluster{size}.cpp"] = cluster(size, lut=True)
     result[ROOT / "csrc/official_attention_bindings.cpp"] = binding()
     for kind in ("decode", "cluster"):
         text = (ROOT / f"csrc/include/oscar_aligned_{kind}_launch.h").read_text()

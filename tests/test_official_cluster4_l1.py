@@ -30,7 +30,8 @@ def test_exact_transport_inverse_keeps_the_accepted_c4_source():
     assert hashlib.sha256(old.encode()).hexdigest() == resident.MOTHER_SHA256
     assert resident.inverse(new) == old
     assert resident.transform(old) == new
-    assert (ROOT / 'csrc/kernels/attention_cv_official_cluster4.cpp').read_text() == new
+    from tools.official_dataflow_source import before_dataflow
+    assert before_dataflow((ROOT / 'csrc/kernels/attention_cv_official_cluster4.cpp').read_text()) == new
 
 
 def test_all_unmodified_functions_and_every_cross_core_handshake_are_pinned():

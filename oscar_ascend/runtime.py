@@ -331,6 +331,9 @@ class AscendRuntimeProvider:
             raise OscarReadinessError("experimental_striped_cache must be an explicit boolean")
         if type(self.config.get("experimental_current_only", False)) is not bool:
             raise OscarReadinessError("experimental_current_only must be an explicit boolean")
+        for flag in ("experimental_compact_later_attention", "experimental_merge_prefetch"):
+            if type(self.config.get(flag, False)) is not bool:
+                raise OscarReadinessError(f"{flag} must be an explicit boolean")
         for flag in ("experimental_first_mtp_current_fia", "experimental_compact_later_mtp",
                      "experimental_mixed_decode_split", "experimental_decode_bundle",
                      "experimental_quantization_bundle", "experimental_c4_member_pipeline",
@@ -445,6 +448,8 @@ class AscendRuntimeProvider:
         if os.environ.get("ASCEND_RT_VISIBLE_DEVICES") != expected:
             raise OscarReadinessError("visible NPU selection does not match the current target configuration")
         require_production_ops()
+        if self.config.get("experimental_merge_prefetch", False):
+            require_capabilities({"merge_lse_prefetch_bf16_out"})
         if self.config.get("experimental_official_math", False):
             from .ops.cv_dispatch import OFFICIAL_CV_OPS
             require_capabilities(OFFICIAL_CV_OPS | {"prepare_official_attention_tasks_out", "copy_validate_current_out"})

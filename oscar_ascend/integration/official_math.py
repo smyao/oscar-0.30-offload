@@ -78,7 +78,44 @@ def store_rotated(ops, state, key, value, slots, positions, config, *, rotated_k
         k_clip, float(config.get("v_clip_ratio", .92)))
 
 
-def finalize_output(ops, state, rotated_output, lse, output):
+def merge_and_finalize(ops, state, partial, partial_lse, output, *, prefetch=False,
+                       finalize_tokens=None):
+    """Merge in the frozen split order and reuse only dead current-step Q space.
+
+    A compact attention call may merge B rows while retaining the original N
+    inverse-matmul shape. Its omitted rows are known empty, not inferred from
+    device results. The caller must independently preserve their CV error gate.
+    """
+    n, h, splits, dim = partial.shape
+    full_n = n if finalize_tokens is None else finalize_tokens
+    workspace = state.workspace
+    if (type(prefetch) is not bool or type(full_n) is not int or full_n < n or
+            full_n > workspace.query_input.shape[0]):
+        raise OscarReadinessError("official merge requires a valid fixed inverse extent")
+    merged = workspace.output[:n]
+    lse = workspace.lse[:n]
+    status = workspace.merge_status[:n]
+    rounded = workspace.query_input[:full_n]
+    if prefetch:
+        ops.merge_lse_prefetch_bf16_out(
+            partial.view(n * h, splits, dim), partial_lse.view(n * h, splits),
+            merged.view(n * h, dim), rounded[:n].view(n * h, dim),
+            lse.view(n * h), status.view(n * h))
+    else:
+        ops.merge_lse_out(partial.view(n * h, splits, dim),
+            partial_lse.view(n * h, splits), merged.view(n * h, dim),
+            lse.view(n * h), status.view(n * h))
+        rounded[:n].copy_(merged)
+    if full_n > n:
+        rounded[n:].zero_()
+        workspace.lse[n:full_n].fill_(float("-inf"))
+        workspace.merge_status[n:full_n].zero_()
+    # rounded is fully written, so no uninitialized FP32 output tail is read.
+    finalize_output(ops, state, rounded, workspace.lse[:full_n], output,
+                    rounded_input=rounded)
+
+
+def finalize_output(ops, state, rotated_output, lse, output, *, rounded_input=None):
     import torch
     n, h, dim = rotated_output.shape
     workspace = state.workspace
@@ -87,7 +124,12 @@ def finalize_output(ops, state, rotated_output, lse, output):
     # Q and all attention reads have finished. Reuse the current Q-copy arena
     # for the sole post-merge BF16 round, without aliasing the FP32 input.
     rounded = workspace.query_input[:n]
-    rounded.copy_(rotated_output)
+    if rounded_input is None:
+        rounded.copy_(rotated_output)
+    elif (rounded_input.data_ptr() != rounded.data_ptr() or
+          tuple(rounded_input.shape) != (n, h, dim) or
+          rounded_input.dtype != torch.bfloat16 or not rounded_input.is_contiguous()):
+        raise OscarReadinessError("pre-rounded merge must own the fixed BF16 inverse input")
     inverse = workspace.query_rot_bf16[:n]
     torch.matmul(rounded, _matrix(state, "rotation_v_bf16", dim, torch).T, out=inverse)
     ops.copy_validate_current_out(inverse, lse.view(n, h, 1), output.view(n, h, dim),

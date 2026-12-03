@@ -116,7 +116,7 @@ def paired_probe() -> str:
 def stage(output: Path) -> dict:
     control = baseline_source()
     candidate = (ROOT / SOURCE_PATH).read_text()
-    if candidate != cluster(4):
+    if candidate != cluster(4, lut=True):
         raise ValueError("current C4 file differs from its audited generator")
     probe = paired_probe()
     output.mkdir(parents=True, exist_ok=False)

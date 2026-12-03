@@ -156,7 +156,8 @@ def stage(output: Path, *, historical_precise_only: bool = False) -> dict:
         # as the currently deployed task candidate. Only a strict reversible
         # authorized delta is accepted; arbitrary production drift still fails.
         from tools.official_decode_tasks_transform import inverse as tasks_inverse
-        if tasks_inverse(current) != candidate:
+        from tools.official_dataflow_source import before_dataflow
+        if tasks_inverse(before_dataflow(current)) != candidate:
             raise ValueError("current decode differs from task generator")
     output.mkdir(parents=True, exist_ok=False)
     (output / "control.cpp").write_text(control.replace("attention_cv_official_decode", "attention_cv_precise_control"))
