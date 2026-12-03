@@ -4,6 +4,10 @@ Archive: #34/#36 (fixed graph buffers), #37--49/#127/#128 (physical
 pages and complete window state), #157/#163/#171 (errors and joint state).
 Archive #183: probe missing prefix indexes before SDK Get, retaining read
 errors and the post-read eviction check rather than suppressing SDK logs.
+Archive #185: the deadline watchdog must outlive the worker's group stop
+signal so unregister/close still execute under a live deadline during exit.
+Restore vLLM's exit signal handlers after native SDK initialization: MemCache
+ResourceTracker installs C sigaction handlers that bypass Python's shutdown.
 Archive #37--49/#171: payload key-info must validate every complete object
 before DMA. Native pool_worker._prepare_load_gvas consumes key_info.size();
 nonzero exact sizes avoid a duplicate payload existence query, but zero sizes
@@ -22,6 +26,7 @@ cancel an in-flight DMA and then allow its registered buffer to be reused.
 from __future__ import annotations
 
 from bisect import bisect_right
+from contextlib import contextmanager
 from dataclasses import dataclass
 import json
 import math
@@ -30,7 +35,7 @@ import os
 import signal
 import subprocess
 import sys
-from threading import Condition, Lock, RLock, get_ident
+from threading import Condition, Lock, RLock, current_thread, get_ident, main_thread
 import time
 from typing import Any, Callable, Iterable, Sequence
 
@@ -74,6 +79,31 @@ def _timeout(value: Any) -> float:
     return float(value)
 
 
+@contextmanager
+def _preserve_exit_signal_handlers():
+    """Keep the embedding process in charge of draining and closing the SDK.
+
+    MemCache ResourceTracker installs SIGINT/SIGTERM/SIGHUP with C sigaction,
+    then directly calls TearDown from its signal callback. Python getsignal()
+    cannot see that native replacement. Reinstall every saved handler even
+    when getsignal() still reports the same object; an equality check would
+    leave the native handler active. Keep SDK atexit handling unchanged.
+    """
+    if current_thread() is not main_thread():
+        raise TransferError("memcache initialization must run on the main thread to preserve exit handlers")
+    signals = (signal.SIGINT, signal.SIGTERM)
+    if hasattr(signal, "SIGHUP"):
+        signals += (signal.SIGHUP,)
+    handlers = {sig: signal.getsignal(sig) for sig in signals}
+    if any(handler is None for handler in handlers.values()):
+        raise TransferError("cannot preserve an unknown native exit signal handler during memcache initialization")
+    try:
+        yield
+    finally:
+        for sig, handler in handlers.items():
+            signal.signal(sig, handler)
+
+
 _WATCHDOG_PROGRAM = r'''
 import json, os, select, signal, sys, time
 parent = int(sys.argv[1])
@@ -107,6 +137,8 @@ class _DeadlineWatchdog:
     No NPU state is forked: a fresh Python interpreter runs only stdlib code.
     Pipe EOF disarms/exits it when the owning worker exits.  A timeout kills
     the worker, rather than returning control with outstanding DMA accesses.
+    A separate session keeps terminal/group SIGINT/SIGTERM from killing this
+    guard before the worker drains transfers and closes its native SDK.
     """
 
     def __init__(self, timeout_seconds: float):
@@ -115,6 +147,7 @@ class _DeadlineWatchdog:
         self.process = subprocess.Popen(
             [sys.executable, "-u", "-c", _WATCHDOG_PROGRAM, str(os.getpid())],
             stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, close_fds=True,
+            start_new_session=True,
         )
 
     def _send(self, value: Any) -> None:
@@ -289,12 +322,13 @@ class StrictMemcacheTransport:
 
     @classmethod
     def from_backend(cls, backend: Any, *, scheduler: bool = False, **kwargs: Any) -> StrictMemcacheTransport:
-        watchdog = kwargs.get("_watchdog")
-        if watchdog is None:
-            watchdog = _DeadlineWatchdog(kwargs.get("timeout_seconds", 60.0))
-            kwargs["_watchdog"] = watchdog
-        watchdog.run("ensure_initialized", backend.ensure_initialized)
-        return cls(backend.store, backend=backend, scheduler=scheduler, **kwargs)
+        with _preserve_exit_signal_handlers():
+            watchdog = kwargs.get("_watchdog")
+            if watchdog is None:
+                watchdog = _DeadlineWatchdog(kwargs.get("timeout_seconds", 60.0))
+                kwargs["_watchdog"] = watchdog
+            watchdog.run("ensure_initialized", backend.ensure_initialized)
+            return cls(backend.store, backend=backend, scheduler=scheduler, **kwargs)
 
     @classmethod
     def from_vllm_config(
@@ -307,19 +341,20 @@ class StrictMemcacheTransport:
     ) -> StrictMemcacheTransport:
         # Lazy import keeps this module usable in host tests.  The scheduler
         # uses the native init_bm=False metadata client without NPU buffers.
-        from vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.backend.memcache_backend import (
-            MemcacheBackend,
-        )
+        with _preserve_exit_signal_handlers():
+            from vllm_ascend.distributed.kv_transfer.kv_pool.ascend_store.backend.memcache_backend import (
+                MemcacheBackend,
+            )
 
-        def initialize() -> Any:
-            if scheduler:
-                return MemcacheBackend.create_scheduler_client(vllm_config.parallel_config)
-            return MemcacheBackend(vllm_config.parallel_config, local_rank=local_rank, lazy_init=False)
+            def initialize() -> Any:
+                if scheduler:
+                    return MemcacheBackend.create_scheduler_client(vllm_config.parallel_config)
+                return MemcacheBackend(vllm_config.parallel_config, local_rank=local_rank, lazy_init=False)
 
-        watchdog = _DeadlineWatchdog(kwargs.get("timeout_seconds", 60.0))
-        kwargs["_watchdog"] = watchdog
-        backend = watchdog.run("backend initialization", initialize)
-        return cls.from_backend(backend, scheduler=scheduler, **kwargs)
+            watchdog = _DeadlineWatchdog(kwargs.get("timeout_seconds", 60.0))
+            kwargs["_watchdog"] = watchdog
+            backend = watchdog.run("backend initialization", initialize)
+            return cls.from_backend(backend, scheduler=scheduler, **kwargs)
 
     @property
     def registered_regions(self) -> tuple[ByteSegment, ...]:

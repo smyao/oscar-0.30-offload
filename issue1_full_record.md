@@ -17,6 +17,8 @@
 
 # 症状速查表（报错关键字 → 条目编号）
 
+- Ctrl+C 停服后 `TryCleanOldEvent ... current submit rank ... has old version` 持续打印：见 #185；核对 SDK 原生信号接管和 watchdog 进程组，不能归为端口或软件版本冲突。
+
 - PD的P实例`Running=0, Waiting=26, KV=0%`持续卡住，冷请求可完成、暖prefix反复命中但无restore：见 #184；Ascend producer复制调度遗漏零计算异步接收的对齐豁免。
 
 - native_exact交付后质量单轮38.58/44.19/35.71/38.58、API1173.43秒，用户要求弃用：见 #174；仅记录实测反馈，未将局部反例确认为现场全部根因。
@@ -28919,3 +28921,20 @@ FAILED tests/test_cv_contracts.py::test_npu_cv_matches_independent_dense_pr_orac
 **验证边界**：214项主机回归通过，覆盖原始卡住反例、修复后异步分配与完成后续算、cold/sync路径、主线委托、插件幂等/卸载和已有PD生命周期；已有不兼容schedule hook明确报冲突。具体命令与最终结果见同目录主机验证记录及PD说明。独立真实allocator反例还确认了该Ascend副本缺完整输入容量/在途预留保护：合成651页池（非现场配置）中26条恢复耗尽650可用页后，续算连续5轮均分配失败；此容量缺口本轮未修，不能解释现场KV0，也不据此认定现场26请求容量不足。未连接真机、未测速；零计算guard缺陷精确解释现场症状，修复后的现场恢复、整轮质量和性能尚未取得证据，不声称所有挂起或吞吐成本已消除。
 
 **后续用户回传（同日，非新错误）**：03:34–03:39片段中P有3个外部prefix请求×四rank完成29952-token恢复，并继续完成PD交接；D在03:37:40达到Running26/Waiting0/KV88.8%/生成328.1 tokens/s，已越过本条暖前缀卡住。P冷阶段Running2–4、Waiting19–22；暖命中后Running最高9并排空waiting。用户据此授权prefill适当调大；本轮仅P默认单步预算16384→24576，D/融合与128并发上限不动，有效配置/argv/workspace统一。原日志及分析见`reports/pd_prefill_budget_20261120/`。用户日志属于调整前证据；24K实际性能/内存及原独立容量风险均不据此验收，agent未连接真机或测速。
+
+
+## [185] 真机反馈（2026-12-03 用户回传）· Ctrl+C 停服时 SMEM 旧版本退组事件持续打印
+
+**现场事实**：用户报告停止服务时大量打印下列 INFO，并明确确认操作是在 OSCAR 启动终端按 Ctrl+C。仅有这三行和操作说明，没有完整退出过程、耗时、现场 SDK 源或修改后结果。
+
+```text
+2026-12-03 02:26:47.639642 INFO [87771-90626][SMEM smem_net_group_engine.cpp:1357 TryCleanOldEvent] current submit rank:1 has old version, try remove event!
+2026-12-03 02:26:47.732898 INFO [87769-90629][SMEM smem_net_group_engine.cpp:1357 TryCleanOldEvent] current submit rank:3 has old version, try remove event!
+2026-12-03 02:26:47.739302 INFO [87770-90628][SMEM smem_net_group_engine.cpp:1357 TryCleanOldEvent] current submit rank:2 has old version, try remove event!
+```
+
+**源码证据与本机反例**：官方 MemFabric master 的 TryCleanOldEvent 使用动态组事件版本，GroupLeave 的 busy 重试可反复调用；不是 SDK 版本差异或端口占用证据。官方 MemCache ResourceTracker 通过 C sigaction 接管 INT/TERM/HUP，在信号回调中直接 TearDown，完成后才重新发默认信号；Python getsignal 缓存不能可靠发现这种替换。原生 vLLM worker 的一次性 handler/finally 原本负责 connector 排空与退出。另有本地确定漏洞：OSCAR deadline watchdog 与服务共享前台进程组，真实隔离子进程 Ctrl+C/SIGTERM 测试令 watchdog 先死，随后实际 unregister/store.close 全部被 watchdog-unavailable 错误阻止。两项均属于退出生命周期问题，不能仅凭三行认定现场所有循环的唯一原因。官方 master 未验证为现场 SDK 的同一提交。
+
+**修复**：transport 的 SDK 导入/构造/ensure_initialized 成功或异常后，无条件恢复初始化前的进程原 handler，保留 vLLM one-shot 与 SDK 自身 atexit；watchdog 使用独立 session，由 owner 管道 EOF 正常退出。退出仍先 drain 接受的传输、等待读租约、注销缓冲，再 SDK close；关闭持 GIL 卡住时保留独立进程 deadline。没有过滤 SDK INFO、改协议/端口/容量、关闭卸载或修改推理数值/PC/MTP/图/timer。
+
+**验证边界**：真实主机进程组信号、C 层覆盖、重复停止、异步排空、清理仅一次、持 GIL 挂起和异常 owner EOF 回归；具体命令、对照失败与最终计数见 `reports/memcache_shutdown_20261203/validation.json` 和 `docs/memcache_shutdown_20261203.md`。本机模拟存储不调用 MemCache/NPU，未连接真机或运行 benchmark，不将本地反例修复签为现场退组、资源释放、模型质量或性能通过。初始化尚未返回期间的信号窗口及 SIGKILL 不属于正常退出保证。

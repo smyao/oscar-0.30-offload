@@ -590,6 +590,8 @@ M_runtime_extra_peak = 旋转常量 + 算子 workspace + MTP 必要暂存
 
 ### 8.2 将历史错误转化为回归检查
 
+2026-12-03档案#185：用户确认Ctrl+C停服后SMEM old-version事件大量打印。恢复SDK初始化前的vLLM退出信号handler（原生sigaction替换须无条件重新安装），隔离SDK看护进程的session，避免组信号使真实unregister/close被跳过。真实主机子进程覆盖重复信号、排空传输、持GIL关闭超时与owner异常退出；不过滤SDK日志、不改推理路径和配置，真机退出效果仍待验证。见[停服修复](docs/memcache_shutdown_20261203.md)。
+
 2026-11-20档案#184：PD的P实例并不总是执行主线Scheduler.schedule。Ascend的BalanceScheduler在kv_producer下禁抢占并进入自身复制调度；必须覆盖外部prefix异步命中的零计算步，不得由Mamba对齐后的0直接break阻止分配。回归执行实际Ascend方法，验证26条waiting的冷/暖路径、零计算异步分配和恢复后准入；外部补齐主线已有guard，保持P禁抢占、源页/全TP屏障、PC、角色与16384预算，原生参考树只读。见[PD卡住修复](docs/pd_separation_20261119.md#2026-11-20-p-侧暖前缀异步准入卡住修复)。
 
 2026-10-28本地续审#163：不得由固定32K内部块对齐外推align永无末4续块。回归覆盖实际prefix命中、末尾剩余预算、同块/换块SSM与conv状态、nativeprefill最终提交/下一decode及图恢复；当前修复扩展到none/align，见[修复与207项回归](docs/gdn_prefill_state_20261028.md)。这不是新增真机条目。
