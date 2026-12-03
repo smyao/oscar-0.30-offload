@@ -233,3 +233,5 @@ Kt/Vt共同连续NZ发布的新实验：`experiments/c4_kvt_nz/`将K也改为物
 2026-12-02 用户授权按上述排查改造：默认生成q4 metadata四行有界DMA、q4/q1合法空区间等价发布与padding常量行复用；store提前读取原只读metadata，仅跳明确无效行量化。原split/数学/错误顺序/PC/MTP/卸载/timer/argv保持，q4增加384B metadata UB，store新增137B标量有效载荷。严格inverse保留原hash；主机联合272通过、6项原HEAD亦失败、3项缺编译器跳过。旋转/merge的拷贝经审查承担舍入/校验，不直接删除。CANN/NPU/图/质量/性能未验证，不声称吞吐提升；详见[改造记录](decode_task_efficiency_20261202.md)。
 
 2026-12-03 用户授权有界数据流改造：candidate q1/q4/C4/C16 mode0改四等级精确FP32重建后Gather；q4/q1 score仅搬运有效行；真实eager later-MTP仅CV/merge/store缩B，完整N prepare/四次GEMM/错误guard保留；merge最多8个连续非零split保序DMA并直接发布最终BF16。旧母源/merge/status_guard及数学合同可逆或冻结，PC/卸载/argv/timer保持。新增索引运算、tail谓词和merge UB成本单列，不把BF16 Cast数量减少64倍当作吞吐倍率。主机/基底失败/SDK未验分别记账；无真机连接、测速或新性能结论。见[改造与验证](official_dataflow_20261203.md)。
+
+2026-12-03 上项退出默认组合：用户确认4acc7e6同并发变慢，没有提供退化幅度。LUT并未减少完整K/V的256KiB GM发布，新增全量索引/Gather/屏障；行压缩和merge也存在未抵消成本，不能仅数减少的Cast/DMA。三份完整reader恢复1150086；score同撤，compact/merge-prefetch强制默认False并清旧配置。保留早期优化、退出fix、PC/卸载/argv/timer，无长度分流或新增缓存。主机385通过，5既有失败/2缺工具链跳过；未编译CANN或测NPU/图/质量/性能，不计恢复倍率。见[档案#187与撤回证据](dataflow_withdrawal_20261203.md)。

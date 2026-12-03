@@ -193,7 +193,7 @@ def make_case(folder: Path, case: Case, replay: int) -> dict:
 def stage(output: Path) -> dict:
     control = baseline_source()
     candidate = (ROOT / SOURCE_PATH).read_text()
-    if candidate != decode(optimize=False, precise=True, tasks=True, lut=True, score=True):
+    if candidate != decode(optimize=False, precise=True, tasks=True, lut=False, score=False):
         raise ValueError("current decode differs from tasks generator")
     output.mkdir(parents=True, exist_ok=False)
     (output / "control.cpp").write_text(control.replace("attention_cv_official_decode", "attention_cv_tasks_control"))

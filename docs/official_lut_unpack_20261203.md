@@ -1,5 +1,7 @@
 # Candidate 四等级精确重建
 
+> 当前状态：LUT 已从全部生产 reader 撤下，解包及 BF16 发布端成对恢复 `1150086`；helper/变换仅保留研究与故障追踪。下文是历史设计，不代表当前默认路径。见[撤回决策](dataflow_withdrawal_20261203.md)。
+
 母源为 `1150086` 的 official decode（precise/tasks 已启用）、C4 和 C16。
 本次仅替换历史 INT2 的 bounded unpack 及其 BF16 发布转换；原共享 helper、模式 1、错误谓词、task/split/PC/MTP、原 GM 布局和所有权事件保持。
 

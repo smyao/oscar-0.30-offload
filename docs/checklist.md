@@ -1,5 +1,7 @@
 # 完成状态与证据
 
+2026-12-03 性能回归撤回：用户明确 `4acc7e6` 同并发比改造前慢。默认 q4/q1/C4/C16 完整源恢复 `1150086`，关闭 compact-later-attention/merge-prefetch 并覆盖旧配置残留，退出修复/PC/卸载/argv/timer 保留。385项主机通过，5项既有历史快照失败、2项缺工具链跳过；没有 CANN/NPU/图/质量/性能完成证据，不升级42项设备状态。见[档案#187与验证](dataflow_withdrawal_20261203.md)。下方#186的Gather候选是历史状态，当前生产已不再调用LUT。
+
 2026-12-03推理故障：用户通过三个同差入口和未剥离AIV对象，将q1 VEC UB越界PC定位到 `AttentionCv<256,1>::PipelineUnpack` 尾部；尚未定位具体vector指令。共享LUT helper末尾Gather改为normal-mask128/repeat1的有界分段，保持数值、布局、PC/MTP/卸载及发布所有权。见[档案#186与候选验证](q1_pipeline_unpack_20261203.md)。只有主机地址/位值/源码与路由回归，CANN、NPU、图、质量、性能没有本轮通过证据，42项状态不升级。
 
 2026-12-03停服修复：用户确认Ctrl+C后反复出现SMEM旧版本事件日志。外部transport恢复SDK初始化前的进程信号handler，并将SDK watchdog放入独立session，使停服仍执行排空/注销/close且保持超时保护。见[档案#185与修复证据](memcache_shutdown_20261203.md)。仅有源码与真实主机信号回归；没有连接真机，42项设备、图、质量和性能状态不升级。

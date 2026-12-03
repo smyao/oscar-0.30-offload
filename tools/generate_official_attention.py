@@ -239,12 +239,17 @@ def prepare_tasks():
 
 def outputs():
     from tools.generate_merge_prefetch import transform as merge_prefetch
-    result = {ROOT / "csrc/kernels/attention_cv_official_decode.cpp": decode(optimize=False, precise=True, tasks=True, lut=True, score=True)}
+    # Archive #186/#187: withdraw LUT reconstruction and its paired publisher
+    # after the q1 UB fault and user-reported slowdown. Keep the 1150086
+    # bounded FP32 reconstruction + original single-repeat BF16 publication.
+    # Withdraw the same delivery's score trim too: all three complete readers
+    # match 1150086, preserving earlier precise/task/L1 work for every length.
+    result = {ROOT / "csrc/kernels/attention_cv_official_decode.cpp": decode(optimize=False, precise=True, tasks=True, lut=False, score=False)}
     result[ROOT / "csrc/kernels/merge_lse_prefetch.cpp"] = merge_prefetch(
         (ROOT / "csrc/kernels/merge_lse.cpp").read_text())
     result[ROOT / "csrc/kernels/attention_official_tasks.cpp"] = prepare_tasks()
     for size in (4, 16):
-        result[ROOT / f"csrc/kernels/attention_cv_official_cluster{size}.cpp"] = cluster(size, lut=True)
+        result[ROOT / f"csrc/kernels/attention_cv_official_cluster{size}.cpp"] = cluster(size, lut=False)
     result[ROOT / "csrc/official_attention_bindings.cpp"] = binding()
     for kind in ("decode", "cluster"):
         text = (ROOT / f"csrc/include/oscar_aligned_{kind}_launch.h").read_text()

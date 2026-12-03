@@ -14,7 +14,7 @@ def test_install_and_probe_plans_select_the_same_bundle(variant, enabled, capsys
     assert observe_serve.main(["--variant", variant, "--plan"]) == 0
     probe = json.loads(capsys.readouterr().out)
     assert install["optimizations"] == probe["optimizations"] == {
-        "compact_later_attention": enabled, "merge_prefetch": enabled,
+        "compact_later_attention": False, "merge_prefetch": False,
         "history_cluster4": enabled, "later_mtp_q1": enabled,
         "fast_unpack": enabled, "mixed_cv": enabled,
         "striped_cache": enabled, "quantization_bundle": enabled, "current_only": enabled,
@@ -32,6 +32,8 @@ def test_default_retains_config_and_candidate_does_not_mutate_input():
     selected = variant_config(original, "candidate")
     features = variant_features(selected)
     assert features.pop("whole_prefill") is False
+    assert features.pop("compact_later_attention") is False
+    assert features.pop("merge_prefetch") is False
     assert features.pop("c4_member_pipeline") is True
     assert all(features.values())
     assert original == {"devices": [0, 1, 2, 3], "port": 8989,"max_num_batched_tokens":16384}
@@ -62,7 +64,8 @@ def test_candidate_features_cannot_leak_to_native(flag):
     if flag == "experimental_mixed_decode_split":
         original["experimental_decode_bundle"] = True
         original["experimental_first_mtp_current_fia"] = True
-    assert variant_config(original, "candidate")[flag] is True
+    withdrawn = flag in {"experimental_compact_later_attention", "experimental_merge_prefetch"}
+    assert variant_config(original, "candidate")[flag] is (not withdrawn)
     for variant in ("baseline", "native"):
         assert variant_config(original, variant)[flag] is False
     assert original[flag] is True
@@ -82,7 +85,9 @@ def test_both_one_key_entries_enable_the_complete_candidate_without_manual_flags
     selected=direct['runtime_selection']
     assert selected['optimizations']['whole_prefill'] is False
     assert selected['optimizations']['c4_member_pipeline'] is True
-    assert all(value for key,value in selected['optimizations'].items() if key!='whole_prefill')
+    disabled = {'whole_prefill', 'compact_later_attention', 'merge_prefetch'}
+    assert all(value is False for key,value in selected['optimizations'].items() if key in disabled)
+    assert all(value for key,value in selected['optimizations'].items() if key not in disabled)
     assert 'official_rotation_merge_precision_error_graph_gate' in observed['phases']
     assert selected['oscar_math_profile']=='oscar_bf16_attention_v4'
     assert 'c4_member_pipeline_gate' not in observed['phases']

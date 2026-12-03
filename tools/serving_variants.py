@@ -42,9 +42,6 @@ def apply_pd_arguments(config, args):
 
 
 FEATURE_FLAGS = {
-    # 2026-12-03: preserve rotation shapes and FP32 accumulation order.
-    "compact_later_attention": "experimental_compact_later_attention",
-    "merge_prefetch": "experimental_merge_prefetch",
     "official_math": "experimental_official_math",
     "c16_tuned": "experimental_c16_tuned",
     "aligned_math": "experimental_aligned_math",
@@ -83,6 +80,9 @@ FEATURE_FLAGS = {
 # Unfinished weighted-owner trials are not in the deploy source list or
 # selector. Future research flags must not leak into native/baseline A/B.
 RESEARCH_FEATURE_FLAGS = {
+    # 2026-12-03: preserve rotation shapes and FP32 accumulation order.
+    "compact_later_attention": "experimental_compact_later_attention",
+    "merge_prefetch": "experimental_merge_prefetch",
     # Retain the intermediate complete reader for independent comparisons.
     "c16_member_pipeline": "experimental_c16_member_pipeline",
     # Explicit research only until local numerical/CANN qualification and
@@ -177,6 +177,11 @@ def variant_config(config: dict, variant: str | None) -> dict:
             raise ValueError(f"{flag} must be an explicit boolean")
         if variant in {"baseline", "native"} and flag in selected:
             selected[flag] = False
+    # Archive #172/#187: withdraw the regressed dataflow bundle from named presets,
+    # including stale effective configs. Explicit variant=None is research.
+    if variant is not None:
+        selected["experimental_compact_later_attention"] = False
+        selected["experimental_merge_prefetch"] = False
     for flag in ("experimental_compact_later_attention", "experimental_merge_prefetch"):
         if selected.get(flag, False) and not selected.get("experimental_official_math", False):
             raise ValueError(f"{flag} requires official rotated-source attention")

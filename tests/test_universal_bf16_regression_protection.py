@@ -83,7 +83,7 @@ def test_default_and_packaged_generation_cannot_reenable_decode_cast_experiment(
     from tools.official_decode_precise_transform import inverse as decode_inverse
     from tools.official_decode_tasks_transform import inverse as tasks_inverse
     assert digest(decode_inverse(tasks_inverse(before_dataflow(generated.outputs()[path])))) == expected
-    assert generated.outputs()[path] == generated.decode(optimize=False, precise=True, tasks=True, lut=True, score=True)
+    assert generated.outputs()[path] == generated.decode(optimize=False, precise=True, tasks=True, lut=False, score=False)
     with pytest.raises(ValueError, match="retired decode batch Cast"):
         generated.decode(optimize=True, precise=True)
     assert digest(generated.cluster(16)) == RETAINED_34BC_SHA256[
@@ -116,8 +116,8 @@ def test_candidate_configuration_matches_accepted_performance_base(prefix):
     expected['enable_prefix_caching'] = prefix
     expected['kv_offload'] = AUTHORIZED_KV_OFFLOAD
     expected['port'] = 7878  # User-authorized HTTP port change, 2026-11-10.
-    expected['experimental_compact_later_attention'] = True
-    expected['experimental_merge_prefetch'] = True
+    expected['experimental_compact_later_attention'] = False
+    expected['experimental_merge_prefetch'] = False
     assert candidate_config(prefix) == expected
 
 

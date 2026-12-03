@@ -28949,3 +28949,14 @@ FAILED tests/test_cv_contracts.py::test_npu_cv_matches_independent_dense_pr_orac
 **候选修正与D.4**：只将共享LUT helper最后H*D count Gather改为normal-mask128/repeat1，固定LUT源地址，逐段推进索引/输出，保留最终PIPE_V。H64/H32每次512B索引与256B输出均在原分配内，原UINT16位值、FP32 Sub→Mul→BF16 RNE、metadata错误域、索引生成、mode1、DMA所有权不变。q1/q4/C4/C16共用，无长度分流、异常后回退或新缓冲。对应D.4有界fused history重建，不恢复旧全历史展开；参考#126/#145/#164/#172，新增发射成本如实单列，不当作性能优化收益。
 
 **验收边界**：主机逐地址/全部UINT16位模式、helper整源inverse、既有独立数学oracle与路由/启动回归另存 `reports/q1_pipeline_unpack_20261203/validation.json`。这不能证明大count Gather是唯一根因或目标故障已经消失。agent未连接真机，当前主机无CANN SDK；编译、NPU、图回放、模型质量和性能均未验收。用户同步候选后用原失败请求复验，不要求重跑性能集。详见 `docs/q1_pipeline_unpack_20261203.md`。
+
+
+## [187] 真机反馈（2026-12-03 用户回传）· 4acc7e6 同并发性能退化，撤下整批默认改造
+
+**现场事实**：用户反馈“当前最新代码比改造前慢了很多”，随后明确“并发相同，4acc7e6本次改造比之前的版本慢”。未提供本次前后耗时、tokens/s、完整设备时间线或新库SHA，不虚构退化百分比。对照是4acc7e6与其父1150086，不能仅归因于后续f3d20ba的Gather分段，更不能改写成配置/并发差异。
+
+**源码复核**：LUT减少小BF16 Cast但新增全量索引Muls/Add/INT32转换/Gather及更多PIPE_V；完整KV256、D256、两AIV合计K/V仍发布256KiB。旧最终RNE有2048次源码调用，f3分段Gather有1024次，不以源码调用数冒充实际指令或时间。later-MTP行压缩条件成立时额外增加2个尾部谓词和3个填充操作，prepare/四次旋转GEMM仍N行；merge预取存在run规划/核内RNE/UB成本。以上均无完整净收益证据，不宣称某项是唯一根因。
+
+**处理与D.4**：q4/q1、C4、C16完整生产源和默认生成器恢复1150086，历史解包与发布端RNE成对恢复，score裁剪一并撤下；named variants强制关闭compact_later_attention/merge_prefetch并覆盖旧true。保留此前precise/task/L1/store优化、bca8799退出fix、PC/卸载/MTP/PT/argv/timer。研究实现保留但默认不走；D.4有界fused reader不改成全历史展开，没有新增长度阈值、回读或异常回退。原PipelineUnpack故障路径中的LUT退出生产，不把未复验的具体Gather故障原因写成已证实。
+
+**验证边界**：三源完整SHA、发布配对、实际安装/启动策略、原1150086 Python forward操作序列/shape/输出位值/固定地址两轮通过主机回归。联合385通过、5项既有PD历史快照失败、2项缺主机编译器跳过；证据见 `reports/dataflow_withdrawal_20261203/validation.json`。未连接真机，CANN/SDK CPU-debug/NPU/图/质量/性能未验收，不宣称速度已恢复。详见 `docs/dataflow_withdrawal_20261203.md`。

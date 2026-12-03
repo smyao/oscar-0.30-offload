@@ -29,6 +29,11 @@ def before_dataflow_host(path: str, source: str) -> str:
         "tools/serving_variants.py": ('''    # 2026-12-03: preserve rotation shapes and FP32 accumulation order.
     "compact_later_attention": "experimental_compact_later_attention",
     "merge_prefetch": "experimental_merge_prefetch",
+''', '''    # Archive #172/#187: withdraw the regressed dataflow bundle from named presets,
+    # including stale effective configs. Explicit variant=None is research.
+    if variant is not None:
+        selected["experimental_compact_later_attention"] = False
+        selected["experimental_merge_prefetch"] = False
 ''', '''    for flag in ("experimental_compact_later_attention", "experimental_merge_prefetch"):
         if selected.get(flag, False) and not selected.get("experimental_official_math", False):
             raise ValueError(f"{flag} requires official rotated-source attention")
