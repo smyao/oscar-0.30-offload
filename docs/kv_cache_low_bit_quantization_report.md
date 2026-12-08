@@ -22,34 +22,25 @@
 OSCAR 对 KV 采用混合精度读取：**远端历史使用 INT2 压缩数据，sink/recent 精确窗口与当前 KV 保留 BF16 精度**。INT2 用于降低缓存占用，参与 Attention 前按块反量化为 BF16；累加、Softmax 及结果合并保持 FP32。
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 12, "rankSpacing": 18, "padding": 6}}}%%
 flowchart TB
-    I["Prefill / Decode<br/>生成本步 Q/K/V：BF16"] --> R["K 先中心化<br/>Q/K/V 逐头旋转：BF16"]
-    R --> Q["Q：BF16"]
-    R --> C["当前 K/V：BF16"]
-
-    subgraph CACHE["跨步 KV 缓存：压缩存储＋精确快照"]
-        H["压缩 KV 数据<br/>INT2 码＋FP32 量化元数据"]
-        W["sink / recent 精确窗口<br/>BF16 K/V＋位置标签"]
-    end
-
-    H -->|历史区读取| U["按块拆包<br/>FP32 反量化 → BF16"]
-    U --> A["Attention<br/>QK/PV：BF16 操作数、FP32 累加<br/>Softmax / partial：FP32"]
-    W -->|精确区读取| A
-    Q --> A
-    C -->|当前 K/V| A
-    A --> M["FP32 LSE 合并"]
-    M --> O["一次最终逆旋转<br/>输出 BF16，继续后续模型计算"]
-
-    C -.-> S["本步 Attention 读取完成后<br/>按有效位置更新缓存"]
-    S -.->|INT2 量化与装包| H
-    S -.->|保留 BF16 精确快照| W
+    I["本步 Q/K/V：BF16<br/>K 中心化、Q/K/V 旋转"]
+    H["历史 KV：INT2<br/>量化元数据：FP32"]
+    W["精确窗口：BF16<br/>sink / recent"]
+    I -->|Q＋当前 KV| A
+    H --> U["拆包＋反量化<br/>FP32 → BF16"]
+    U --> A["Attention：BF16 乘法<br/>FP32 累加 / Softmax"]
+    W --> A
+    A --> O["FP32 合并、最终逆旋转<br/>输出 BF16"]
+    I -.->|KV 读后量化装包| H
+    I -.->|KV 读后更新快照| W
 
     classDef compressed fill:#fff3e0,stroke:#d97706,color:#111827;
     classDef precise fill:#eff6ff,stroke:#2563eb,color:#111827;
     classDef compute fill:#ecfdf5,stroke:#059669,color:#111827;
     class H compressed;
-    class I,R,Q,C,W,O precise;
-    class U,A,M compute;
+    class I,W,O precise;
+    class U,A compute;
 ```
 
 图示为含历史缓存的主路径，虚线表示读后写缓存；历史区、精确窗口与当前 KV 按位置划分，避免重复计算。精确窗口保留独立 BF16 快照，不从 INT2 恢复；GDN 的 conv/SSM 状态保持原生 BF16。无历史时使用 current-only 单源路径。
