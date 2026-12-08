@@ -17,7 +17,44 @@
 
 #### 5.1.2.5.2 设计方案
 
-**（1）OSCAR 量化与读写原理**
+**（1）OSCAR 整体流程与 KV 混合精度**
+
+OSCAR 对 KV 采用混合精度读取：**远端历史使用 INT2 压缩数据，sink/recent 精确窗口与当前 KV 保留 BF16 精度**。INT2 用于降低缓存占用，参与 Attention 前按块反量化为 BF16；累加、Softmax 及结果合并保持 FP32。
+
+```mermaid
+flowchart TB
+    I["Prefill / Decode<br/>生成本步 Q/K/V：BF16"] --> R["K 先中心化<br/>Q/K/V 逐头旋转：BF16"]
+    R --> Q["Q：BF16"]
+    R --> C["当前 K/V：BF16"]
+
+    subgraph CACHE["跨步 KV 缓存：压缩存储＋精确快照"]
+        H["压缩 KV 数据<br/>INT2 码＋FP32 量化元数据"]
+        W["sink / recent 精确窗口<br/>BF16 K/V＋位置标签"]
+    end
+
+    H -->|历史区读取| U["按块拆包<br/>FP32 反量化 → BF16"]
+    U --> A["Attention<br/>QK/PV：BF16 操作数、FP32 累加<br/>Softmax / partial：FP32"]
+    W -->|精确区读取| A
+    Q --> A
+    C -->|当前 K/V| A
+    A --> M["FP32 LSE 合并"]
+    M --> O["一次最终逆旋转<br/>输出 BF16，继续后续模型计算"]
+
+    C -.-> S["本步 Attention 读取完成后<br/>按有效位置更新缓存"]
+    S -.->|INT2 量化与装包| H
+    S -.->|保留 BF16 精确快照| W
+
+    classDef compressed fill:#fff3e0,stroke:#d97706,color:#111827;
+    classDef precise fill:#eff6ff,stroke:#2563eb,color:#111827;
+    classDef compute fill:#ecfdf5,stroke:#059669,color:#111827;
+    class H compressed;
+    class I,R,Q,C,W,O precise;
+    class U,A,M compute;
+```
+
+图示为含历史缓存的主路径，虚线表示读后写缓存；历史区、精确窗口与当前 KV 按位置划分，避免重复计算。精确窗口保留独立 BF16 快照，不从 INT2 恢复；GDN 的 conv/SSM 状态保持原生 BF16。无历史时使用 current-only 单源路径。
+
+**（2）OSCAR 量化与读写原理**
 
 对 K 做中心化，并对 K/V 进行逐头旋转后量化为 INT2。装包时，每字节存放 4 个 2-bit 值，同时保存 FP32 缩放与零点元数据。读取时，在 Attention 算子内按块拆包、反量化并计算，避免生成完整历史 KV 的 BF16 副本。
 
@@ -33,7 +70,7 @@ flowchart LR
 
 以 K/V 头维度均为 256 为例，每 token、每 KV 头由 BF16 的 **1024 B** 降为 **144 B**（INT2 数据 128 B＋元数据 16 B）。该比例仅针对压缩历史数据，整体显存收益还需计入精确窗口、GDN 状态及页池开销。
 
-**（2）昇腾 KV 布局方案**
+**（3）昇腾 KV 布局方案**
 
 沿用原生混合 KV 页池与物理页 ID。FULL Attention 页利用 SSM 对应字节区保存压缩数据，padding 区保存 BF16 精确窗口及位置标签；GDN 页保持原生 conv/SSM 状态，两类页使用不同物理页 ID。
 
@@ -45,7 +82,7 @@ flowchart LR
     P --> G["GDN 页<br/>原生 conv / SSM 状态"]
 ```
 
-**（3）Prefix Cache 方案**
+**（4）Prefix Cache 方案**
 
 保留原生前缀 Hash 与查找机制，要求 FULL 历史及精确窗口与同位置 GDN 检查点联合命中。命中的完整前缀页共享只读，后缀使用独立可写页；通过保留活跃请求最后可读检查点的页引用，避免必要状态被提前回收，并随请求生命周期释放引用。
 
